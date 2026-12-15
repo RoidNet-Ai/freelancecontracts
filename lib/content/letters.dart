@@ -505,4 +505,80 @@ Best,
 {{freelancer}}
 ''',
   ),
+  Letter(
+    id: 'l-scope-change',
+    groupId: 'money',
+    titleEn: 'A scope change is a new quote',
+    titleAr: 'تغيير النطاق عرض جديد',
+    whenEn:
+        'The moment a client asks for something the brief did not include. Sending this before you do the work is what keeps the extra free of charge.',
+    whenAr:
+        'لحظة أن يطلب العميل شيئاً لم يتضمنه الموجز. إرسال هذا قبل تنفيذ العمل هو ما يمنع أن يصبح الإضافي مجانياً.',
+    subjectEn: '{{project}}: the extra you asked for, and what it costs',
+    subjectAr: '{{project}}: الإضافة التي طلبتها وتكلفتها',
+    bodyEn: '''
+Hi {{client}},
+
+Happy to do this. It is outside the brief we agreed, so I am quoting it separately rather than folding it in:
+
+What you asked for: [one line].
+What it adds: [hours] hours, [amount].
+Effect on the timeline: [dates move / no change].
+
+If you are happy with that, reply "approved" and I will start it today and add it to the next invoice. If you would rather keep to the original budget, we can hold it until phase two.
+
+Best,
+{{freelancer}}
+''',
+    bodyAr: '''
+مرحباً {{client}}،
+
+يسعدني تنفيذ هذا. وهو خارج الموجز الذي اتفقنا عليه، لذا أقدمه بعرض منفصل بدل دمجه:
+
+ما طلبته: [سطر واحد].
+ما يضيفه: [ساعات] ساعة، [المبلغ].
+أثره على الجدول: [تتغير التواريخ / لا تغيير].
+
+إن كان ذلك مناسباً، رد بكلمة "موافق" وأبدأه اليوم وأضيفه إلى الفاتورة التالية. وإن كنت تفضل البقاء في الميزانية الأصلية، نؤجله إلى المرحلة الثانية.
+
+تحياتي،
+{{freelancer}}
+''',
+  ),
+  Letter(
+    id: 'l-pause-unpaid',
+    groupId: 'payment',
+    titleEn: 'Pause notice on an unpaid invoice',
+    titleAr: 'إشعار إيقاف بسبب فاتورة غير مدفوعة',
+    whenEn:
+        'After the reminder and before you stop work. It makes the pause a term of the contract rather than a decision you made in anger.',
+    whenAr:
+        'بعد التذكير وقبل أن توقف العمل. يجعله هذا بنداً في العقد لا قراراً اتخذته في لحظة غضب.',
+    subjectEn: '{{project}}: work paused until invoice {{invoice}} is paid',
+    subjectAr: '{{project}}: إيقاف العمل حتى سداد الفاتورة {{invoice}}',
+    bodyEn: '''
+Hi {{client}},
+
+Invoice {{invoice}} for [amount] was due on [date] and is now [days] days late. I have not heard back on my last two messages.
+
+From [date] I am pausing work on {{project}} until it is paid. Nothing is lost: the files are safe and I will restart within two working days of payment clearing.
+
+The [deliverable] due on [date] will move by the length of the pause. If the delay is a problem on your side, tell me today and we will find a date that works.
+
+Best,
+{{freelancer}}
+''',
+    bodyAr: '''
+مرحباً {{client}}،
+
+الفاتورة {{invoice}} بمبلغ [المبلغ] كان موعد سدادها [التاريخ] وهي الآن متأخرة [أيام] يوماً. ولم يصلني رد على رسالتيّ الأخيرتين.
+
+اعتباراً من [التاريخ] أوقف العمل على {{project}} حتى السداد. ولن يضيع شيء: الملفات محفوظة وأستأنف خلال يومَي عمل من وصول الدفعة.
+
+و[المُسلَّم] المستحق في [التاريخ] سيتأخر بمدة الإيقاف. وإن كان التأخير مشكلة عندك، أخبرني اليوم ونجد تاريخاً مناسباً.
+
+تحياتي،
+{{freelancer}}
+''',
+  ),
 ];

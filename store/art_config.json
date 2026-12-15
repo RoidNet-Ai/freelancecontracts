@@ -1,28 +1,154 @@
 {
-  "brand": {"top": "#0E1829", "bottom": "#26405F", "accent": "#F0A76B", "glow": "#4E74A8"},
-  "pill": {"en": "Freelance Contracts", "ar": "عقود العمل الحر"},
+  "brand": {
+    "top": "#0E1829",
+    "bottom": "#26405F",
+    "accent": "#F0A76B",
+    "glow": "#4E74A8"
+  },
+  "pill": {
+    "en": "Freelance Contracts",
+    "ar": "عقود العمل الحر"
+  },
   "frames": [
-    {"file": "01-contracts", "en": {"headline": "Contracts that *hold up*", "subline": "Eleven templates for fixed fee, hourly, retainer and NDA work."}, "ar": {"headline": "عقود *تصمد* أمام أي خلاف", "subline": "أحد عشر نموذجاً: مبلغ ثابت، بالساعة، ريتينر، واتفاقية سرية."}},
-    {"file": "02-template", "en": {"headline": "Every clause in *plain words*", "subline": "Know what you are signing before the client does."}, "ar": {"headline": "كل بند *بلغة واضحة*", "subline": "اعرف ما توقّعه قبل أن يعرفه العميل."}},
-    {"file": "03-builder", "en": {"headline": "Ten fields, then *the contract*", "subline": "Your details, the fee, the dates. The wording does the rest."}, "ar": {"headline": "عشرة حقول *وعقد جاهز*", "subline": "بياناتك والأجر والتواريخ، والصياغة تكمل الباقي."}},
-    {"file": "04-builder-filled", "en": {"headline": "Ready in *two minutes*", "subline": "Copy it, share it, or keep it saved on the phone."}, "ar": {"headline": "جاهز في *دقيقتين*", "subline": "انسخه أو شاركه أو احفظه على هاتفك."}},
-    {"file": "05-clauses", "en": {"headline": "29 clauses, *explained*", "subline": "What each one does, when to insist on it, and the exact wording."}, "ar": {"headline": "29 بنداً *مشروحاً*", "subline": "ماذا يفعل كل بند، ومتى تتمسك به، وصياغته الجاهزة."}},
-    {"file": "06-letters", "en": {"headline": "The email for *the hard part*", "subline": "Chase a late invoice or refuse free extra work, politely."}, "ar": {"headline": "رسالة *اللحظة الصعبة*", "subline": "تابع فاتورة متأخرة أو ارفض عملاً إضافياً بأدب."}},
-    {"file": "07-checklist", "en": {"headline": "18 checks before *you sign*", "subline": "The traps that cost freelancers the most money."}, "ar": {"headline": "18 فحصاً *قبل التوقيع*", "subline": "الأخطاء التي تكلف المستقلين أكثر ما تكلفهم."}},
-    {"file": "08-tools", "en": {"headline": "Late fees and *kill fees*", "subline": "Work out what you are owed without a spreadsheet."}, "ar": {"headline": "غرامة التأخير *والتعويض*", "subline": "اعرف مستحقاتك دون جدول بيانات."}},
-    {"file": "09-calculator", "en": {"headline": "Know the *number*", "subline": "Interest on an overdue invoice, calculated to the day."}, "ar": {"headline": "اعرف *الرقم*", "subline": "فائدة الفاتورة المتأخرة محسوبة باليوم."}},
-    {"file": "10-pro", "en": {"headline": "Everything, *unlocked*", "subline": "No ads. One payment and it is yours to keep."}, "ar": {"headline": "كل شيء *مفتوح*", "subline": "بلا إعلانات. دفعة واحدة تبقى لك."}}
+    {
+      "file": "01-contracts",
+      "en": {
+        "headline": "Contracts that *hold up*",
+        "subline": "11 contracts, 31 clauses and 16 letters. In English and Arabic."
+      },
+      "ar": {
+        "headline": "عقود *تصمد* أمام أي خلاف",
+        "subline": "11 عقداً و31 بنداً و16 رسالة. بالعربية والإنجليزية."
+      }
+    },
+    {
+      "file": "02-template",
+      "en": {
+        "headline": "Every clause in *plain words*",
+        "subline": "Know what you are signing before the client does."
+      },
+      "ar": {
+        "headline": "كل بند *بلغة واضحة*",
+        "subline": "اعرف ما توقّعه قبل أن يعرفه العميل."
+      }
+    },
+    {
+      "file": "03-builder",
+      "en": {
+        "headline": "Ten fields, then *the contract*",
+        "subline": "Your details, the fee, the dates. The wording does the rest."
+      },
+      "ar": {
+        "headline": "عشرة حقول *وعقد جاهز*",
+        "subline": "بياناتك والأجر والتواريخ، والصياغة تكمل الباقي."
+      }
+    },
+    {
+      "file": "04-builder-filled",
+      "en": {
+        "headline": "Ready in *two minutes*",
+        "subline": "Copy it, share it, or keep it saved on the phone."
+      },
+      "ar": {
+        "headline": "جاهز في *دقيقتين*",
+        "subline": "انسخه أو شاركه أو احفظه على هاتفك."
+      }
+    },
+    {
+      "file": "05-clauses",
+      "en": {
+        "headline": "29 clauses, *explained*",
+        "subline": "What each one does, when to insist on it, and the exact wording."
+      },
+      "ar": {
+        "headline": "29 بنداً *مشروحاً*",
+        "subline": "ماذا يفعل كل بند، ومتى تتمسك به، وصياغته الجاهزة."
+      }
+    },
+    {
+      "file": "06-letters",
+      "en": {
+        "headline": "The email for *the hard part*",
+        "subline": "Chase a late invoice or refuse free extra work, politely."
+      },
+      "ar": {
+        "headline": "رسالة *اللحظة الصعبة*",
+        "subline": "تابع فاتورة متأخرة أو ارفض عملاً إضافياً بأدب."
+      }
+    },
+    {
+      "file": "07-checklist",
+      "en": {
+        "headline": "18 checks before *you sign*",
+        "subline": "The traps that cost freelancers the most money."
+      },
+      "ar": {
+        "headline": "18 فحصاً *قبل التوقيع*",
+        "subline": "الأخطاء التي تكلف المستقلين أكثر ما تكلفهم."
+      }
+    },
+    {
+      "file": "08-tools",
+      "en": {
+        "headline": "Late fees and *kill fees*",
+        "subline": "Work out what you are owed without a spreadsheet."
+      },
+      "ar": {
+        "headline": "غرامة التأخير *والتعويض*",
+        "subline": "اعرف مستحقاتك دون جدول بيانات."
+      }
+    },
+    {
+      "file": "09-calculator",
+      "en": {
+        "headline": "Know the *number*",
+        "subline": "Interest on an overdue invoice, calculated to the day."
+      },
+      "ar": {
+        "headline": "اعرف *الرقم*",
+        "subline": "فائدة الفاتورة المتأخرة محسوبة باليوم."
+      }
+    },
+    {
+      "file": "10-pro",
+      "en": {
+        "headline": "Everything, *unlocked*",
+        "subline": "No ads. One payment and it is yours to keep."
+      },
+      "ar": {
+        "headline": "كل شيء *مفتوح*",
+        "subline": "بلا إعلانات. دفعة واحدة تبقى لك."
+      }
+    }
   ],
   "header": {
-    "en": {"title": "Freelance *Contract Kit*", "subline": "11 contracts, 29 clauses and 14 client letters. English and Arabic."},
-    "ar": {"title": "عقود *العمل الحر*", "subline": "11 عقداً و29 بنداً و14 رسالة. بالعربية والإنجليزية."}
+    "en": {
+      "title": "Freelance *Contract Kit*",
+      "subline": "11 contracts, 29 clauses and 14 client letters. English and Arabic."
+    },
+    "ar": {
+      "title": "عقود *العمل الحر*",
+      "subline": "11 عقداً و29 بنداً و14 رسالة. بالعربية والإنجليزية."
+    }
   },
   "search": {
-    "en": {"title": "Freelance *Contract Kit*", "subline": "Templates, clauses, client letters and late-fee tools."},
-    "ar": {"title": "عقود *العمل الحر*", "subline": "نماذج وبنود ورسائل عملاء وحاسبات."}
+    "en": {
+      "title": "Freelance *Contract Kit*",
+      "subline": "Templates, clauses, client letters and late-fee tools."
+    },
+    "ar": {
+      "title": "عقود *العمل الحر*",
+      "subline": "نماذج وبنود ورسائل عملاء وحاسبات."
+    }
   },
   "feature": {
-    "en": {"headline": "Contracts that *hold up*", "subline": "Templates, clauses and client letters"},
-    "ar": {"headline": "عقود *تصمد*", "subline": "نماذج وبنود ورسائل عملاء"}
+    "en": {
+      "headline": "Contracts that *hold up*",
+      "subline": "Templates, clauses and client letters"
+    },
+    "ar": {
+      "headline": "عقود *تصمد*",
+      "subline": "نماذج وبنود ورسائل عملاء"
+    }
   }
 }

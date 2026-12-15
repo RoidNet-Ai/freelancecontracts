@@ -500,4 +500,36 @@ const List<Clause> clauses = [
     textAr:
         'هذه الاتفاقية هي الاتفاق الكامل بين الطرفين وتحل محل كل المناقشات والعروض والإقرارات السابقة. ولا يسري أي تعديل إلا إذا كان كتابةً وباتفاق الطرفين.',
   ),
+  Clause(
+    id: 'c-change-order',
+    groupId: 'scope',
+    titleEn: 'Changes in writing',
+    titleAr: 'التغييرات كتابةً',
+    plainEn:
+        'Extra work needs a written yes and a price before you do it. Without this line, "can you just add" is free.',
+    plainAr:
+        'العمل الإضافي يحتاج موافقة كتابية وسعراً قبل تنفيذه. وبدون هذا البند يصبح "أضف هذا فقط" مجانياً.',
+    useEn: 'Every fixed-price project, and any project with a written brief.',
+    useAr: 'كل مشروع بسعر ثابت، وأي مشروع له موجز مكتوب.',
+    textEn:
+        'Any change to the scope, deliverables or timeline must be agreed in writing before the work is carried out. The Contractor will state the effect of the change on the fee and the delivery date, and no change is binding until the Client confirms it in writing.',
+    textAr:
+        'يجب الاتفاق كتابةً على أي تغيير في النطاق أو المُسلَّمات أو الجدول قبل تنفيذ العمل. ويبيّن المتعاقد أثر التغيير على الأجر وتاريخ التسليم، ولا يُلزم أي تغيير إلا بعد تأكيد العميل كتابةً.',
+  ),
+  Clause(
+    id: 'c-late-payment-interest',
+    groupId: 'payment',
+    titleEn: 'Interest on late payment',
+    titleAr: 'فائدة التأخر في السداد',
+    plainEn:
+        'A dated, small, automatic charge changes the maths of paying you last. It is a deterrent, not a punishment.',
+    plainAr:
+        'رسم صغير تلقائي ومحدد بتاريخ يغيّر حساب تأخير الدفع لك. وهو رادع لا عقاب.',
+    useEn: 'Any contract with staged payments or a net-30 invoice.',
+    useAr: 'أي عقد بدفعات مرحلية أو فاتورة بأجل 30 يوماً.',
+    textEn:
+        'Invoices are payable within [14/30] days. Overdue amounts carry interest at [1.5]% per month from the due date until paid, and the Client covers reasonable costs of recovery. The Contractor may suspend work on [7] days notice while an invoice is overdue.',
+    textAr:
+        'تُسدد الفواتير خلال [14/30] يوماً. وتُحمّل المبالغ المتأخرة فائدة بنسبة [1.5]% شهرياً من تاريخ الاستحقاق حتى السداد، ويتحمل العميل التكاليف المعقولة للتحصيل. ويجوز للمتعاقد إيقاف العمل بإشعار مدته [7] أيام ما دامت الفاتورة متأخرة.',
+  ),
 ];
