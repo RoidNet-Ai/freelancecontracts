@@ -1,0 +1,232 @@
+import 'package:flutter/foundation.dart';
+
+/// Every string the UI draws, in English and Arabic. Arabic is written as
+/// Arabic (not a translation of English word order), and numbers stay in
+/// Latin digits everywhere, which the tests enforce.
+class AppStrings {
+  const AppStrings(this.locale);
+
+  final String locale;
+  bool get isAr => locale == 'ar';
+
+  static const Map<String, List<String>> table = {
+    'appName': ['Freelance Contract Kit', 'عقود العمل الحر'],
+    'appTagline': [
+      'Contracts, clauses and client letters that hold up.',
+      'عقود وبنود ورسائل عملاء تحمي حقك.',
+    ],
+    'homeTemplates': ['Contracts', 'العقود'],
+    'homeClauses': ['Clauses', 'البنود'],
+    'homeLetters': ['Letters', 'الرسائل'],
+    'homeTools': ['Tools', 'الأدوات'],
+    'homeSaved': ['Saved', 'المحفوظات'],
+    'homeChecklist': ['Checklist', 'قائمة الفحص'],
+    'settings': ['Settings', 'الإعدادات'],
+    'language': ['Language', 'اللغة'],
+    'english': ['English', 'الإنجليزية'],
+    'arabic': ['Arabic', 'العربية'],
+    'search': ['Search', 'بحث'],
+    'searchHint': ['Search contracts, clauses, letters', 'ابحث في العقود والبنود والرسائل'],
+    'noResults': ['Nothing matches that search.', 'لا يوجد ما يطابق هذا البحث.'],
+    'copy': ['Copy', 'نسخ'],
+    'copied': ['Copied', 'تم النسخ'],
+    'share': ['Share', 'مشاركة'],
+    'save': ['Save', 'حفظ'],
+    'saved': ['Saved', 'تم الحفظ'],
+    'delete': ['Delete', 'حذف'],
+    'cancel': ['Cancel', 'إلغاء'],
+    'done': ['Done', 'تم'],
+    'close': ['Close', 'إغلاق'],
+    'next': ['Next', 'التالي'],
+    'back': ['Back', 'رجوع'],
+    'start': ['Start', 'ابدأ'],
+    'continue': ['Continue', 'متابعة'],
+    'build': ['Build contract', 'أنشئ العقد'],
+    'preview': ['Preview', 'معاينة'],
+    'edit': ['Edit', 'تعديل'],
+    'reset': ['Reset', 'إعادة تعيين'],
+    'clear': ['Clear', 'مسح'],
+    'all': ['All', 'الكل'],
+    'readMore': ['Read more', 'اقرأ المزيد'],
+    'whatItMeans': ['What it means', 'ماذا يعني'],
+    'whenToUse': ['When to use it', 'متى تستخدمه'],
+    'sampleWording': ['Sample wording', 'صياغة نموذجية'],
+    'whenToSend': ['When to send it', 'متى ترسلها'],
+    'subject': ['Subject', 'الموضوع'],
+    'body': ['Message', 'النص'],
+    'template': ['Template', 'النموذج'],
+    'clausesIncluded': ['Clauses in this contract', 'البنود في هذا العقد'],
+    'fields': ['Your details', 'بياناتك'],
+    'fieldClient': ['Client name', 'اسم العميل'],
+    'fieldClientHint': ['e.g. Northwind Studio', 'مثال: شركة النور'],
+    'fieldFreelancer': ['Your name or business', 'اسمك أو اسم نشاطك'],
+    'fieldFreelancerHint': ['e.g. Sara Haddad Design', 'مثال: سارة حداد للتصميم'],
+    'fieldProject': ['Project title', 'اسم المشروع'],
+    'fieldProjectHint': ['e.g. Brand identity refresh', 'مثال: تجديد الهوية البصرية'],
+    'fieldScope': ['What you will deliver', 'ما ستقدمه'],
+    'fieldScopeHint': ['Deliverables, in a sentence or two', 'المخرجات في سطر أو سطرين'],
+    'fieldFee': ['Fee', 'الأجر'],
+    'fieldFeeHint': ['e.g. 2,400 USD', 'مثال: 2400 دولار'],
+    'fieldDeposit': ['Deposit', 'الدفعة المقدمة'],
+    'fieldDepositHint': ['e.g. 50% on signing', 'مثال: 50% عند التوقيع'],
+    'fieldTerms': ['Payment terms', 'شروط الدفع'],
+    'fieldTermsHint': ['e.g. Net 14 from invoice date', 'مثال: خلال 14 يوماً من تاريخ الفاتورة'],
+    'fieldRevisions': ['Revisions included', 'عدد المراجعات المشمولة'],
+    'fieldRevisionsHint': ['e.g. Two rounds', 'مثال: جولتان'],
+    'fieldStart': ['Start date', 'تاريخ البدء'],
+    'fieldDeadline': ['Delivery date', 'تاريخ التسليم'],
+    'fieldJurisdiction': ['Governing law', 'القانون الحاكم'],
+    'fieldJurisdictionHint': ['e.g. England and Wales', 'مثال: قوانين دولة الإمارات'],
+    'fieldLateFee': ['Late payment fee', 'غرامة التأخير'],
+    'fieldLateFeeHint': ['e.g. 1.5% per month', 'مثال: 1.5% شهرياً'],
+    'fieldNotes': ['Anything else', 'أي تفاصيل أخرى'],
+    'fieldNotesHint': ['Optional clause or note', 'بند أو ملاحظة اختيارية'],
+    'required': ['Required', 'مطلوب'],
+    'emptyContract': ['Fill the client and project fields first.', 'املأ بيانات العميل والمشروع أولاً.'],
+    'signBlock': ['Signatures', 'التوقيعات'],
+    'signFreelancer': ['Freelancer signature and date', 'توقيع المستقل والتاريخ'],
+    'signClient': ['Client signature and date', 'توقيع العميل والتاريخ'],
+    'toolLateFee': ['Late fee calculator', 'حاسبة غرامة التأخير'],
+    'toolDeposit': ['Deposit split', 'تقسيم الدفعة'],
+    'toolKillFee': ['Cancellation payout', 'تعويض الإلغاء'],
+    'toolRateCheck': ['Day rate from project fee', 'الأجر اليومي من قيمة المشروع'],
+    'calcInvoice': ['Invoice amount', 'قيمة الفاتورة'],
+    'calcDaysLate': ['Days late', 'أيام التأخير'],
+    'calcRate': ['Monthly rate (%)', 'النسبة الشهرية (%)'],
+    'calcResult': ['Result', 'النتيجة'],
+    'calcLateFeeResult': ['Late fee owed', 'غرامة التأخير المستحقة'],
+    'calcTotal': ['New invoice total', 'إجمالي الفاتورة الجديد'],
+    'calcProjectFee': ['Project fee', 'قيمة المشروع'],
+    'calcWorkDays': ['Working days', 'أيام العمل'],
+    'calcDayRate': ['Day rate', 'الأجر اليومي'],
+    'calcDepositPct': ['Deposit (%)', 'نسبة الدفعة (%)'],
+    'calcDepositNow': ['Due now', 'المستحق الآن'],
+    'calcBalance': ['Balance on delivery', 'المتبقي عند التسليم'],
+    'calcKillFeePct': ['Cancellation fee (%)', 'نسبة التعويض (%)'],
+    'calcKillFeeResult': ['Payout if cancelled', 'التعويض عند الإلغاء'],
+    'checklistIntro': [
+      'Run this before you send a contract, and again before you sign one.',
+      'مر على هذه القائمة قبل إرسال العقد، ومرة أخرى قبل التوقيع.',
+    ],
+    'checklistProgress': ['Done', 'المكتمل'],
+    'savedEmpty': [
+      'Contracts you build are saved here, on this device only.',
+      'العقود التي تنشئها تُحفظ هنا على جهازك فقط.',
+    ],
+    'savedAt': ['Saved', 'حُفظ'],
+    'deleteSaved': ['Delete this contract?', 'حذف هذا العقد؟'],
+    'onboardingTitle1': ['Never work without a contract', 'لا تعمل بلا عقد'],
+    'onboardingBody1': [
+      'Ten contracts written for freelance work, ready to fill in and send. Fixed fee, hourly, retainer, NDA, subcontracting and more.',
+      'عشرة عقود مكتوبة للعمل الحر، جاهزة للتعبئة والإرسال. مبلغ ثابت، بالساعة، شهري، اتفاقية سرية، تعاقد من الباطن وغيرها.',
+    ],
+    'onboardingTitle2': ['Know what every clause does', 'اعرف وظيفة كل بند'],
+    'onboardingBody2': [
+      'A clause library in plain language: what it means, when to insist on it, and the wording that has held up.',
+      'مكتبة بنود بلغة واضحة: ماذا يعني البند، ومتى تتمسك به، والصياغة التي تصمد.',
+    ],
+    'onboardingTitle3': ['Letters for the hard part', 'رسائل للحظة الصعبة'],
+    'onboardingBody3': [
+      'Chasing a late invoice, refusing free extra work, raising your price, ending a project well. Written, polite, firm.',
+      'متابعة فاتورة متأخرة، رفض عمل إضافي مجاني، رفع سعرك، إنهاء مشروع بلياقة. مكتوبة وبأدب وحزم.',
+    ],
+    'disclaimer': [
+      'Templates and guidance, not legal advice. Laws differ by country and by project; for a large or unusual engagement, have a lawyer read the final contract.',
+      'هذه نماذج وإرشادات وليست استشارة قانونية. تختلف القوانين بين الدول وبين المشاريع؛ في الأعمال الكبيرة أو غير المعتادة، اطلب من محامٍ مراجعة العقد النهائي.',
+    ],
+    'legalNote': ['Legal', 'قانوني'],
+    'settingsGeneral': ['General', 'عام'],
+    'settingsAbout': ['About', 'حول التطبيق'],
+    'settingsRemoveAds': ['Remove ads', 'إزالة الإعلانات'],
+    'settingsRate': ['Rate this app', 'قيّم التطبيق'],
+    'settingsShare': ['Tell a freelancer', 'أخبر مستقلاً'],
+    'settingsPrivacy': ['Privacy policy', 'سياسة الخصوصية'],
+    'settingsTerms': ['Terms of use', 'شروط الاستخدام'],
+    'settingsOurApps': ['More apps', 'تطبيقات أخرى'],
+    'settingsSupport': ['Contact us', 'اتصل بنا'],
+    'settingsVersion': ['Version', 'الإصدار'],
+    'settingsWhatsapp': ['WhatsApp channel', 'قناة واتساب'],
+    'paywallTitle': ['Everything unlocked', 'كل شيء مفتوح'],
+    'paywallFree': [
+      'Three contracts, six clauses and four letters are free, forever.',
+      'ثلاثة عقود وستة بنود وأربع رسائل مجانية للأبد.',
+    ],
+    'paywallPro': [
+      'Pro opens every contract, the whole clause library, every letter and every tool, with no ads.',
+      'يفتح Pro كل العقود ومكتبة البنود كاملة وكل الرسائل وكل الأدوات، بلا إعلانات.',
+    ],
+    'paywallYearly': ['Yearly', 'سنوي'],
+    'paywallLifetime': ['Lifetime', 'مدى الحياة'],
+    'paywallBest': ['Best value', 'الأفضل قيمة'],
+    'paywallBuy': ['Unlock', 'افتح'],
+    'paywallRestore': ['Restore purchase', 'استعادة الشراء'],
+    'paywallClose': ['Not now', 'ليس الآن'],
+    'paywallUnavailable': [
+      'Purchases are not available right now. Try again later.',
+      'الشراء غير متاح حالياً. حاول لاحقاً.',
+    ],
+    'lockedTitle': ['Part of Pro', 'ضمن Pro'],
+    'lockedBody': [
+      'Unlock the full library to read this one.',
+      'افتح المكتبة كاملة لقراءة هذا.',
+    ],
+    'unlock': ['See Pro', 'شاهد Pro'],
+    'free': ['Free', 'مجاني'],
+    'pro': ['Pro', 'Pro'],
+    'step': ['Step', 'خطوة'],
+    'of': ['of', 'من'],
+    'words': ['words', 'كلمة'],
+    'contractKit': ['Contract kit', 'حزمة العقد'],
+    'openTemplate': ['Open template', 'افتح النموذج'],
+    'useTemplate': ['Use this template', 'استخدم هذا النموذج'],
+    'placeholdersNote': [
+      'Fill the fields and the wording below fills itself in.',
+      'املأ الحقول وستُستبدل الأقواس في النص تلقائياً.',
+    ],
+    'rawTemplate': ['Blank template', 'النموذج الفارغ'],
+    'filled': ['Filled', 'معبأ'],
+    'copyContract': ['Copy contract', 'انسخ العقد'],
+    'shareContract': ['Share contract', 'شارك العقد'],
+    'saveContract': ['Save to device', 'احفظ على الجهاز'],
+    'groups': ['Groups', 'المجموعات'],
+    'viewAll': ['View all', 'عرض الكل'],
+    'proBadge': ['PRO', 'PRO'],
+    'adsOff': ['No ads with Pro', 'بلا إعلانات مع Pro'],
+  };
+
+  static const List<String> locales = ['en', 'ar'];
+
+  String operator [](String key) {
+    final row = table[key];
+    if (row == null) return key;
+    return isAr ? row[1] : row[0];
+  }
+
+  String get appName => this['appName'];
+  String get tagline => this['appTagline'];
+  String get disclaimerText => this['disclaimer'];
+}
+
+/// The locale every widget reads. A ValueNotifier keeps the whole tree in
+/// one language without threading a context through every screen.
+final ValueNotifier<String> appLocale = ValueNotifier<String>('en');
+
+AppStrings get s => AppStrings(appLocale.value);
+
+/// Numbers are Latin digits in both languages, always.
+String num0(num value) => value.toStringAsFixed(0);
+
+String num2(num value) => value.toStringAsFixed(2);
+
+String money(num value, [String symbol = '']) {
+  final parts = value.abs().toStringAsFixed(2).split('.');
+  final head = parts[0];
+  final buffer = StringBuffer();
+  for (var i = 0; i < head.length; i++) {
+    if (i > 0 && (head.length - i) % 3 == 0) buffer.write(',');
+    buffer.write(head[i]);
+  }
+  final sign = value < 0 ? '-' : '';
+  final out = '$sign$buffer.${parts[1]}';
+  return symbol.isEmpty ? out : '$out $symbol';
+}
