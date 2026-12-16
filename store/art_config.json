@@ -24,16 +24,16 @@
       }
     },
     {
-      "file": "02-template",
+      "file": "02-flow",
       "en": {
-        "headline": "Every clause in *plain words*",
-        "subline": "Know what you are signing before the client does.",
-        "keyword": "PLAIN ENGLISH"
+        "headline": "Each clause, *four steps*",
+        "subline": "What it means, when to insist, what they will say, the wording.",
+        "keyword": "STEP 1 OF 4"
       },
       "ar": {
-        "headline": "كل بند *بلغة واضحة*",
-        "subline": "اعرف ما توقّعه قبل أن يعرفه العميل.",
-        "keyword": "بلغة واضحة"
+        "headline": "كل بند *أربع خطوات*",
+        "subline": "معناه، ومتى تصرّ عليه، وما سيقولونه، والصياغة.",
+        "keyword": "الخطوة 1 من 4"
       }
     },
     {
@@ -50,16 +50,16 @@
       }
     },
     {
-      "file": "04-builder-filled",
+      "file": "03-flow-wording",
       "en": {
-        "headline": "Ready in *two minutes*",
-        "subline": "Copy it, share it, or keep it saved on the phone.",
-        "keyword": "2 MINUTES"
+        "headline": "Paste the *wording*",
+        "subline": "Ready to copy, in both languages, one step at a time.",
+        "keyword": "THE WORDING"
       },
       "ar": {
-        "headline": "جاهز في *دقيقتين*",
-        "subline": "انسخه أو شاركه أو احفظه على هاتفك.",
-        "keyword": "دقيقتان"
+        "headline": "الصق *الصياغة*",
+        "subline": "جاهزة للنسخ، بالعربية والإنجليزية، خطوة بخطوة.",
+        "keyword": "الصياغة"
       }
     },
     {

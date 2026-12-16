@@ -23,6 +23,8 @@ import 'package:freelancecontracts/features/paywall_page.dart';
 import 'package:freelancecontracts/features/template_page.dart';
 import 'package:freelancecontracts/features/tools_page.dart';
 import 'package:freelancecontracts/main.dart';
+import 'package:freelancecontracts/content/clauses.dart';
+import 'package:freelancecontracts/features/clause_flow.dart';
 
 Future<void> _fonts() async {
   final root = Platform.environment['FLUTTER_ROOT'];
@@ -83,7 +85,7 @@ void main() {
     final template = templates.first;
     final key = GlobalKey();
 
-    Future<void> shot(String name, Widget page) async {
+    Future<void> shot(String name, Widget page, {int taps = 0}) async {
       await tester.pumpWidget(
         ContractKitApp(
           store: store,
@@ -104,6 +106,12 @@ void main() {
       );
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 220));
+      }
+      for (var t = 0; t < taps; t++) {
+        await tester.tap(find.byType(FilledButton).last);
+        for (var i = 0; i < 4; i++) {
+          await tester.pump(const Duration(milliseconds: 220));
+        }
       }
       await _write(tester, key, lang, name);
     }
@@ -132,5 +140,8 @@ void main() {
       const CalculatorPage(kind: ToolKind.lateFee, title: 'Late fee'),
     );
     await shot('10-pro', PaywallPage(store: store));
+    await shot('02-flow', SizedBox(width: 440, height: 956, child: ClauseFlow(clause: clauses.first)));
+    await shot('03-flow-wording', SizedBox(width: 440, height: 956, child: ClauseFlow(clause: clauses.first)),
+        taps: 3);
   });
 }

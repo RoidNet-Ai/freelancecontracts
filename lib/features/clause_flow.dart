@@ -113,7 +113,7 @@ class _ClauseFlowState extends State<ClauseFlow> {
                         child: Text(s['back']),
                       ),
                     const Spacer(),
-                    FilledButton(
+                    Flexible(child: FilledButton(
                       onPressed: () {
                         if (last) {
                           Navigator.of(context).pop();
@@ -122,7 +122,7 @@ class _ClauseFlowState extends State<ClauseFlow> {
                         }
                       },
                       child: Text(last ? s['done'] : s['next']),
-                    ),
+                    )),
                   ],
                 ),
               ),
