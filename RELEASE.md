@@ -2,8 +2,8 @@
 
 ## 1.0.0 (unreleased)
 
-First build: 11 contracts, 29 clauses, 14 letters, 4 calculators and an
-18-point checklist, in English and Arabic.
+First build: 11 contracts, 36 clauses, 19 letters, a 10-step late-payment
+ladder, 4 calculators and a 24-point checklist, in English and Arabic.
 
 Blocked before any store submission:
 
