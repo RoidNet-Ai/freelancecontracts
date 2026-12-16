@@ -20,6 +20,8 @@ class AppStrings {
     'heroLetters': ['The words for the awkward emails.', 'كلمات الرسائل المحرجة جاهزة.'],
     'heroTools': ['Four calculators and a late-payment ladder.', 'أربع حاسبات وسلّم للتأخر في السداد.'],
     'heroChecklist': ['Check it off before you sign.', 'راجعها قبل أن توقّع.'],
+    'countClauses': ['{n} Clauses', '{n} بنداً'],
+    'countLetters': ['{n} Letters', '{n} رسالة'],
     'flowExample': ['For example', 'مثال'],
     'flowRisk': ['Without it', 'بدونه'],
     'homeTemplates': ['Contracts', 'العقود'],

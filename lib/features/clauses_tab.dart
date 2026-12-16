@@ -57,7 +57,7 @@ class _ClausesTabState extends State<ClausesTab> {
                       children: [
                         HeroBanner(
                           scene: Scene.clauses,
-                          title: '${clauses.length} ${s['homeClauses']}',
+                          title: s['countClauses'].replaceAll('{n}', '${clauses.length}'),
                           line: s['heroClauses'],
                           tint: tintFor('scope'),
                         ),

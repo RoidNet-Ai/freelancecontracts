@@ -51,7 +51,7 @@ class _LettersTabState extends State<LettersTab> {
                       children: [
                         HeroBanner(
                           scene: Scene.letters,
-                          title: '${letters.length} ${s['homeLetters']}',
+                          title: s['countLetters'].replaceAll('{n}', '${letters.length}'),
                           line: s['heroLetters'],
                           tint: tintFor('relation2'),
                         ),

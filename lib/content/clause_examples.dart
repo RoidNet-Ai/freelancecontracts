@@ -3,7 +3,7 @@
 const Map<String, List<String>> clauseExamples = {
   'c-deposit': [
     'Sara quotes 2,400 USD for a brand refresh. The client signs, then goes quiet for a month. With a 50% deposit, she has 1,200 USD for the work she already did.',
-    'تعرض سارة 2400 دولار لتجديد هوية. يوقّع العميل ثم يختفي شهراً. ومع دفعة مقدمة 50% يكون معها 1200 دولار مقابل ما أنجزته.',
+    'تسعّر سارة تجديد هوية بـ2400 دولار. يوقّع العميل ثم يختفي شهراً. ومع دفعة مقدمة 50 بالمئة يكون معها 1200 دولار مقابل ما أنجزته.',
     'Without it you start on a promise, and a promise does not pay rent.',
     'بدونها تبدأ بوعد، والوعد لا يدفع الإيجار.',
   ],
@@ -15,7 +15,7 @@ const Map<String, List<String>> clauseExamples = {
   ],
   'c-late-interest': [
     'An invoice for 2,000 USD is due on the 1st. The contract says 1.5% a month. On the 15th the client sees a number on the reminder and pays.',
-    'فاتورة بـ2000 دولار تستحق في الأول. ينص العقد على 1.5% شهرياً. وفي الخامس عشر يرى العميل رقماً في التذكير ويدفع.',
+    'فاتورة بـ2000 دولار تستحق في الأول. ينص العقد على 1.5 بالمئة شهرياً. وفي الخامس عشر يرى العميل رقماً في التذكير ويدفع.',
     'Without it a late payment costs the client nothing and costs you everything.',
     'بدونه لا يكلف التأخير العميل شيئاً ويكلفك كل شيء.',
   ],
@@ -39,7 +39,7 @@ const Map<String, List<String>> clauseExamples = {
   ],
   'c-revisions': [
     'The fee includes two rounds. Round three arrives with a new logo idea. You send a short quote for that round.',
-    'يشمل الأجر جولتين. تصل الجولة الثالثة بفكرة شعار جديدة. فترسل عرضاً قصيراً لهذه الجولة.',
+    'يشمل الأجر جولتين. تصل الجولة الثالثة بفكرة شعار جديدة. فترسل عرض سعر قصيراً لهذه الجولة.',
     'Without it the project ends when the client is bored, not when the work is done.',
     'بدونه ينتهي المشروع حين يملّ العميل لا حين يكتمل العمل.',
   ],
@@ -225,7 +225,7 @@ const Map<String, List<String>> clauseExamples = {
   ],
   'c-rush-fee': [
     'The client wants a 5-day job in 2 days. You quote the normal fee plus 25% and confirm the new date in writing.',
-    'يريد العميل عمل خمسة أيام في يومين. تعرض الأجر المعتاد وزيادة 25% وتؤكد الموعد الجديد كتابةً.',
+    'يريد العميل عمل خمسة أيام في يومين. تسعّر بالأجر المعتاد مع زيادة 25 بالمئة وتؤكد الموعد الجديد كتابةً.',
     'Without it you rearrange your week for free.',
     'بدونه تعيد ترتيب أسبوعك مجاناً.',
   ],
@@ -237,7 +237,7 @@ const Map<String, List<String>> clauseExamples = {
   ],
   'c-source-files': [
     'A client wants the editable design file a month after delivery. You quote a fee for it, and both sides know it is a separate item.',
-    'يطلب عميل الملف القابل للتعديل بعد شهر من التسليم. تعرض سعراً له ويعرف الطرفان أنه بند منفصل.',
+    'يطلب عميل الملف القابل للتعديل بعد شهر من التسليم. تسعّره ويعرف الطرفان أنه بند منفصل.',
     'Without it the client expects your working files for free.',
     'بدونه يتوقع العميل ملفات عملك مجاناً.',
   ],
