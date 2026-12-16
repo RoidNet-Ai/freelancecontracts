@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:freelancecontracts/content/clause_examples.dart';
 import 'package:freelancecontracts/content/clause_extras.dart';
 import 'package:freelancecontracts/content/clauses.dart';
 
@@ -28,5 +29,23 @@ void main() {
       }
     }
     expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
+
+  test('every clause has a worked example and a risk, in both languages', () {
+    final latin = RegExp(r'[A-Za-z]{2,}');
+    final digits = RegExp(r'[\u0660-\u0669\u06F0-\u06F9]');
+    for (final c in clauses) {
+      final e = clauseExamples[c.id];
+      expect(e, isNotNull, reason: 'missing example: ${c.id}');
+      expect(e!.length, 4, reason: c.id);
+      for (final text in e) {
+        expect(text.trim().length, greaterThan(25), reason: c.id);
+      }
+      for (final ar in [e[1], e[3]]) {
+        expect(latin.hasMatch(ar), isFalse, reason: '${c.id}: $ar');
+        expect(digits.hasMatch(ar), isFalse, reason: c.id);
+      }
+    }
+    expect(clauseExamples.length, clauses.length);
   });
 }

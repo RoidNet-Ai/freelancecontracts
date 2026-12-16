@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../content/clause_examples.dart';
 import '../content/clause_extras.dart';
 import '../core/app_config.dart';
 import '../core/strings.dart';
@@ -27,9 +28,19 @@ class _ClauseFlowState extends State<ClauseFlow> {
     final c = widget.clause;
     final tint = tintFor(c.groupId);
     final pushback = clausePushbacks[c.id];
+    final example = clauseExamples[c.id];
+    final o = isAr ? 1 : 0;
     final steps = <_Step>[
-      _Step(motifForGroup(c.groupId), s['flowMeans'], body: c.plain(isAr)),
-      _Step(Motif.calendar, s['flowWhen'], body: c.use(isAr)),
+      _Step(motifForGroup(c.groupId), s['flowMeans'],
+          body: c.plain(isAr),
+          extraLabel: s['flowExample'],
+          extra: example?[o],
+          extraMotif: Motif.people),
+      _Step(Motif.calendar, s['flowWhen'],
+          body: c.use(isAr),
+          extraLabel: s['flowRisk'],
+          extra: example?[2 + o],
+          extraMotif: Motif.bell),
       _Step(Motif.chat, s['flowPushback'],
           quote: pushback == null || pushback.length < 2
               ? null
@@ -76,7 +87,7 @@ class _ClauseFlowState extends State<ClauseFlow> {
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
                 children: [
                   _StepPicture(step: step, tint: tint, number: _step + 1),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 22),
                   Text(step.title,
                       style: theme.textTheme.headlineSmall?.copyWith(color: AppConfig.seed)),
                   const SizedBox(height: 10),
@@ -97,6 +108,15 @@ class _ClauseFlowState extends State<ClauseFlow> {
                               height: 1.7, color: const Color(0xFF23221F))),
                     ),
                   if (step.quote != null) ..._bubbles(step.quote!, theme, tint),
+                  if (step.extra != null) ...[
+                    const SizedBox(height: 20),
+                    _ExtraCard(
+                      label: step.extraLabel!,
+                      text: step.extra!,
+                      motif: step.extraMotif!,
+                      tint: tint,
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -183,7 +203,7 @@ class _StepPicture extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 190,
+      height: 230,
       decoration: BoxDecoration(
         color: tint.soft,
         borderRadius: BorderRadius.circular(28),
@@ -204,15 +224,15 @@ class _StepPicture extends StatelessWidget {
                 radius: 70, backgroundColor: tint.base.withValues(alpha: 0.1)),
           ),
           Container(
-            width: 132,
-            height: 132,
+            width: 150,
+            height: 150,
             decoration: BoxDecoration(
               color: Pal.sheet,
               shape: BoxShape.circle,
               border: Border.all(color: Pal.navy, width: 1.6),
             ),
             alignment: Alignment.center,
-            child: MotifArt(step.motif, size: 92, accent: tint.base),
+            child: MotifArt(step.motif, size: 100, accent: tint.base),
           ),
           PositionedDirectional(
             start: 16,
@@ -236,11 +256,78 @@ class _StepPicture extends StatelessWidget {
 
 class _Step {
   const _Step(this.motif, this.title,
-      {this.body, this.quote, this.paste = false});
+      {this.body,
+      this.quote,
+      this.paste = false,
+      this.extraLabel,
+      this.extra,
+      this.extraMotif});
 
   final Motif motif;
   final String title;
   final String? body;
   final String? quote;
   final bool paste;
+  final String? extraLabel;
+  final String? extra;
+  final Motif? extraMotif;
+}
+
+/// A tinted card with a small picture: the worked example, or what goes
+/// wrong without the clause.
+class _ExtraCard extends StatelessWidget {
+  const _ExtraCard({
+    required this.label,
+    required this.text,
+    required this.motif,
+    required this.tint,
+  });
+
+  final String label;
+  final String text;
+  final Motif motif;
+  final Tint tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: tint.soft,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 62,
+            height: 62,
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Pal.sheet,
+              shape: BoxShape.circle,
+              border: Border.all(color: Pal.navy, width: 1.4),
+            ),
+            child: MotifArt(motif, size: 46, accent: tint.base),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label,
+                    style: theme.textTheme.labelLarge
+                        ?.copyWith(color: tint.base, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 6),
+                Text(text,
+                    style: theme.textTheme.bodyLarge
+                        ?.copyWith(height: 1.65, color: Pal.navy)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

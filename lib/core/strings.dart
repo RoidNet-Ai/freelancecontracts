@@ -20,6 +20,8 @@ class AppStrings {
     'heroLetters': ['The words for the awkward emails.', 'كلمات الرسائل المحرجة جاهزة.'],
     'heroTools': ['Four calculators and a late-payment ladder.', 'أربع حاسبات وسلّم للتأخر في السداد.'],
     'heroChecklist': ['Check it off before you sign.', 'راجعها قبل أن توقّع.'],
+    'flowExample': ['For example', 'مثال'],
+    'flowRisk': ['Without it', 'بدونه'],
     'homeTemplates': ['Contracts', 'العقود'],
     'homeClauses': ['Clauses', 'البنود'],
     'homeLetters': ['Letters', 'الرسائل'],
@@ -157,8 +159,8 @@ class AppStrings {
       'ثلاثة عقود وستة بنود وأربع رسائل مجانية للأبد.',
     ],
     'paywallPro': [
-      'Pro opens every contract, the whole clause library, every letter and every tool, with no ads.',
-      'يفتح Pro كل العقود ومكتبة البنود كاملة وكل الرسائل وكل الأدوات، بلا إعلانات.',
+      'Pro opens every contract, the whole clause library, every letter and every tool, and removes all ads.',
+      'يفتح Pro كل العقود ومكتبة البنود كاملة وكل الرسائل وكل الأدوات، ويزيل كل الإعلانات.',
     ],
     'paywallYearly': ['Yearly', 'سنوي'],
     'paywallLifetime': ['Lifetime', 'مدى الحياة'],
@@ -196,7 +198,7 @@ class AppStrings {
     'groups': ['Groups', 'المجموعات'],
     'viewAll': ['View all', 'عرض الكل'],
     'proBadge': ['PRO', 'PRO'],
-    'adsOff': ['No ads with Pro', 'بلا إعلانات مع Pro'],
+    'adsOff': ['Remove all ads with Pro', 'إزالة كل الإعلانات مع Pro'],
     'toolLadder': ['Late-payment ladder', 'سلّم التأخير في السداد'],
     'ladderTitle': ['When the client does not pay', 'حين لا يدفع العميل'],
     'ladderLead': [

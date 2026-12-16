@@ -32,19 +32,19 @@
       },
       "ar": {
         "headline": "كل بند *أربع خطوات*",
-        "subline": "معناه، ومتى تصرّ عليه، وما سيقولونه، والصياغة.",
+        "subline": "معناه، ومتى تتمسك به، وما سيقولونه، والصياغة.",
         "keyword": "الخطوة 1 من 4"
       }
     },
     {
       "file": "03-builder",
       "en": {
-        "headline": "Ten fields, then *the contract*",
+        "headline": "Fill it in, *get the contract*",
         "subline": "Your details, the fee, the dates. The wording does the rest.",
         "keyword": "BUILDER"
       },
       "ar": {
-        "headline": "عشرة حقول *وعقد جاهز*",
+        "headline": "املأ الحقول *واحصل على العقد*",
         "subline": "بياناتك والأجر والتواريخ، والصياغة تكمل الباقي.",
         "keyword": "منشئ العقد"
       }
@@ -131,12 +131,12 @@
       "file": "10-pro",
       "en": {
         "headline": "Everything, *unlocked*",
-        "subline": "No ads. One payment and it is yours to keep.",
+        "subline": "Remove all ads. One payment and it is yours to keep.",
         "keyword": "PRO"
       },
       "ar": {
         "headline": "كل شيء *مفتوح*",
-        "subline": "بلا إعلانات. دفعة واحدة تبقى لك.",
+        "subline": "إزالة كل الإعلانات. دفعة واحدة تبقى لك.",
         "keyword": "برو"
       }
     }
@@ -148,7 +148,7 @@
     },
     "ar": {
       "title": "عقود *العمل الحر*",
-      "subline": "{contracts} عقداً و{clauses} بنداً و14 رسالة. بالعربية والإنجليزية."
+      "subline": "{contracts} عقداً و{clauses} بنداً و{letters} رسالة. بالعربية والإنجليزية."
     }
   },
   "search": {
