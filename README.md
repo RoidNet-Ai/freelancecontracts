@@ -10,12 +10,14 @@ Nothing is published: this repo holds the build, the art and the listing copy.
 - 11 contract templates (fixed fee, hourly, retainer, design, web, writing,
   photo/video, social media, mutual NDA, subcontractor, change order), written
   out in full in both languages with `{{placeholders}}` the builder fills.
-- 29 clauses in 8 groups: what each one means, when to insist on it, and the
+- 36 clauses in 8 groups: what each one means, when to insist on it, and the
   wording to paste.
 - 14 client letters: the first nudge on a late invoice, the final notice, the
   scope-creep pushback, the rate rise, the clean handover.
 - 4 calculators: late fee, deposit split, cancellation payout, day rate.
-- An 18-point checklist before signing.
+- A 10-step late-payment ladder: what to do on day 3, 14, 21, 45 and 60, with
+  the words for each step.
+- A 24-point checklist before signing.
 - Free slice: 3 contracts, 6 clauses, 4 letters. Pro opens the rest, no ads.
 
 ## Structure

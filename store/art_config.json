@@ -14,12 +14,12 @@
       "file": "01-contracts",
       "en": {
         "headline": "Contracts that *hold up*",
-        "subline": "11 contracts, 36 clauses and 19 letters. In English and Arabic.",
+        "subline": "{contracts} contracts, {clauses} clauses and {letters} letters. In English and Arabic.",
         "keyword": "CONTRACTS"
       },
       "ar": {
         "headline": "عقود *تصمد* أمام أي خلاف",
-        "subline": "11 عقداً و36 بنداً و19 رسالة. بالعربية والإنجليزية.",
+        "subline": "{contracts} عقداً و{clauses} بنداً و{letters} رسالة. بالعربية والإنجليزية.",
         "keyword": "عقود"
       }
     },
@@ -65,12 +65,12 @@
     {
       "file": "05-clauses",
       "en": {
-        "headline": "36 clauses, *explained*",
+        "headline": "{clauses} clauses, *explained*",
         "subline": "What each one does, when to insist on it, and the exact wording.",
         "keyword": "CLAUSES"
       },
       "ar": {
-        "headline": "36 بنداً *مشروحاً*",
+        "headline": "{clauses} بنداً *مشروحاً*",
         "subline": "ماذا يفعل كل بند، ومتى تتمسك به، وصياغته الجاهزة.",
         "keyword": "البنود"
       }
@@ -91,7 +91,7 @@
     {
       "file": "07-checklist",
       "en": {
-        "headline": "24 checks before *you sign*",
+        "headline": "{checks} checks before *you sign*",
         "subline": "The traps that cost freelancers the most money.",
         "keyword": "CHECKLIST"
       },
@@ -144,11 +144,11 @@
   "header": {
     "en": {
       "title": "Freelance *Contract Kit*",
-      "subline": "11 contracts, 36 clauses and 14 client letters. English and Arabic."
+      "subline": "{contracts} contracts, {clauses} clauses and {letters} client letters. English and Arabic."
     },
     "ar": {
       "title": "عقود *العمل الحر*",
-      "subline": "11 عقداً و36 بنداً و14 رسالة. بالعربية والإنجليزية."
+      "subline": "{contracts} عقداً و{clauses} بنداً و14 رسالة. بالعربية والإنجليزية."
     }
   },
   "search": {
