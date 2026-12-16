@@ -10,6 +10,7 @@ import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 import 'paywall_page.dart';
 
 class LettersTab extends StatefulWidget {
@@ -26,7 +27,6 @@ class _LettersTabState extends State<LettersTab> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final isAr = s.isAr;
     final visible = letters
         .where((l) => _group == 'all' || l.groupId == _group)
@@ -49,18 +49,11 @@ class _LettersTabState extends State<LettersTab> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          s['homeLetters'],
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            color: AppConfig.seed,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${letters.length}',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFF6B6255),
-                          ),
+                        HeroBanner(
+                          scene: Scene.letters,
+                          title: '${letters.length} ${s['homeLetters']}',
+                          line: s['heroLetters'],
+                          tint: tintFor('relation2'),
                         ),
                       ],
                     ),
@@ -82,7 +75,17 @@ class _LettersTabState extends State<LettersTab> {
                       final letter = visible[i];
                       final index = letters.indexOf(letter);
                       final locked = !pro && index >= Billing.freeLetterCount;
+                      final inGroup = letters
+                          .where((x) => x.groupId == letter.groupId)
+                          .toList()
+                          .indexOf(letter);
                       return ContentTile(
+                        cover: DocCover(
+                          motif: motifForGroup(letter.groupId, inGroup),
+                          groupId: letter.groupId,
+                          width: 64,
+                          height: 82,
+                        ),
                         title: letter.title(isAr),
                         subtitle: letter.when(isAr),
                         locked: locked,

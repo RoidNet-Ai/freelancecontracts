@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/app_config.dart';
 import 'core/strings.dart';
+import 'widgets/art.dart';
 
 /// A section title with an optional count on the far side.
 class SectionTitle extends StatelessWidget {
@@ -71,6 +72,7 @@ class ContentTile extends StatelessWidget {
     required this.onTap,
     this.locked = false,
     this.trailing,
+    this.cover,
   });
 
   final String title;
@@ -78,6 +80,9 @@ class ContentTile extends StatelessWidget {
   final VoidCallback onTap;
   final bool locked;
   final Widget? trailing;
+
+  /// A picture shown first, in the start side of the tile.
+  final Widget? cover;
 
   @override
   Widget build(BuildContext context) {
@@ -89,8 +94,9 @@ class ContentTile extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              if (cover != null) ...[cover!, const SizedBox(width: 14)],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -223,4 +229,70 @@ void toast(BuildContext context, String message) {
         duration: const Duration(seconds: 2),
       ),
     );
+}
+
+
+/// The picture at the top of a main screen: a scene on the far side, the
+/// screen's name and one plain line on the near side.
+class HeroBanner extends StatelessWidget {
+  const HeroBanner({
+    super.key,
+    required this.scene,
+    required this.title,
+    required this.line,
+    this.tint = const Tint(Pal.copper, Color(0xFFF7E4D2)),
+    this.dark = true,
+    this.height = 176,
+  });
+
+  final Scene scene;
+  final String title;
+  final String line;
+  final Tint tint;
+  final bool dark;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final fg = dark ? Colors.white : Pal.navy;
+    return Stack(
+      children: [
+        SceneArt(scene, height: height, tint: tint, dark: dark),
+        Positioned.fill(
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: 20),
+              child: SizedBox(
+                width: MediaQuery.sizeOf(context).width * 0.4,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        color: fg,
+                        fontWeight: FontWeight.w800,
+                        height: 1.15,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      line,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: fg.withValues(alpha: 0.85),
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }

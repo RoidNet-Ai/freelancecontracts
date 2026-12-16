@@ -1,9 +1,20 @@
 import '../models.dart';
+import 'templates_more_a.dart';
+import 'templates_more_b.dart';
+import 'templates_more_c.dart';
 
 /// The contract library. Wording is deliberately plain: a client who can read
 /// it is a client who signs it, and a dispute is easier to settle when both
 /// sides understood the same sentences.
+/// The full library: the original eleven, then the later batches.
 const List<ContractTemplate> templates = [
+  ...baseTemplates,
+  ...templatesA,
+  ...templatesB,
+  ...templatesC,
+];
+
+const List<ContractTemplate> baseTemplates = [
   ContractTemplate(
     id: 'fixed-fee-project',
     groupId: 'project',

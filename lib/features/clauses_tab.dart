@@ -11,6 +11,7 @@ import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 import 'paywall_page.dart';
 
 class ClausesTab extends StatefulWidget {
@@ -28,7 +29,6 @@ class _ClausesTabState extends State<ClausesTab> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final isAr = s.isAr;
     final q = _query.trim().toLowerCase();
     final visible = clauses.where((c) {
@@ -55,18 +55,11 @@ class _ClausesTabState extends State<ClausesTab> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          s['homeClauses'],
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            color: AppConfig.seed,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${clauses.length}',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFF6B6255),
-                          ),
+                        HeroBanner(
+                          scene: Scene.clauses,
+                          title: '${clauses.length} ${s['homeClauses']}',
+                          line: s['heroClauses'],
+                          tint: tintFor('scope'),
                         ),
                         const SizedBox(height: 14),
                         TextField(
@@ -96,7 +89,17 @@ class _ClausesTabState extends State<ClausesTab> {
                       final clause = visible[i];
                       final index = clauses.indexOf(clause);
                       final locked = !pro && index >= Billing.freeClauseCount;
+                      final inGroup = clauses
+                          .where((x) => x.groupId == clause.groupId)
+                          .toList()
+                          .indexOf(clause);
                       return ContentTile(
+                        cover: DocCover(
+                          motif: motifForGroup(clause.groupId, inGroup),
+                          groupId: clause.groupId,
+                          width: 64,
+                          height: 82,
+                        ),
                         title: clause.title(isAr),
                         subtitle: clause.plain(isAr),
                         locked: locked,

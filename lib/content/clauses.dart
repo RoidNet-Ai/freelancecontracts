@@ -1,8 +1,14 @@
 import '../models.dart';
+import 'clauses_more.dart';
 
 /// The clause library. Each entry says what the clause does in plain words,
 /// when to insist on it, and the wording to paste.
 const List<Clause> clauses = [
+  ...baseClauses,
+  ...moreClauses,
+];
+
+const List<Clause> baseClauses = [
   Clause(
     id: 'c-deposit',
     groupId: 'payment',

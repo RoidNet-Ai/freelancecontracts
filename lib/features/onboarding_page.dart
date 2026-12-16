@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_config.dart';
 import '../core/strings.dart';
+import '../widgets/art.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key, required this.onDone});
@@ -16,11 +17,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final _controller = PageController();
   int _page = 0;
 
-  static const _icons = [
-    Icons.draw_outlined,
-    Icons.gavel_outlined,
-    Icons.outgoing_mail,
-  ];
+  static const _scenes = [Scene.welcome1, Scene.welcome2, Scene.welcome3];
+  static const _tints = ['project', 'scope', 'relation'];
 
   @override
   void dispose() {
@@ -54,18 +52,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                          width: 64,
-                          height: 64,
-                          decoration: BoxDecoration(
-                            color: AppConfig.seed,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Icon(
-                            _icons[i],
-                            color: Colors.white,
-                            size: 30,
-                          ),
+                        SceneArt(
+                          _scenes[i],
+                          height: 260,
+                          tint: tintFor(_tints[i]),
+                          dark: i == 0,
                         ),
                         const SizedBox(height: 28),
                         Text(title, style: theme.textTheme.displaySmall),

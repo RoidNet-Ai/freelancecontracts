@@ -4,6 +4,7 @@ import '../content/ladder.dart';
 import '../core/app_config.dart';
 import '../core/strings.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 
 /// The late-payment ladder: what to do on which day, and what to say.
 class LadderPage extends StatelessWidget {
@@ -20,6 +21,8 @@ class LadderPage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
           children: [
+            SceneArt(Scene.ladder, tint: tintFor('ending'), dark: true),
+            const SizedBox(height: 14),
             Text(
               s['ladderLead'],
               style: theme.textTheme.bodyMedium

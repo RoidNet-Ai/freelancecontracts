@@ -8,6 +8,7 @@ import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 import 'checklist_page.dart';
 import 'saved_page.dart';
 import 'template_page.dart';
@@ -60,18 +61,10 @@ class _ContractsTabState extends State<ContractsTab> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          s.appName,
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            color: AppConfig.seed,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          s.tagline,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFF6B6255),
-                          ),
+                        HeroBanner(
+                          scene: Scene.contracts,
+                          title: s.appName,
+                          line: s['heroContracts'],
                         ),
                         const SizedBox(height: 16),
                         TextField(
@@ -86,7 +79,7 @@ class _ContractsTabState extends State<ContractsTab> {
                           children: [
                             Expanded(
                               child: _QuickCard(
-                                icon: Icons.checklist_rtl,
+                                motif: Motif.checklist,
                                 label: s['homeChecklist'],
                                 onTap: () => Navigator.of(context).push(
                                   MaterialPageRoute(
@@ -99,7 +92,7 @@ class _ContractsTabState extends State<ContractsTab> {
                             const SizedBox(width: 10),
                             Expanded(
                               child: _QuickCard(
-                                icon: Icons.bookmark_border,
+                                motif: Motif.bookmark,
                                 label: s['homeSaved'],
                                 badge: '${widget.store.saved.length}',
                                 onTap: () => Navigator.of(context).push(
@@ -113,7 +106,7 @@ class _ContractsTabState extends State<ContractsTab> {
                             const SizedBox(width: 10),
                             Expanded(
                               child: _QuickCard(
-                                icon: Icons.calculate_outlined,
+                                motif: Motif.calc,
                                 label: s['homeTools'],
                                 onTap: () => Navigator.of(context).push(
                                   MaterialPageRoute(
@@ -157,6 +150,10 @@ class _ContractsTabState extends State<ContractsTab> {
                         final locked = !pro &&
                             !Billing.freeTemplateIds.contains(template.id);
                         return ContentTile(
+                          cover: DocCover(
+                            motif: motifForTemplate(template.id),
+                            groupId: template.groupId,
+                          ),
                           title: template.title(isAr),
                           subtitle: template.summary(isAr),
                           locked: locked,
@@ -190,13 +187,13 @@ class _ContractsTabState extends State<ContractsTab> {
 
 class _QuickCard extends StatelessWidget {
   const _QuickCard({
-    required this.icon,
+    required this.motif,
     required this.label,
     required this.onTap,
     this.badge,
   });
 
-  final IconData icon;
+  final Motif motif;
   final String label;
   final VoidCallback onTap;
   final String? badge;
@@ -219,7 +216,7 @@ class _QuickCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, size: 20, color: AppConfig.seed),
+                MotifArt(motif, size: 44),
                 const Spacer(),
                 if (badge != null && badge != '0')
                   Text(

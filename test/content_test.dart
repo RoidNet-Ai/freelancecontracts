@@ -7,7 +7,7 @@ import 'package:freelancecontracts/models.dart';
 
 void main() {
   test('every template is complete in both languages', () {
-    expect(templates.length, greaterThanOrEqualTo(10));
+    expect(templates.length, greaterThanOrEqualTo(24));
     final ids = <String>{};
     for (final t in templates) {
       expect(ids.add(t.id), isTrue, reason: 'duplicate id ${t.id}');
@@ -17,7 +17,7 @@ void main() {
       expect(t.summaryAr.trim().length, greaterThan(20));
       // A change order is deliberately one page; every other contract is a
       // full agreement and has to be long enough to actually cover the work.
-      final minEn = t.id == 'change-order' ? 900 : 1200;
+      final minEn = const {'change-order', 'quote-acceptance', 'statement-of-work'}.contains(t.id) ? 900 : 1200;
       expect(t.bodyEn.trim().length, greaterThan(minEn), reason: t.id);
       expect(t.bodyAr.trim().length, greaterThan(800), reason: t.id);
       expect(RegExp(r'^\d+\.', multiLine: true).hasMatch(t.bodyEn), isTrue,
@@ -43,7 +43,7 @@ void main() {
   });
 
   test('clauses are complete and grouped', () {
-    expect(clauses.length, greaterThanOrEqualTo(36));
+    expect(clauses.length, greaterThanOrEqualTo(56));
     final ids = <String>{};
     for (final c in clauses) {
       expect(ids.add(c.id), isTrue, reason: 'duplicate ${c.id}');

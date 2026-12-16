@@ -6,6 +6,7 @@ import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 import 'builder_page.dart';
 import 'paywall_page.dart';
 
@@ -64,10 +65,31 @@ class _TemplatePageState extends State<TemplatePage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
         children: [
-          Text(
-            template.summary(isAr),
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: const Color(0xFF4A443A),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: tintFor(template.groupId).soft,
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Row(
+              children: [
+                DocCover(
+                  motif: motifForTemplate(template.id),
+                  groupId: template.groupId,
+                  width: 96,
+                  height: 124,
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Text(
+                    template.summary(isAr),
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: Pal.navy,
+                      height: 1.5,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),

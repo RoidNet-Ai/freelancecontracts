@@ -5,6 +5,7 @@ import '../core/app_config.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 
 class ChecklistPage extends StatefulWidget {
   const ChecklistPage({super.key, required this.store});
@@ -28,6 +29,13 @@ class _ChecklistPageState extends State<ChecklistPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
         children: [
+          HeroBanner(
+            scene: Scene.checklist,
+            title: s['homeChecklist'],
+            line: s['heroChecklist'],
+            tint: tintFor('relation'),
+          ),
+          const SizedBox(height: 16),
           Text(
             s['checklistIntro'],
             style: theme.textTheme.bodyMedium?.copyWith(

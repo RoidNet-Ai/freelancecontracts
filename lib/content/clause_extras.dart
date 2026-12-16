@@ -1,6 +1,13 @@
+import 'clauses_more.dart';
+
 /// What a client says when they push on each clause, and the line that holds
 /// the clause without turning it into an argument.
 const Map<String, List<String>> clausePushbacks = {
+  ...basePushbacks,
+  ...morePushbacks,
+};
+
+const Map<String, List<String>> basePushbacks = {
   'c-deposit': [
     'Client: "We never pay deposits." You: "Then we start on the first milestone date, and the work holds until it is paid."',
     'العميل: "لا ندفع دفعات مقدمة أبداً." أنت: "إذن نبدأ في تاريخ المرحلة الأولى، ويُحجز العمل حتى سدادها."',

@@ -4,10 +4,10 @@ import '../content/clause_extras.dart';
 import '../core/app_config.dart';
 import '../core/strings.dart';
 import '../models.dart';
-import '../widgets/glyphs.dart';
+import '../widgets/art.dart';
 
 /// A clause in four steps: what it means, when to insist, what they will say,
-/// and the wording to paste. One idea per screen, with the progress visible.
+/// and the wording to paste. One idea and one picture per screen.
 class ClauseFlow extends StatefulWidget {
   const ClauseFlow({super.key, required this.clause});
 
@@ -25,19 +25,21 @@ class _ClauseFlowState extends State<ClauseFlow> {
     final theme = Theme.of(context);
     final isAr = s.isAr;
     final c = widget.clause;
+    final tint = tintFor(c.groupId);
     final pushback = clausePushbacks[c.id];
     final steps = <_Step>[
-      _Step(Glyph.situation, s['flowMeans'], body: c.plain(isAr)),
-      _Step(Glyph.prepare, s['flowWhen'], body: c.use(isAr)),
-      _Step(Glyph.say, s['flowPushback'],
-          quotes: pushback == null || pushback.length < 2
-              ? const []
-              : [pushback[isAr ? 1 : 0]]),
-      _Step(Glyph.close, s['flowWording'], body: c.text(isAr)),
+      _Step(motifForGroup(c.groupId), s['flowMeans'], body: c.plain(isAr)),
+      _Step(Motif.calendar, s['flowWhen'], body: c.use(isAr)),
+      _Step(Motif.chat, s['flowPushback'],
+          quote: pushback == null || pushback.length < 2
+              ? null
+              : pushback[isAr ? 1 : 0]),
+      _Step(Motif.pencil, s['flowWording'], body: c.text(isAr), paste: true),
     ];
     final step = steps[_step];
     final last = _step == steps.length - 1;
     return Scaffold(
+      backgroundColor: Pal.paper,
       appBar: AppBar(title: Text(c.title(isAr))),
       body: SafeArea(
         bottom: false,
@@ -47,25 +49,24 @@ class _ClauseFlowState extends State<ClauseFlow> {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
               child: Row(
                 children: [
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
-                      child: LinearProgressIndicator(
-                        value: (_step + 1) / steps.length,
-                        minHeight: 6,
-                        backgroundColor: const Color(0x14000000),
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(AppConfig.seed),
+                  for (var i = 0; i < steps.length; i++)
+                    Expanded(
+                      child: Container(
+                        height: 7,
+                        margin: const EdgeInsetsDirectional.only(end: 6),
+                        decoration: BoxDecoration(
+                          color: i <= _step ? tint.base : Pal.line,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 4),
                   Text(
                     s['flowStep']
                         .replaceAll('{n}', '${_step + 1}')
                         .replaceAll('{total}', '${steps.length}'),
                     style: theme.textTheme.labelMedium
-                        ?.copyWith(color: const Color(0xFF5E6659)),
+                        ?.copyWith(color: Pal.muted),
                   ),
                 ],
               ),
@@ -74,30 +75,29 @@ class _ClauseFlowState extends State<ClauseFlow> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
                 children: [
-                  Center(
-                    child: AppGlyph(step.glyph,
-                        size: 108, accent: AppConfig.seed),
-                  ),
-                  const SizedBox(height: 16),
+                  _StepPicture(step: step, tint: tint, number: _step + 1),
+                  const SizedBox(height: 18),
                   Text(step.title,
-                      style: theme.textTheme.headlineSmall
-                          ?.copyWith(color: AppConfig.seed)),
-                  const SizedBox(height: 12),
-                  if (step.body != null)
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                          color: AppConfig.seed, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 10),
+                  if (step.body != null && !step.paste)
                     Text(step.body!,
                         style:
-                            theme.textTheme.bodyLarge?.copyWith(height: 1.6)),
-                  for (final q in step.quotes)
+                            theme.textTheme.bodyLarge?.copyWith(height: 1.65)),
+                  if (step.paste)
                     Container(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppConfig.seed.withValues(alpha: 0.07),
-                        borderRadius: BorderRadius.circular(12),
+                        color: Pal.sheet,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: Pal.navy, width: 1.4),
                       ),
-                      child: Text(q,
-                          style:
-                              theme.textTheme.bodyLarge?.copyWith(height: 1.5)),
+                      child: Text(step.body!,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                              height: 1.7, color: const Color(0xFF23221F))),
                     ),
+                  if (step.quote != null) ..._bubbles(step.quote!, theme, tint),
                 ],
               ),
             ),
@@ -112,17 +112,19 @@ class _ClauseFlowState extends State<ClauseFlow> {
                         onPressed: () => setState(() => _step--),
                         child: Text(s['back']),
                       ),
-                    const Spacer(),
-                    Flexible(child: FilledButton(
-                      onPressed: () {
-                        if (last) {
-                          Navigator.of(context).pop();
-                        } else {
-                          setState(() => _step++);
-                        }
-                      },
-                      child: Text(last ? s['done'] : s['next']),
-                    )),
+                    if (_step > 0) const SizedBox(width: 12),
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: () {
+                          if (last) {
+                            Navigator.of(context).pop();
+                          } else {
+                            setState(() => _step++);
+                          }
+                        },
+                        child: Text(last ? s['done'] : s['next']),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -132,13 +134,114 @@ class _ClauseFlowState extends State<ClauseFlow> {
       ),
     );
   }
+
+  /// The stored line is "Client: ... You: ..."; show it as two chat bubbles.
+  List<Widget> _bubbles(String q, ThemeData theme, Tint tint) {
+    final marker = s.isAr ? 'أنت:' : 'You:';
+    final at = q.indexOf(marker);
+    final theirs = (at < 0 ? q : q.substring(0, at)).trim();
+    final yours = at < 0 ? '' : q.substring(at + marker.length).trim();
+    Widget bubble(String text, bool mine) => Align(
+          alignment: mine
+              ? AlignmentDirectional.centerEnd
+              : AlignmentDirectional.centerStart,
+          child: Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            constraints: const BoxConstraints(maxWidth: 330),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: mine ? Pal.navy : Colors.white,
+              borderRadius: BorderRadiusDirectional.only(
+                topStart: const Radius.circular(18),
+                topEnd: const Radius.circular(18),
+                bottomStart: Radius.circular(mine ? 18 : 4),
+                bottomEnd: Radius.circular(mine ? 4 : 18),
+              ),
+              border: Border.all(color: Pal.navy, width: 1.2),
+            ),
+            child: Text(
+              text,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                  height: 1.5, color: mine ? Colors.white : Pal.navy),
+            ),
+          ),
+        );
+    return [
+      bubble(theirs, false),
+      if (yours.isNotEmpty) bubble(yours, true),
+    ];
+  }
+}
+
+class _StepPicture extends StatelessWidget {
+  const _StepPicture(
+      {required this.step, required this.tint, required this.number});
+
+  final _Step step;
+  final Tint tint;
+  final int number;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 190,
+      decoration: BoxDecoration(
+        color: tint.soft,
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned(
+            right: -30,
+            top: -30,
+            child: CircleAvatar(
+                radius: 80, backgroundColor: tint.base.withValues(alpha: 0.14)),
+          ),
+          Positioned(
+            left: -20,
+            bottom: -40,
+            child: CircleAvatar(
+                radius: 70, backgroundColor: tint.base.withValues(alpha: 0.1)),
+          ),
+          Container(
+            width: 132,
+            height: 132,
+            decoration: BoxDecoration(
+              color: Pal.sheet,
+              shape: BoxShape.circle,
+              border: Border.all(color: Pal.navy, width: 1.6),
+            ),
+            alignment: Alignment.center,
+            child: MotifArt(step.motif, size: 92, accent: tint.base),
+          ),
+          PositionedDirectional(
+            start: 16,
+            top: 14,
+            child: Container(
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration:
+                  const BoxDecoration(color: Pal.navy, shape: BoxShape.circle),
+              child: Text('$number',
+                  style: const TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.w800)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Step {
-  const _Step(this.glyph, this.title, {this.body, this.quotes = const []});
+  const _Step(this.motif, this.title,
+      {this.body, this.quote, this.paste = false});
 
-  final Glyph glyph;
+  final Motif motif;
   final String title;
   final String? body;
-  final List<String> quotes;
+  final String? quote;
+  final bool paste;
 }

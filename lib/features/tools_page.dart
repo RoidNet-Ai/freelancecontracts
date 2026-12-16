@@ -5,6 +5,7 @@ import '../contract_engine.dart';
 import '../core/app_config.dart';
 import '../core/strings.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 import 'ladder_page.dart';
 
 enum ToolKind { lateFee, deposit, killFee, dayRate }
@@ -16,32 +17,42 @@ class ToolsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tools = [
-      (ToolKind.lateFee, s['toolLateFee'], Icons.timer_outlined),
-      (ToolKind.deposit, s['toolDeposit'], Icons.pie_chart_outline),
-      (ToolKind.killFee, s['toolKillFee'], Icons.cancel_outlined),
-      (ToolKind.dayRate, s['toolRateCheck'], Icons.today_outlined),
-      (ToolKind.dayRate, s['toolLadder'], Icons.stairs_outlined),
+      (ToolKind.lateFee, s['toolLateFee'], Motif.clock),
+      (ToolKind.deposit, s['toolDeposit'], Motif.pie),
+      (ToolKind.killFee, s['toolKillFee'], Motif.cancel),
+      (ToolKind.dayRate, s['toolRateCheck'], Motif.calendar),
+      (ToolKind.dayRate, s['toolLadder'], Motif.stairs),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(s['homeTools'])),
       body: ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 26),
-        itemCount: tools.length,
+        itemCount: tools.length + 1,
         separatorBuilder: (_, _) => const SizedBox(height: 10),
         itemBuilder: (context, i) {
-          final (kind, title, icon) = tools[i];
+          if (i == 0) {
+            return HeroBanner(
+              scene: Scene.tools,
+              title: s['homeTools'],
+              line: s['heroTools'],
+              tint: tintFor('payment'),
+            );
+          }
+          i = i - 1;
+          final (kind, title, motif) = tools[i];
           return Card(
             child: ListTile(
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               leading: Container(
-                width: 42,
-                height: 42,
+                width: 58,
+                height: 58,
+                padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: AppConfig.seed.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(12),
+                  color: tintFor('payment').soft,
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(icon, color: AppConfig.seed, size: 20),
+                child: MotifArt(motif, size: 46, accent: tintFor('payment').base),
               ),
               title: Text(title, style: theme.textTheme.titleMedium),
               trailing: const Icon(Icons.chevron_right, size: 20),
