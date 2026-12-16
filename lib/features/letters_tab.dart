@@ -52,8 +52,11 @@ class _LettersTabState extends State<LettersTab> {
                       children: [
                         HeroBanner(
                           scene: Scene.letters,
-                          title: s['countLetters'].replaceAll('{n}', '${letters.length}'),
-                          line: s['heroLetters'],
+                          title: s.appName,
+                          line: s['heroLettersCount'].replaceAll(
+                            '{n}',
+                            '${letters.length}',
+                          ),
                           tint: tintFor('relation2'),
                         ),
                       ],
@@ -146,11 +149,7 @@ class LetterPage extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
-                  Icons.schedule,
-                  size: 18,
-                  color: Color(0xFF8A7B63),
-                ),
+                const Icon(Icons.schedule, size: 18, color: Color(0xFF8A7B63)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -241,7 +240,8 @@ class LetterPage extends StatelessWidget {
                     onPressed: () async {
                       await Clipboard.setData(
                         ClipboardData(
-                          text: '${letterText(letter.subject(isAr), isAr)}\n\n${letterText(letter.body(isAr), isAr)}',
+                          text:
+                              '${letterText(letter.subject(isAr), isAr)}\n\n${letterText(letter.body(isAr), isAr)}',
                         ),
                       );
                       if (!context.mounted) return;
@@ -256,7 +256,8 @@ class LetterPage extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: () => SharePlus.instance.share(
                       ShareParams(
-                        text: '${letterText(letter.subject(isAr), isAr)}\n\n${letterText(letter.body(isAr), isAr)}',
+                        text:
+                            '${letterText(letter.subject(isAr), isAr)}\n\n${letterText(letter.body(isAr), isAr)}',
                         subject: letterText(letter.subject(isAr), isAr),
                       ),
                     ),

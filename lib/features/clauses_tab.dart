@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'clause_flow.dart';
+
 import 'package:flutter/services.dart';
 
 import '../content/clauses.dart';
@@ -57,8 +58,11 @@ class _ClausesTabState extends State<ClausesTab> {
                       children: [
                         HeroBanner(
                           scene: Scene.clauses,
-                          title: s['countClauses'].replaceAll('{n}', '${clauses.length}'),
-                          line: s['heroClauses'],
+                          title: s.appName,
+                          line: s['heroClausesCount'].replaceAll(
+                            '{n}',
+                            '${clauses.length}',
+                          ),
                           tint: tintFor('scope'),
                         ),
                         const SizedBox(height: 14),

@@ -51,9 +51,16 @@ class _SettingsTabState extends State<SettingsTab> {
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
           children: [
             Text(
-              s['settings'],
+              s.appName,
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: AppConfig.seed,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              s['settings'],
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: const Color(0xFF6B6255),
               ),
             ),
             const SizedBox(height: 14),
