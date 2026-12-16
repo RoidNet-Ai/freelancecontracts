@@ -48,11 +48,50 @@ Tint tintFor(String groupId) =>
     _tints[groupId] ?? const Tint(Pal.copper, Color(0xFFF7E4D2));
 
 enum Motif {
-  contract, coin, calendar, lock, clock, pen, browser, quill, camera, chat,
-  link, swap, code, wrench, translate, headset, target, mic, megaphone, key,
-  stack, clipboard, hourglass, door, tag, shield, scales, frame, copyright,
-  eyeOff, people, mail, stairs, calc, pie, cancel, checklist, bookmark, seal,
-  gear, bell, flag, pencil, book,
+  contract,
+  coin,
+  calendar,
+  lock,
+  clock,
+  pen,
+  browser,
+  quill,
+  camera,
+  chat,
+  link,
+  swap,
+  code,
+  wrench,
+  translate,
+  headset,
+  target,
+  mic,
+  megaphone,
+  key,
+  stack,
+  clipboard,
+  hourglass,
+  door,
+  tag,
+  shield,
+  scales,
+  frame,
+  copyright,
+  eyeOff,
+  people,
+  mail,
+  stairs,
+  calc,
+  pie,
+  cancel,
+  checklist,
+  bookmark,
+  seal,
+  gear,
+  bell,
+  flag,
+  pencil,
+  book,
 }
 
 const Map<String, Motif> _templateMotifs = {
@@ -179,22 +218,39 @@ RRect _rr(double s, double l, double t, double w, double h, double r) =>
     );
 
 /// Draws [motif] into a square of side [s] at the origin.
-void paintMotif(Canvas c, double s, Motif m, Color ink, Color accent,
-    Color fillColor) {
+void paintMotif(
+  Canvas c,
+  double s,
+  Motif m,
+  Color ink,
+  Color accent,
+  Color fillColor,
+) {
   final st = _stroke(ink, s);
   final soft = _fill(fillColor.withValues(alpha: 0.2));
   final solid = _fill(accent);
   Offset o(double x, double y) => Offset(s * x, s * y);
   void line(double x1, double y1, double x2, double y2, [Paint? p]) =>
       c.drawLine(o(x1, y1), o(x2, y2), p ?? st);
-  void box(double l, double t, double w, double h, double r,
-      {bool filled = true}) {
+  void box(
+    double l,
+    double t,
+    double w,
+    double h,
+    double r, {
+    bool filled = true,
+  }) {
     final b = _rr(s, l, t, w, h, r);
     if (filled) c.drawRRect(b, soft);
     c.drawRRect(b, st);
   }
 
-  void sheet({double l = 0.24, double t = 0.14, double w = 0.52, double h = 0.72}) {
+  void sheet({
+    double l = 0.24,
+    double t = 0.14,
+    double w = 0.52,
+    double h = 0.72,
+  }) {
     box(l, t, w, h, 0.06);
   }
 
@@ -225,7 +281,11 @@ void paintMotif(Canvas c, double s, Motif m, Color ink, Color accent,
       line(0.66, 0.14, 0.66, 0.28);
       for (var r = 0; r < 2; r++) {
         for (var q = 0; q < 3; q++) {
-          c.drawCircle(o(0.32 + q * 0.18, 0.54 + r * 0.14), s * 0.028, _fill(ink));
+          c.drawCircle(
+            o(0.32 + q * 0.18, 0.54 + r * 0.14),
+            s * 0.028,
+            _fill(ink),
+          );
         }
       }
     case Motif.lock:
@@ -260,7 +320,11 @@ void paintMotif(Canvas c, double s, Motif m, Color ink, Color accent,
       box(0.14, 0.2, 0.72, 0.6, 0.07);
       line(0.14, 0.34, 0.86, 0.34);
       for (var i = 0; i < 3; i++) {
-        c.drawCircle(o(0.23 + i * 0.07, 0.27), s * 0.02, i == 0 ? solid : _fill(ink));
+        c.drawCircle(
+          o(0.23 + i * 0.07, 0.27),
+          s * 0.02,
+          i == 0 ? solid : _fill(ink),
+        );
       }
       box(0.22, 0.42, 0.24, 0.28, 0.03, filled: false);
       line(0.54, 0.46, 0.78, 0.46);
@@ -279,7 +343,11 @@ void paintMotif(Canvas c, double s, Motif m, Color ink, Color accent,
     case Motif.camera:
       box(0.14, 0.32, 0.72, 0.46, 0.08);
       box(0.34, 0.22, 0.22, 0.12, 0.03, filled: false);
-      c.drawCircle(o(0.5, 0.55), s * 0.14, _fill(Colors.white.withValues(alpha: 0.7)));
+      c.drawCircle(
+        o(0.5, 0.55),
+        s * 0.14,
+        _fill(Colors.white.withValues(alpha: 0.7)),
+      );
       c.drawCircle(o(0.5, 0.55), s * 0.14, st);
       c.drawCircle(o(0.5, 0.55), s * 0.06, solid);
       c.drawCircle(o(0.76, 0.42), s * 0.018, _fill(ink));
@@ -464,12 +532,27 @@ void paintMotif(Canvas c, double s, Motif m, Color ink, Color accent,
       line(0.18, 0.3, 0.26, 0.56);
       line(0.82, 0.3, 0.74, 0.56);
       line(0.82, 0.3, 0.9, 0.56);
-      c.drawArc(Rect.fromLTWH(s * 0.1, s * 0.44, s * 0.16, s * 0.16), 0,
-          math.pi, true, solid);
-      c.drawArc(Rect.fromLTWH(s * 0.74, s * 0.44, s * 0.16, s * 0.16), 0,
-          math.pi, true, soft);
-      c.drawArc(Rect.fromLTWH(s * 0.74, s * 0.44, s * 0.16, s * 0.16), 0,
-          math.pi, true, st);
+      c.drawArc(
+        Rect.fromLTWH(s * 0.1, s * 0.44, s * 0.16, s * 0.16),
+        0,
+        math.pi,
+        true,
+        solid,
+      );
+      c.drawArc(
+        Rect.fromLTWH(s * 0.74, s * 0.44, s * 0.16, s * 0.16),
+        0,
+        math.pi,
+        true,
+        soft,
+      );
+      c.drawArc(
+        Rect.fromLTWH(s * 0.74, s * 0.44, s * 0.16, s * 0.16),
+        0,
+        math.pi,
+        true,
+        st,
+      );
     case Motif.frame:
       for (final p in const [
         [0.18, 0.18, 1.0, 1.0],
@@ -490,8 +573,11 @@ void paintMotif(Canvas c, double s, Motif m, Color ink, Color accent,
       c.drawCircle(o(0.5, 0.5), s * 0.34, st);
       final arc = Path()
         ..moveTo(s * 0.6, s * 0.4)
-        ..arcToPoint(o(0.6, 0.6),
-            radius: Radius.circular(s * 0.13), clockwise: false);
+        ..arcToPoint(
+          o(0.6, 0.6),
+          radius: Radius.circular(s * 0.13),
+          clockwise: false,
+        );
       c.drawPath(arc, _stroke(accent, s, w: 0.06));
     case Motif.eyeOff:
       final eye = Path()
@@ -538,14 +624,22 @@ void paintMotif(Canvas c, double s, Motif m, Color ink, Color accent,
       box(0.3, 0.2, 0.4, 0.16, 0.03);
       for (var r = 0; r < 3; r++) {
         for (var q = 0; q < 3; q++) {
-          c.drawCircle(o(0.34 + q * 0.16, 0.5 + r * 0.14), s * 0.028,
-              (r == 2 && q == 2) ? solid : _fill(ink));
+          c.drawCircle(
+            o(0.34 + q * 0.16, 0.5 + r * 0.14),
+            s * 0.028,
+            (r == 2 && q == 2) ? solid : _fill(ink),
+          );
         }
       }
     case Motif.pie:
       c.drawCircle(o(0.5, 0.5), s * 0.34, soft);
-      c.drawArc(Rect.fromCircle(center: o(0.5, 0.5), radius: s * 0.34),
-          -math.pi / 2, math.pi * 1.1, true, solid);
+      c.drawArc(
+        Rect.fromCircle(center: o(0.5, 0.5), radius: s * 0.34),
+        -math.pi / 2,
+        math.pi * 1.1,
+        true,
+        solid,
+      );
       c.drawCircle(o(0.5, 0.5), s * 0.34, st);
       line(0.5, 0.5, 0.5, 0.16);
     case Motif.cancel:
@@ -686,8 +780,12 @@ class DocCover extends StatelessWidget {
       child: CustomPaint(
         painter: _CoverPainter(tint, rtl),
         child: Padding(
-          padding: EdgeInsets.fromLTRB(width * 0.14, height * 0.12,
-              width * 0.14, height * 0.3),
+          padding: EdgeInsets.fromLTRB(
+            width * 0.14,
+            height * 0.12,
+            width * 0.14,
+            height * 0.3,
+          ),
           child: FittedBox(
             child: MotifArt(motif, size: 100, ink: Pal.navy, accent: tint.base),
           ),
@@ -722,7 +820,12 @@ class _CoverPainter extends CustomPainter {
       ..lineTo(w * 0.06, h)
       ..quadraticBezierTo(0, h, 0, h * 0.94)
       ..close();
-    canvas.drawShadow(body.shift(const Offset(0, 1)), const Color(0x40000000), 3, true);
+    canvas.drawShadow(
+      body.shift(const Offset(0, 1)),
+      const Color(0x40000000),
+      3,
+      true,
+    );
     canvas.drawPath(body, Paint()..color = tint.soft);
     canvas.drawPath(
       body,
@@ -752,8 +855,11 @@ class _CoverPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < 3; i++) {
       final y = h * (0.74 + i * 0.07);
-      canvas.drawLine(Offset(w * 0.16, y),
-          Offset(w * (i == 2 ? 0.5 : 0.8), y), lp);
+      canvas.drawLine(
+        Offset(w * 0.16, y),
+        Offset(w * (i == 2 ? 0.5 : 0.8), y),
+        lp,
+      );
     }
     canvas.restore();
   }
@@ -763,7 +869,20 @@ class _CoverPainter extends CustomPainter {
 }
 
 /// The kinds of scene used on headers.
-enum Scene { contracts, clauses, letters, tools, checklist, saved, ladder, pro, welcome1, welcome2, welcome3 }
+enum Scene {
+  contracts,
+  clauses,
+  letters,
+  tools,
+  checklist,
+  saved,
+  ladder,
+  settings,
+  pro,
+  welcome1,
+  welcome2,
+  welcome3,
+}
 
 const Map<Scene, List<Motif>> _sceneMotifs = {
   Scene.contracts: [Motif.contract, Motif.pen, Motif.seal],
@@ -773,6 +892,7 @@ const Map<Scene, List<Motif>> _sceneMotifs = {
   Scene.checklist: [Motif.checklist, Motif.pencil, Motif.flag],
   Scene.saved: [Motif.bookmark, Motif.contract, Motif.pen],
   Scene.ladder: [Motif.stairs, Motif.calendar, Motif.bell],
+  Scene.settings: [Motif.gear, Motif.bell, Motif.key],
   Scene.pro: [Motif.seal, Motif.key, Motif.stack],
   Scene.welcome1: [Motif.contract, Motif.pen, Motif.coin],
   Scene.welcome2: [Motif.shield, Motif.scales, Motif.lock],
@@ -826,15 +946,20 @@ class SceneArt extends StatelessWidget {
                           border: Border.all(color: Pal.navy, width: 1.6),
                           boxShadow: const [
                             BoxShadow(
-                                color: Color(0x33000000),
-                                blurRadius: 10,
-                                offset: Offset(0, 4)),
+                              color: Color(0x33000000),
+                              blurRadius: 10,
+                              offset: Offset(0, 4),
+                            ),
                           ],
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(10),
-                          child: MotifArt(m[0],
-                              size: big, accent: tint.base, ink: Pal.navy),
+                          child: MotifArt(
+                            m[0],
+                            size: big,
+                            accent: tint.base,
+                            ink: Pal.navy,
+                          ),
                         ),
                       ),
                     ),
@@ -844,19 +969,23 @@ class SceneArt extends StatelessWidget {
                     bottom: height * 0.1,
                     child: Transform.rotate(
                       angle: rtl ? 0.2 : -0.2,
-                      child: MotifArt(m[1],
-                          size: height * 0.38,
-                          ink: dark ? Colors.white : Pal.navy,
-                          accent: Pal.copper),
+                      child: MotifArt(
+                        m[1],
+                        size: height * 0.38,
+                        ink: dark ? Colors.white : Pal.navy,
+                        accent: Pal.copper,
+                      ),
                     ),
                   ),
                   PositionedDirectional(
                     end: w * 0.04,
                     bottom: height * 0.06,
-                    child: MotifArt(m[2],
-                        size: height * 0.34,
-                        ink: dark ? Colors.white : Pal.navy,
-                        accent: Pal.copper),
+                    child: MotifArt(
+                      m[2],
+                      size: height * 0.34,
+                      ink: dark ? Colors.white : Pal.navy,
+                      accent: Pal.copper,
+                    ),
                   ),
                 ],
               );
@@ -883,17 +1012,25 @@ class _ScenePainter extends CustomPainter {
       canvas.translate(w, 0);
       canvas.scale(-1, 1);
     }
-    canvas.drawRect(Offset.zero & size,
-        Paint()..color = dark ? Pal.navy : tint.soft);
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = dark ? Pal.navy : tint.soft,
+    );
     final blob = Paint()
-      ..color = (dark ? Colors.white : tint.base).withValues(alpha: dark ? 0.07 : 0.16);
+      ..color = (dark ? Colors.white : tint.base).withValues(
+        alpha: dark ? 0.07 : 0.16,
+      );
     canvas.drawCircle(Offset(w * 0.9, h * 0.1), h * 0.7, blob);
     canvas.drawCircle(Offset(w * 0.08, h * 1.0), h * 0.55, blob);
     final dots = Paint()
       ..color = (dark ? Colors.white : Pal.navy).withValues(alpha: 0.14);
     for (var r = 0; r < 4; r++) {
       for (var q = 0; q < 6; q++) {
-        canvas.drawCircle(Offset(w * 0.06 + q * 12, h * 0.16 + r * 12), 1.6, dots);
+        canvas.drawCircle(
+          Offset(w * 0.06 + q * 12, h * 0.16 + r * 12),
+          1.6,
+          dots,
+        );
       }
     }
     canvas.restore();

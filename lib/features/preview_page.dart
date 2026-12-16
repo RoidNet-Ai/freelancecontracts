@@ -6,6 +6,7 @@ import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 
 /// The finished contract: readable, copyable, shareable and savable.
 class PreviewPage extends StatelessWidget {
@@ -53,20 +54,43 @@ class PreviewPage extends StatelessWidget {
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-              child: Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFFE6DDCE)),
-                ),
-                child: SelectableText(
-                  body,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    height: 1.75,
-                    color: const Color(0xFF23221F),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      DocCover(
+                        motif: motifForTemplate(template.id),
+                        groupId: template.groupId,
+                        width: 52,
+                        height: 66,
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Text(
+                          template.title(s.isAr),
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: const Color(0xFFE6DDCE)),
+                    ),
+                    child: SelectableText(
+                      body,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        height: 1.75,
+                        color: const Color(0xFF23221F),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

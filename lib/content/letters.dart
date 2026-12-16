@@ -1,17 +1,18 @@
 import '../models.dart';
+import 'letters_more.dart';
 
 /// Client letters. Short, polite, and specific: the tone that gets paid and
 /// keeps the client.
-const List<Letter> letters = [
+const List<Letter> letters = [...baseLetters, ...moreLetters];
+
+const List<Letter> baseLetters = [
   Letter(
     id: 'l-contract-first',
     groupId: 'relation2',
     titleEn: 'Ask for a contract before you start',
     titleAr: 'اطلب عقداً قبل أن تبدأ',
-    whenEn:
-        'A client wants to start today and suggests paperwork later. Send this before you open the file.',
-    whenAr:
-        'عميل يريد البدء اليوم ويقترح الأوراق لاحقاً. أرسلها قبل أن تفتح الملف.',
+    whenEn: 'A client wants to start today and suggests paperwork later. Send this before you open the file.',
+    whenAr: 'عميل يريد البدء اليوم ويقترح الأوراق لاحقاً. أرسلها قبل أن تفتح الملف.',
     subjectEn: 'Before we start: a one-page agreement',
     subjectAr: 'قبل أن نبدأ: اتفاقية من صفحة واحدة',
     bodyEn: '''
@@ -44,10 +45,8 @@ Best,
     groupId: 'relation2',
     titleEn: 'Follow up on a proposal',
     titleAr: 'متابعة عرض سعر',
-    whenEn:
-        'Four or five working days after sending a quote, with no reply. Send it once, then wait.',
-    whenAr:
-        'بعد أربعة أو خمسة أيام عمل من إرسال العرض دون رد. أرسلها مرة واحدة ثم انتظر.',
+    whenEn: 'Four or five working days after sending a quote, with no reply. Send it once, then wait.',
+    whenAr: 'بعد أربعة أو خمسة أيام عمل من إرسال العرض دون رد. أرسلها مرة واحدة ثم انتظر.',
     subjectEn: 'Following up on the {{project}} proposal',
     subjectAr: 'متابعة عرض {{project}}',
     bodyEn: '''
@@ -76,10 +75,8 @@ Best,
     groupId: 'money',
     titleEn: 'Deposit reminder before work starts',
     titleAr: 'تذكير بالدفعة المقدمة',
-    whenEn:
-        'The contract is signed but the deposit has not arrived and the start date is close.',
-    whenAr:
-        'العقد موقّع لكن الدفعة المقدمة لم تصل وتاريخ البدء يقترب.',
+    whenEn: 'The contract is signed but the deposit has not arrived and the start date is close.',
+    whenAr: 'العقد موقّع لكن الدفعة المقدمة لم تصل وتاريخ البدء يقترب.',
     subjectEn: 'Deposit for {{project}} and the start date',
     subjectAr: 'دفعة {{project}} وتاريخ البدء',
     bodyEn: '''
@@ -108,10 +105,8 @@ Best,
     groupId: 'scope2',
     titleEn: 'Push back on extra work, warmly',
     titleAr: 'رفض عمل إضافي بلطف',
-    whenEn:
-        'The client adds "one more thing" that is outside the agreed scope. Send it the same day, before you do the work.',
-    whenAr:
-        'العميل يضيف "شيئاً آخر" خارج النطاق المتفق عليه. أرسلها في اليوم نفسه قبل تنفيذ العمل.',
+    whenEn: 'The client adds "one more thing" that is outside the agreed scope. Send it the same day, before you do the work.',
+    whenAr: 'العميل يضيف "شيئاً آخر" خارج النطاق المتفق عليه. أرسلها في اليوم نفسه قبل تنفيذ العمل.',
     subjectEn: '{{project}}: the extra item you asked for',
     subjectAr: '{{project}}: البند الإضافي الذي طلبته',
     bodyEn: '''
@@ -144,10 +139,8 @@ Best,
     groupId: 'money',
     titleEn: 'First nudge: invoice just past due',
     titleAr: 'تذكير أول: فاتورة تأخرت قليلاً',
-    whenEn:
-        'One to three days after the due date. Assume it is an oversight; most of the time it is.',
-    whenAr:
-        'من يوم إلى ثلاثة أيام بعد تاريخ الاستحقاق. افترض أنه سهو؛ وفي أغلب الحالات هو كذلك.',
+    whenEn: 'One to three days after the due date. Assume it is an oversight; most of the time it is.',
+    whenAr: 'من يوم إلى ثلاثة أيام بعد تاريخ الاستحقاق. افترض أنه سهو؛ وفي أغلب الحالات هو كذلك.',
     subjectEn: 'Invoice {{invoice}} for {{project}}',
     subjectAr: 'الفاتورة {{invoice}} لمشروع {{project}}',
     bodyEn: '''
@@ -176,8 +169,7 @@ Thanks,
     groupId: 'money',
     titleEn: 'Second notice: two weeks late',
     titleAr: 'إشعار ثانٍ: تأخير أسبوعين',
-    whenEn:
-        'About 14 days past due. This one names the consequence and repeats the numbers.',
+    whenEn: 'About 14 days past due. This one names the consequence and repeats the numbers.',
     whenAr:
         'نحو 14 يوماً بعد الاستحقاق. هذه الرسالة تذكر النتيجة وتعيد الأرقام.',
     subjectEn: 'Overdue: invoice {{invoice}}, {{fee}}',
@@ -212,10 +204,8 @@ Best,
     groupId: 'money',
     titleEn: 'Final notice before you escalate',
     titleAr: 'إشعار أخير قبل التصعيد',
-    whenEn:
-        'Thirty days or more past due, with two polite reminders already ignored. Say what happens next, once.',
-    whenAr:
-        'ثلاثون يوماً أو أكثر بعد الاستحقاق، مع تجاهل تذكيرين مهذبين. اذكر ما سيحدث بعدها، مرة واحدة.',
+    whenEn: 'Thirty days or more past due, with two polite reminders already ignored. Say what happens next, once.',
+    whenAr: 'ثلاثون يوماً أو أكثر بعد الاستحقاق، مع تجاهل تذكيرين مهذبين. اذكر ما سيحدث بعدها، مرة واحدة.',
     subjectEn: 'Final notice: invoice {{invoice}}',
     subjectAr: 'إشعار أخير: الفاتورة {{invoice}}',
     bodyEn: '''
@@ -246,10 +236,8 @@ I would much rather finish the work and keep the relationship. A single reply to
     groupId: 'money',
     titleEn: 'Raise your rate with an existing client',
     titleAr: 'رفع سعرك مع عميل حالي',
-    whenEn:
-        'At least 30 days before the change, ideally at a renewal or a new project start. Never mid-project.',
-    whenAr:
-        'قبل التغيير 30 يوماً على الأقل، ويفضل عند التجديد أو بدء مشروع جديد. لا تفعلها في منتصف مشروع.',
+    whenEn: 'At least 30 days before the change, ideally at a renewal or a new project start. Never mid-project.',
+    whenAr: 'قبل التغيير 30 يوماً على الأقل، ويفضل عند التجديد أو بدء مشروع جديد. لا تفعلها في منتصف مشروع.',
     subjectEn: '{{project}}: rate from {{date}}',
     subjectAr: '{{project}}: السعر من {{date}}',
     bodyEn: '''
@@ -286,10 +274,8 @@ Best,
     groupId: 'relation2',
     titleEn: 'Decline a project politely',
     titleAr: 'رفض مشروع بأدب',
-    whenEn:
-        'You are full, the fit is wrong, or the budget is far below your rate. Decline fast and leave the door open.',
-    whenAr:
-        'عندما تكون مشغولاً أو التناسب غير مناسب أو الميزانية أقل بكثير من سعرك. ارفض بسرعة واترك الباب مفتوحاً.',
+    whenEn: 'You are full, the fit is wrong, or the budget is far below your rate. Decline fast and leave the door open.',
+    whenAr: 'عندما تكون مشغولاً أو التناسب غير مناسب أو الميزانية أقل بكثير من سعرك. ارفض بسرعة واترك الباب مفتوحاً.',
     subjectEn: 'Re: {{project}}',
     subjectAr: 'بخصوص {{project}}',
     bodyEn: '''
@@ -318,10 +304,8 @@ Best,
     groupId: 'money',
     titleEn: 'Negotiate payment terms',
     titleAr: 'التفاوض على شروط الدفع',
-    whenEn:
-        'A client\'s contract says 60 or 90 days, or "payment on publication". Ask before you sign.',
-    whenAr:
-        'عقد العميل ينص على 60 أو 90 يوماً أو "الدفع عند النشر". اسأل قبل التوقيع.',
+    whenEn: 'A client\'s contract says 60 or 90 days, or "payment on publication". Ask before you sign.',
+    whenAr: 'عقد العميل ينص على 60 أو 90 يوماً أو "الدفع عند النشر". اسأل قبل التوقيع.',
     subjectEn: 'Payment terms before we sign',
     subjectAr: 'شروط الدفع قبل التوقيع',
     bodyEn: '''
@@ -354,10 +338,8 @@ Best,
     groupId: 'scope2',
     titleEn: 'Client feedback is late and the deadline is slipping',
     titleAr: 'تأخر ملاحظات العميل والموعد يضيق',
-    whenEn:
-        'Feedback was due and the delivery date depends on it. Send it the day it is late, not the day you miss the deadline.',
-    whenAr:
-        'كانت الملاحظات مستحقة وتاريخ التسليم يعتمد عليها. أرسلها في يوم التأخير لا في يوم تفويت الموعد.',
+    whenEn: 'Feedback was due and the delivery date depends on it. Send it the day it is late, not the day you miss the deadline.',
+    whenAr: 'كانت الملاحظات مستحقة وتاريخ التسليم يعتمد عليها. أرسلها في يوم التأخير لا في يوم تفويت الموعد.',
     subjectEn: '{{project}}: the delivery date and your feedback',
     subjectAr: '{{project}}: تاريخ التسليم وملاحظاتكم',
     bodyEn: '''
@@ -390,10 +372,8 @@ Best,
     groupId: 'relation2',
     titleEn: 'End a project cleanly',
     titleAr: 'إنهاء مشروع بلياقة',
-    whenEn:
-        'The work is done, or the relationship has run its course. Close the file so nothing is left ambiguous.',
-    whenAr:
-        'عند انتهاء العمل أو انتهاء العلاقة. أغلق الملف حتى لا يبقى شيء غامضاً.',
+    whenEn: 'The work is done, or the relationship has run its course. Close the file so nothing is left ambiguous.',
+    whenAr: 'عند انتهاء العمل أو انتهاء العلاقة. أغلق الملف حتى لا يبقى شيء غامضاً.',
     subjectEn: '{{project}}: wrap-up and handover',
     subjectAr: '{{project}}: الختام والتسليم',
     bodyEn: '''
@@ -432,10 +412,8 @@ Best,
     groupId: 'relation2',
     titleEn: 'Ask for a testimonial',
     titleAr: 'طلب شهادة من عميل',
-    whenEn:
-        'A few days after a project lands well. Ask for something specific; vague requests get vague answers.',
-    whenAr:
-        'بعد أيام من نجاح مشروع. اطلب شيئاً محدداً؛ الطلبات العامة تحصل على إجابات عامة.',
+    whenEn: 'A few days after a project lands well. Ask for something specific; vague requests get vague answers.',
+    whenAr: 'بعد أيام من نجاح مشروع. اطلب شيئاً محدداً؛ الطلبات العامة تحصل على إجابات عامة.',
     subjectEn: 'A small favour after {{project}}',
     subjectAr: 'طلب صغير بعد {{project}}',
     bodyEn: '''
@@ -468,10 +446,8 @@ Thank you,
     groupId: 'scope2',
     titleEn: 'Hand over files and access',
     titleAr: 'تسليم الملفات والوصول',
-    whenEn:
-        'At the end of any project with accounts, logins or source files. This is what stops "can you send it again" for a year.',
-    whenAr:
-        'في نهاية أي مشروع فيه حسابات أو بيانات دخول أو ملفات مصدرية. هذا ما يوقف "أرسلها مرة أخرى" لسنة كاملة.',
+    whenEn: 'At the end of any project with accounts, logins or source files. This is what stops "can you send it again" for a year.',
+    whenAr: 'في نهاية أي مشروع فيه حسابات أو بيانات دخول أو ملفات مصدرية. هذا ما يوقف "أرسلها مرة أخرى" لسنة كاملة.',
     subjectEn: '{{project}}: files, access and how to use them',
     subjectAr: '{{project}}: الملفات والوصول وطريقة استخدامها',
     bodyEn: '''
@@ -510,10 +486,8 @@ Best,
     groupId: 'money',
     titleEn: 'A scope change is a new quote',
     titleAr: 'تغيير النطاق: عرض جديد',
-    whenEn:
-        'The moment a client asks for something the brief did not include. Sending this before you do the work is what keeps the extra free of charge.',
-    whenAr:
-        'لحظة أن يطلب العميل شيئاً لم يتضمنه الموجز. إرسال هذا قبل تنفيذ العمل هو ما يمنع أن يصبح الإضافي مجانياً.',
+    whenEn: 'The moment a client asks for something the brief did not include. Sending this before you do the work is what keeps the extra free of charge.',
+    whenAr: 'لحظة أن يطلب العميل شيئاً لم يتضمنه الموجز. إرسال هذا قبل تنفيذ العمل هو ما يمنع أن يصبح الإضافي مجانياً.',
     subjectEn: '{{project}}: the extra you asked for, and what it costs',
     subjectAr: '{{project}}: الإضافة التي طلبتها وتكلفتها',
     bodyEn: '''
@@ -547,13 +521,11 @@ Best,
   ),
   Letter(
     id: 'l-pause-unpaid',
-    groupId: 'payment',
+    groupId: 'money',
     titleEn: 'Pause notice on an unpaid invoice',
     titleAr: 'إشعار إيقاف بسبب فاتورة غير مدفوعة',
-    whenEn:
-        'After the reminder and before you stop work. It makes the pause a term of the contract rather than a decision you made in anger.',
-    whenAr:
-        'بعد التذكير وقبل أن توقف العمل. يجعله هذا بنداً في العقد لا قراراً اتخذته في لحظة غضب.',
+    whenEn: 'After the reminder and before you stop work. It makes the pause a term of the contract rather than a decision you made in anger.',
+    whenAr: 'بعد التذكير وقبل أن توقف العمل. يجعله هذا بنداً في العقد لا قراراً اتخذته في لحظة غضب.',
     subjectEn: '{{project}}: work paused until invoice {{invoice}} is paid',
     subjectAr: '{{project}}: إيقاف العمل حتى سداد الفاتورة {{invoice}}',
     bodyEn: '''
@@ -586,8 +558,7 @@ Best,
     groupId: 'money',
     titleEn: 'Final notice before collection',
     titleAr: 'إشعار أخير قبل التحصيل',
-    whenEn:
-        'Day 45, after the pause and the interest note, and only when you are willing to follow through.',
+    whenEn: 'Day 45, after the pause and the interest note, and only when you are willing to follow through.',
     whenAr:
         'اليوم 45، بعد الإيقاف وملاحظة الفائدة، وفقط إن كنت مستعداً للتنفيذ.',
     subjectEn: 'Final notice: invoice {{invoice}}, {{amount}}',
@@ -630,10 +601,8 @@ Best,
     groupId: 'money',
     titleEn: 'The revision rounds are used',
     titleAr: 'انتهت جولات المراجعة',
-    whenEn:
-        'When the client asks for a fourth round on a contract that included two.',
-    whenAr:
-        'حين يطلب العميل جولة رابعة في عقد يتضمن جولتين.',
+    whenEn: 'When the client asks for a fourth round on a contract that included two.',
+    whenAr: 'حين يطلب العميل جولة رابعة في عقد يتضمن جولتين.',
     subjectEn: '{{project}}: the included rounds are complete',
     subjectAr: '{{project}}: اكتملت الجولات المشمولة',
     bodyEn: '''
@@ -666,8 +635,7 @@ Best,
     groupId: 'money',
     titleEn: 'Booking a date needs a deposit',
     titleAr: 'حجز الموعد يحتاج دفعة مقدمة',
-    whenEn:
-        'When a client wants a date held but has not paid anything. Send it before you block the calendar.',
+    whenEn: 'When a client wants a date held but has not paid anything. Send it before you block the calendar.',
     whenAr:
         'حين يريد العميل حجز موعد ولم يدفع شيئاً. أرسلها قبل أن تحجب التقويم.',
     subjectEn: '{{project}}: holding the {{date}} start',

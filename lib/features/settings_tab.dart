@@ -9,6 +9,7 @@ import '../core/billing.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 import 'paywall_page.dart';
 
 class SettingsTab extends StatefulWidget {
@@ -55,6 +56,8 @@ class _SettingsTabState extends State<SettingsTab> {
                 color: AppConfig.seed,
               ),
             ),
+            const SizedBox(height: 14),
+            const SceneArt(Scene.settings, height: 132),
             SectionTitle(s['settingsGeneral']),
             Card(
               child: Column(
@@ -110,7 +113,8 @@ class _SettingsTabState extends State<SettingsTab> {
                     title: Text(s['settingsShare']),
                     onTap: () => SharePlus.instance.share(
                       ShareParams(
-                        text: '${s.appName}: ${s.tagline} ${AppConfig.playStoreUrl}',
+                        text:
+                            '${s.appName}: ${s.tagline} ${AppConfig.playStoreUrl}',
                       ),
                     ),
                   ),

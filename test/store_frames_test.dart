@@ -24,6 +24,7 @@ import 'package:freelancecontracts/features/template_page.dart';
 import 'package:freelancecontracts/features/tools_page.dart';
 import 'package:freelancecontracts/main.dart';
 import 'package:freelancecontracts/content/clauses.dart';
+import 'package:freelancecontracts/content/letters.dart';
 import 'package:freelancecontracts/features/clause_flow.dart';
 
 Future<void> _fonts() async {
@@ -37,8 +38,10 @@ Future<void> _fonts() async {
     ('Almarai', 'assets/fonts/Almarai-ExtraBold.ttf'),
     ('DMSerif', 'assets/fonts/DMSerifDisplay-Regular.ttf'),
     ('Amiri', 'assets/fonts/Amiri-Bold.ttf'),
-    ('MaterialIcons',
-        '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf'),
+    (
+      'MaterialIcons',
+      '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ),
   ]) {
     final loader = FontLoader(family)
       ..addFont(
@@ -48,8 +51,12 @@ Future<void> _fonts() async {
   }
 }
 
-Future<void> _write(WidgetTester tester, GlobalKey key, String lang,
-    String name) async {
+Future<void> _write(
+  WidgetTester tester,
+  GlobalKey key,
+  String lang,
+  String name,
+) async {
   await tester.runAsync(() async {
     final boundary =
         key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
@@ -142,8 +149,26 @@ void main() {
       const CalculatorPage(kind: ToolKind.lateFee, title: 'Late fee'),
     );
     await shot('10-pro', PaywallPage(store: store));
-    await shot('02-flow', SizedBox(width: 440, height: 956, child: ClauseFlow(clause: clauses.first)));
-    await shot('03-flow-wording', SizedBox(width: 440, height: 956, child: ClauseFlow(clause: clauses.first)),
-        taps: 3);
+    await shot(
+      '11-letter',
+      LetterPage(letter: letters.first, store: store, locked: false),
+    );
+    await shot(
+      '02-flow',
+      SizedBox(
+        width: 440,
+        height: 956,
+        child: ClauseFlow(clause: clauses.first),
+      ),
+    );
+    await shot(
+      '03-flow-wording',
+      SizedBox(
+        width: 440,
+        height: 956,
+        child: ClauseFlow(clause: clauses.first),
+      ),
+      taps: 3,
+    );
   });
 }

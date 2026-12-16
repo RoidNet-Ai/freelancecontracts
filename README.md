@@ -15,12 +15,14 @@ Nothing is published: this repo holds the build, the art and the listing copy.
   builder fills.
 - 57 clauses in 8 groups: what each one means, when to insist on it, and the
   wording to paste.
-- 19 client letters: the first nudge on a late invoice, the final notice, the
-  scope-creep pushback, the rate rise, the clean handover.
+- 30 client letters: the first nudge on a late invoice, the final notice, the
+  scope-creep pushback, the rate rise, the kickoff plan, the deadline you have
+  to move, the client who went quiet, the licence that no longer fits, and the
+  clean handover.
 - 4 calculators: late fee, deposit split, cancellation payout, day rate.
 - A 10-step late-payment ladder: what to do on day 3, 14, 21, 45 and 60, with
   the words for each step.
-- A 24-point checklist before signing.
+- A 32-point checklist before signing.
 - Free slice: 3 contracts, 6 clauses, 4 letters. Pro opens the rest and removes ads.
 
 ## Structure

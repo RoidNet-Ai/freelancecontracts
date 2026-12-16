@@ -9,13 +9,13 @@ CLAUSES
 57 clauses in eight groups: payment, scope and revisions, ownership and rights, confidentiality, ending the work, risk and liability, the working relationship, and law and notices. For each one: what it means in plain words, when to insist on it, and the exact wording to paste into your own contract.
 
 LETTERS
-19 client emails with the moment they are for: the proposal follow-up, the deposit reminder, three escalating late-invoice notices, pushing back on scope creep, raising your rate with an existing client, negotiating payment terms, declining a project politely, chasing late feedback, ending a project cleanly, asking for a testimonial, and handing over files and access.
+30 client emails with the moment they are for: the proposal follow-up, the deposit reminder, three escalating late-invoice notices, pushing back on scope creep, raising your rate with an existing client, negotiating payment terms, declining a project politely, chasing late feedback, ending a project cleanly, asking for a testimonial, and handing over files and access. Also the kickoff plan in writing, the four questions to ask about a thin brief, the message that moves a deadline early, the small change after approval, the client who went quiet, the licence that no longer fits, vendor forms and purchase orders, a smaller job instead of a discount, an introduction from a happy client, a mutual NDA before you share files, and the two lines that close a paid invoice.
 
 TOOLS
 Late fee calculator, deposit split, cancellation payout and day rate from a project fee. Work out what you are owed without a spreadsheet.
 
 BEFORE YOU SIGN
-A 24-point checklist of the things that cost freelancers the most money, from a missing revision limit to a liability clause with no cap.
+A 32-point checklist of the things that cost freelancers the most money, from a missing revision limit to a liability clause with no cap.
 
 FREE AND PRO
 Three contracts, six clauses and four letters are free forever. Pro opens the full library and removes ads.

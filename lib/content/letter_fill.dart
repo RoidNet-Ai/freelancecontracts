@@ -16,6 +16,8 @@ const Map<String, List<String>> letterBlanks = {
   'due': ['original due date', 'تاريخ الاستحقاق الأصلي'],
   'percent': ['percent', 'النسبة'],
   'rounds': ['number of rounds', 'عدد الجولات'],
+  'scope': ['what is included', 'ما يشمله العمل'],
+  'terms': ['payment terms', 'شروط الدفع'],
 };
 
 /// Replaces every {{key}} in [text] with a bracketed, readable prompt.
