@@ -21,7 +21,7 @@ const List<Clause> baseClauses = [
     useEn:
         'Every project with a new client. 30% to 50% is normal; more when you buy materials or turn down other work.',
     useAr:
-        'في كل مشروع مع عميل جديد. من 30% إلى 50% معتاد، وأكثر إذا اشتريت مواد أو رفضت عملاً آخر.',
+        'في كل مشروع مع عميل جديد. من 30 بالمئة إلى 50 بالمئة معتاد، وأكثر إذا اشتريت مواد أو رفضت عملاً آخر.',
     textEn:
         'The Client will pay a non-refundable deposit of {{deposit}} before work starts. The deposit is credited against the total fee. No work begins until the deposit clears.',
     textAr:
@@ -294,7 +294,7 @@ const List<Clause> baseClauses = [
     plainEn:
         'Either side can end the work with notice. Without it, a client who goes quiet leaves you unable to take other work.',
     plainAr:
-        'يجوز لأي طرف إنهاء العمل بإشعار. وبدونه، عميل يصمت يتركك غير قادر على قبول عمل آخر.',
+        'يجوز لأي طرف إنهاء العمل بإشعار. وبدونه يتركك عميل صامت عاجزاً عن قبول عمل آخر.',
     useEn: 'Retainers and long projects. 14 to 30 days is normal notice.',
     useAr: 'الريتينر والمشاريع الطويلة. الإشعار المعتاد من 14 إلى 30 يوماً.',
     textEn:
@@ -310,13 +310,13 @@ const List<Clause> baseClauses = [
     plainEn:
         'If the client walks away mid-project, you are paid for the time you set aside and cannot resell.',
     plainAr:
-        'إذا انسحب العميل في منتصف المشروع، تُدفع لك مقابل الوقت الذي حجزته ولا يمكن إعادة بيعه.',
+        'إذا انسحب العميل في منتصف المشروع، يُدفع لك مقابل الوقت الذي حجزته ولا يمكن إعادة بيعه.',
     useEn: 'Any project where you turn down other work to hold the dates.',
     useAr: 'أي مشروع ترفض فيه أعمالاً أخرى لحجز المواعيد.',
     textEn:
         'If the Client cancels after work has started, the Client pays for work completed plus a cancellation fee of 25% of the remaining fee. Deposits are non-refundable.',
     textAr:
-        'إذا ألغى العميل بعد بدء العمل، يدفع مقابل ما أُنجز إضافة إلى تعويض إلغاء بنسبة 25% من الأجر المتبقي. والدفعات المقدمة غير قابلة للرد.',
+        'إذا ألغى العميل بعد بدء العمل، يدفع مقابل ما أُنجز إضافة إلى تعويض إلغاء بنسبة 25 بالمئة من الأجر المتبقي. والدفعات المقدمة غير قابلة للرد.',
   ),
   Clause(
     id: 'c-termination-cause',
@@ -401,7 +401,7 @@ const List<Clause> baseClauses = [
     textEn:
         'Neither party is liable for delay caused by events beyond its reasonable control. The affected party will notify the other promptly, and the affected obligations are suspended for the duration of the event.',
     textAr:
-        'لا يتحمل أي طرف مسؤولية تأخير سببه أحداث خارجة عن سيطرته المعقولة. ويُخطر الطرف المتأثر الآخر فوراً، وتُعلَّق الالتزامات المتأثرة مدة استمرار الحدث.',
+        'لا يتحمل أي طرف مسؤولية تأخير سببه أحداث خارجة عن سيطرته المعقولة. ويُخطر الطرف المتأثر الطرف الآخر فوراً، وتُعلَّق الالتزامات المتأثرة مدة استمرار الحدث.',
   ),
   Clause(
     id: 'c-independent',
@@ -536,7 +536,7 @@ const List<Clause> baseClauses = [
     textEn:
         'Invoices are payable within [14/30] days. Overdue amounts carry interest at [1.5]% per month from the due date until paid, and the Client covers reasonable costs of recovery. The Contractor may suspend work on [7] days notice while an invoice is overdue.',
     textAr:
-        'تُسدد الفواتير خلال [14/30] يوماً. وتُحمّل المبالغ المتأخرة فائدة بنسبة [1.5]% شهرياً من تاريخ الاستحقاق حتى السداد، ويتحمل العميل التكاليف المعقولة للتحصيل. ويجوز للمتعاقد إيقاف العمل بإشعار مدته [7] أيام ما دامت الفاتورة متأخرة.',
+        'تُسدد الفواتير خلال [14/30] يوماً. وتُحمّل المبالغ المتأخرة فائدة بنسبة [1.5] بالمئة شهرياً من تاريخ الاستحقاق حتى السداد، ويتحمل العميل التكاليف المعقولة للتحصيل. ويجوز للمتعاقد إيقاف العمل بإشعار مدته [7] أيام ما دامت الفاتورة متأخرة.',
   ),
   Clause(
     id: 'c-taxes',

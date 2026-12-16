@@ -509,7 +509,7 @@ Best,
     id: 'l-scope-change',
     groupId: 'money',
     titleEn: 'A scope change is a new quote',
-    titleAr: 'تغيير النطاق عرض جديد',
+    titleAr: 'تغيير النطاق: عرض جديد',
     whenEn:
         'The moment a client asks for something the brief did not include. Sending this before you do the work is what keeps the extra free of charge.',
     whenAr:

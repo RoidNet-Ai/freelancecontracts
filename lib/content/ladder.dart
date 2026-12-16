@@ -3,7 +3,7 @@ import '../models.dart';
 /// The ladder for an unpaid invoice: what to do, in order, and when.
 const List<PaymentStep> paymentLadder = [
   PaymentStep('p-1', 'Day 0', 'اليوم 0', 'Send the invoice while the work is fresh',
-      'أرسل الفاتورة والعمل طازج',
+      'أرسل الفاتورة والعمل ما زال حاضراً في الذهن',
       'Send it the day you deliver, not at the end of the month. An invoice sent three weeks later reads as an afterthought and gets paid like one.',
       'أرسلها يوم التسليم لا في آخر الشهر. والفاتورة التي تُرسل بعد ثلاثة أسابيع تُقرأ كفكرة متأخرة وتُدفع كذلك.',
       '"Attached is invoice [number] for [amount], due [date]. The work is in the shared folder."',
@@ -29,7 +29,7 @@ const List<PaymentStep> paymentLadder = [
   PaymentStep('p-5', 'Day 14 late', 'اليوم 14 من التأخير', 'Escalate to a second person',
       'صعّد إلى شخص ثانٍ',
       'Your contact may be the reason. Copy their finance address, or the person who signed the contract, politely.',
-      'قد يكون جهة الاتصال هي السبب. أضف بريد الحسابات أو من وقّع العقد، بلطف.',
+      'قد تكون جهة الاتصال هي السبب. أضف بريد الحسابات أو من وقّع العقد، بلطف.',
       '"Adding [name] from finance in case the invoice needs a different route. Invoice [number], [amount], due [date]."',
       '"أضفت [الاسم] من الحسابات في حال احتاجت الفاتورة مساراً آخر. الفاتورة [الرقم]، [المبلغ]، مستحقة [التاريخ]."'),
   PaymentStep('p-6', 'Day 21 late', 'اليوم 21 من التأخير', 'Pause notice, in writing',
@@ -53,7 +53,7 @@ const List<PaymentStep> paymentLadder = [
   PaymentStep('p-9', 'Day 60 late', 'اليوم 60 من التأخير', 'Decide: collection, small claim, or write-off',
       'قرر: تحصيل أو دعوى صغيرة أو شطب',
       'Add up what is owed against the hours and fees of chasing it. Writing off a small debt is a decision, not a defeat; chasing a large one is arithmetic.',
-      'اجمع المستحق مقابل ساعات وأتعاب المتابعة. شطب دين صغير قرار لا هزيمة، ومتابعة دين كبير مسألة حساب.',
+      'قارن المبلغ المستحق بتكلفة المتابعة من وقت وأتعاب. شطب دين صغير قرار لا هزيمة، ومتابعة دين كبير مسألة حساب.',
       '"I am referring this to [collection route] unless payment arrives by [date]."',
       '"سأحيل الأمر إلى [جهة التحصيل] إن لم يصل السداد حتى [التاريخ]."'),
   PaymentStep('p-10', 'After it is paid', 'بعد السداد', 'Close it, and change one thing',
@@ -61,5 +61,5 @@ const List<PaymentStep> paymentLadder = [
       'Send a receipt and a thank-you, then change the contract for the next client: a deposit, shorter terms, or a pause clause you will actually use.',
       'أرسل إيصالاً وشكراً، ثم غيّر العقد للعميل القادم: دفعة مقدمة أو مدة أقصر أو بند إيقاف تستخدمه فعلاً.',
       '"Thank you, payment received and the file is closed. For the next project I will start with a deposit, so we both begin cleanly."',
-      '"شكراً، وصل السداد وأُغلق الملف. وللمشروع القادم سأبدأ بدفعة مقدمة، لنبدأ الطرفان بنظافة."'),
+      '"شكراً، وصل السداد وأُغلق الملف. وللمشروع القادم سأبدأ بدفعة مقدمة، لنبدأ معاً من صفحة نظيفة."'),
 ];

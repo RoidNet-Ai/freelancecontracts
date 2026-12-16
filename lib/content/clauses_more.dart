@@ -37,7 +37,7 @@ const List<Clause> moreClauses = [
     textEn:
         'If the Client asks for delivery sooner than the Freelancer\'s standard time, a rush fee of 25% of the affected fee applies. The fee and the new date are confirmed in writing before the work starts.',
     textAr:
-        'إذا طلب العميل التسليم أبكر من مدة المستقل المعتادة تُضاف رسوم استعجال بنسبة 25% من الأجر المتأثر. وتُؤكَّد الرسوم والموعد الجديد كتابةً قبل بدء العمل.',
+        'إذا طلب العميل التسليم أبكر من مدة المستقل المعتادة تُضاف رسوم استعجال بنسبة 25 بالمئة من الأجر المتأثر. وتُؤكَّد الرسوم والموعد الجديد كتابةً قبل بدء العمل.',
   ),
   Clause(
     id: 'c-disputed-invoice',

@@ -18,7 +18,7 @@ class AppStrings {
     'heroContracts': ['Pick a contract, fill it in, send it.', 'اختر عقداً، املأه، وأرسله.'],
     'heroClauses': ['Each clause in four short steps.', 'كل بند في أربع خطوات قصيرة.'],
     'heroLetters': ['The words for the awkward emails.', 'كلمات الرسائل المحرجة جاهزة.'],
-    'heroTools': ['Four calculators and a late-payment ladder.', 'أربع حاسبات وسلّم للتأخر في السداد.'],
+    'heroTools': ['Four calculators and a late-payment ladder.', 'أربع حاسبات وسلّم للتأخير في السداد.'],
     'heroChecklist': ['Check it off before you sign.', 'راجعها قبل أن توقّع.'],
     'countClauses': ['{n} Clauses', '{n} بنداً'],
     'countLetters': ['{n} Letters', '{n} رسالة'],
@@ -77,7 +77,7 @@ class AppStrings {
     'fieldFee': ['Fee', 'الأجر'],
     'fieldFeeHint': ['e.g. 2,400 USD', 'مثال: 2400 دولار'],
     'fieldDeposit': ['Deposit', 'الدفعة المقدمة'],
-    'fieldDepositHint': ['e.g. 50% on signing', 'مثال: 50% عند التوقيع'],
+    'fieldDepositHint': ['e.g. 50% on signing', 'مثال: 50 بالمئة عند التوقيع'],
     'fieldTerms': ['Payment terms', 'شروط الدفع'],
     'fieldTermsHint': ['e.g. Net 14 from invoice date', 'مثال: خلال 14 يوماً من تاريخ الفاتورة'],
     'fieldRevisions': ['Revisions included', 'عدد المراجعات المشمولة'],
@@ -87,7 +87,7 @@ class AppStrings {
     'fieldJurisdiction': ['Governing law', 'القانون الحاكم'],
     'fieldJurisdictionHint': ['e.g. England and Wales', 'مثال: قوانين دولة الإمارات'],
     'fieldLateFee': ['Late payment fee', 'غرامة التأخير'],
-    'fieldLateFeeHint': ['e.g. 1.5% per month', 'مثال: 1.5% شهرياً'],
+    'fieldLateFeeHint': ['e.g. 1.5% per month', 'مثال: 1.5 بالمئة شهرياً'],
     'fieldNotes': ['Anything else', 'أي تفاصيل أخرى'],
     'fieldNotesHint': ['Optional clause or note', 'بند أو ملاحظة اختيارية'],
     'required': ['Required', 'مطلوب'],
@@ -126,8 +126,8 @@ class AppStrings {
     'deleteSaved': ['Delete this contract?', 'حذف هذا العقد؟'],
     'onboardingTitle1': ['Never work without a contract', 'لا تعمل بلا عقد'],
     'onboardingBody1': [
-      'Ten contracts written for freelance work, ready to fill in and send. Fixed fee, hourly, retainer, NDA, subcontracting and more.',
-      'عشرة عقود مكتوبة للعمل الحر، جاهزة للتعبئة والإرسال. مبلغ ثابت، بالساعة، شهري، اتفاقية سرية، تعاقد من الباطن وغيرها.',
+      'Contracts written for freelance work, ready to fill in and send. Fixed fee, hourly, retainer, software, translation, NDA, licence and more.',
+      'عقود مكتوبة للعمل الحر، جاهزة للتعبئة والإرسال. مبلغ ثابت، بالساعة، شهري، برمجيات، ترجمة، اتفاقية سرية، ترخيص وغيرها.',
     ],
     'onboardingTitle2': ['Know what every clause does', 'اعرف وظيفة كل بند'],
     'onboardingBody2': [
@@ -137,7 +137,7 @@ class AppStrings {
     'onboardingTitle3': ['Letters for the hard part', 'رسائل للحظة الصعبة'],
     'onboardingBody3': [
       'Chasing a late invoice, refusing free extra work, raising your price, ending a project well. Written, polite, firm.',
-      'متابعة فاتورة متأخرة، رفض عمل إضافي مجاني، رفع سعرك، إنهاء مشروع بلياقة. مكتوبة وبأدب وحزم.',
+      'متابعة فاتورة متأخرة، رفض عمل إضافي مجاني، رفع سعرك، إنهاء مشروع بلياقة. مكتوبة بأدب وحزم.',
     ],
     'disclaimer': [
       'Templates and guidance, not legal advice. Laws differ by country and by project; for a large or unusual engagement, have a lawyer read the final contract.',
