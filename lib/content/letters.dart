@@ -581,4 +581,120 @@ Best,
 {{freelancer}}
 ''',
   ),
+  Letter(
+    id: 'l-final-notice',
+    groupId: 'money',
+    titleEn: 'Final notice before collection',
+    titleAr: 'إشعار أخير قبل التحصيل',
+    whenEn:
+        'Day 45, after the pause and the interest note, and only when you are willing to follow through.',
+    whenAr:
+        'اليوم 45، بعد الإيقاف وملاحظة الفائدة، وفقط إن كنت مستعداً للتنفيذ.',
+    subjectEn: 'Final notice: invoice {{invoice}}, {{amount}}',
+    subjectAr: 'إشعار أخير: الفاتورة {{invoice}}، {{amount}}',
+    bodyEn: '''
+Hi {{client}},
+
+This is a final notice before I refer invoice {{invoice}} for collection.
+
+Amount: {{amount}} plus {{interest}} interest to date.
+Original due date: {{due}}.
+Payment by: {{date}}.
+
+If payment arrives by {{date}} the matter closes and no further costs are added. After that date I will refer the debt and the reasonable costs of recovery will be added to it.
+
+If there is a dispute about the work, tell me today and name it, and we will deal with that instead.
+
+Best,
+{{freelancer}}
+''',
+    bodyAr: '''
+مرحباً {{client}}،
+
+هذا إشعار أخير قبل إحالة الفاتورة {{invoice}} للتحصيل.
+
+المبلغ: {{amount}} إضافة إلى فائدة {{interest}} حتى الآن.
+تاريخ الاستحقاق الأصلي: {{due}}.
+السداد حتى: {{date}}.
+
+إن وصل السداد حتى {{date}} يُغلق الأمر ولا تُضاف تكاليف أخرى. وبعد ذلك التاريخ أحيل الدين وتُضاف إليه التكاليف المعقولة للتحصيل.
+
+وإن كان هناك خلاف على العمل، أخبرني اليوم وسمِّه، ونعالج ذلك بدلاً منه.
+
+تحياتي،
+{{freelancer}}
+''',
+  ),
+  Letter(
+    id: 'l-revisions-done',
+    groupId: 'money',
+    titleEn: 'The revision rounds are used',
+    titleAr: 'انتهت جولات المراجعة',
+    whenEn:
+        'When the client asks for a fourth round on a contract that included two.',
+    whenAr:
+        'حين يطلب العميل جولة رابعة في عقد يتضمن جولتين.',
+    subjectEn: '{{project}}: the included rounds are complete',
+    subjectAr: '{{project}}: اكتملت الجولات المشمولة',
+    bodyEn: '''
+Hi {{client}},
+
+We included {{rounds}} rounds of revision in the brief, and they are now complete. The work as it stands is ready to sign off.
+
+Happy to keep going: another round is [amount], and a round that changes the direction is a new quote rather than a revision.
+
+Tell me which you would like and I will start it today.
+
+Best,
+{{freelancer}}
+''',
+    bodyAr: '''
+مرحباً {{client}}،
+
+ضمّنا {{rounds}} جولات مراجعة في الموجز، وقد اكتملت. والعمل كما هو جاهز للاعتماد.
+
+ويسعدني الاستمرار: الجولة الإضافية بـ[المبلغ]، والجولة التي تغيّر الاتجاه عرض جديد لا مراجعة.
+
+أخبرني بما تريد وأبدأ اليوم.
+
+تحياتي،
+{{freelancer}}
+''',
+  ),
+  Letter(
+    id: 'l-deposit-first',
+    groupId: 'money',
+    titleEn: 'Booking a date needs a deposit',
+    titleAr: 'حجز الموعد يحتاج دفعة مقدمة',
+    whenEn:
+        'When a client wants a date held but has not paid anything. Send it before you block the calendar.',
+    whenAr:
+        'حين يريد العميل حجز موعد ولم يدفع شيئاً. أرسلها قبل أن تحجب التقويم.',
+    subjectEn: '{{project}}: holding the {{date}} start',
+    subjectAr: '{{project}}: حجز بدء {{date}}',
+    bodyEn: '''
+Hi {{client}},
+
+I can hold {{date}} for you. To put it in the calendar I need the deposit of {{amount}}, which is {{percent}} of the fee and comes off the final invoice.
+
+Until it arrives the date stays open, and I will tell you if someone else asks for it rather than holding it quietly.
+
+Here is the payment link: [link]. Once it clears I will send the calendar invite and the brief to sign.
+
+Best,
+{{freelancer}}
+''',
+    bodyAr: '''
+مرحباً {{client}}،
+
+أستطيع حجز {{date}} لك. ولإثباته في التقويم أحتاج الدفعة المقدمة {{amount}}، وهي {{percent}} من الأجر وتُخصم من الفاتورة الأخيرة.
+
+وحتى وصولها يبقى الموعد مفتوحاً، وسأخبرك إن طلبه غيرك بدل أن أحجزه بصمت.
+
+وهذا رابط الدفع: [رابط]. وبعد تحصيلها أرسل دعوة التقويم والموجز للتوقيع.
+
+تحياتي،
+{{freelancer}}
+''',
+  ),
 ];

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freelancecontracts/content/clauses.dart';
+import 'package:freelancecontracts/content/ladder.dart';
 import 'package:freelancecontracts/content/letters.dart';
 import 'package:freelancecontracts/content/templates.dart';
 import 'package:freelancecontracts/models.dart';
@@ -67,5 +68,52 @@ void main() {
       expect(l.bodyEn.trim().length, greaterThan(200), reason: l.id);
       expect(l.bodyAr.trim().length, greaterThan(150), reason: l.id);
     }
+  });
+
+  test('the late-payment ladder runs in order and says what to say', () {
+    expect(paymentLadder.length, greaterThanOrEqualTo(10));
+    final ids = <String>{};
+    for (final step in paymentLadder) {
+      expect(ids.add(step.id), isTrue, reason: 'duplicate ${step.id}');
+      expect(step.whenAr.trim(), isNotEmpty, reason: step.id);
+      expect(step.bodyEn.trim().length, greaterThan(60), reason: step.id);
+      expect(step.bodyAr.trim().length, greaterThan(45), reason: step.id);
+      expect(step.wordsEn.trim(), isNotEmpty, reason: step.id);
+      expect(step.wordsAr.trim(), isNotEmpty, reason: step.id);
+    }
+  });
+
+  test('no Arabic text carries Latin words or Arabic-Indic digits', () {
+    const allowed = ['CSV', 'PDF', 'VAT', 'IP', 'NDA', 'Pro', 'SaaS', 'API'];
+    final latin = RegExp(r'[A-Za-z]{2,}');
+    final arabic = RegExp(r'[\u0600-\u06FF]');
+    final digits = RegExp(r'[\u0660-\u0669\u06F0-\u06F9]');
+    final offenders = <String>[];
+    void check(String where, String text) {
+      if (!arabic.hasMatch(text)) return;
+      // Template tokens and bracketed blanks are placeholders, not prose.
+      var probe = text
+          .replaceAll(RegExp(r'\{\{[^}]*\}\}'), '')
+          .replaceAll(RegExp(r'\[[^\]]*\]'), '');
+      for (final token in allowed) {
+        probe = probe.replaceAll(token, '');
+      }
+      if (latin.hasMatch(probe) || digits.hasMatch(probe)) {
+        offenders.add('$where: $text');
+      }
+    }
+
+    for (final c in clauses) {
+      check(c.id, c.plainAr);
+      check(c.id, c.textAr);
+    }
+    for (final l in letters) {
+      check(l.id, l.bodyAr);
+    }
+    for (final step in paymentLadder) {
+      check(step.id, step.bodyAr);
+      check(step.id, step.wordsAr);
+    }
+    expect(offenders, isEmpty, reason: offenders.join('\n'));
   });
 }

@@ -5,6 +5,7 @@ import '../contract_engine.dart';
 import '../core/app_config.dart';
 import '../core/strings.dart';
 import '../widgets.dart';
+import 'ladder_page.dart';
 
 enum ToolKind { lateFee, deposit, killFee, dayRate }
 
@@ -19,6 +20,7 @@ class ToolsPage extends StatelessWidget {
       (ToolKind.deposit, s['toolDeposit'], Icons.pie_chart_outline),
       (ToolKind.killFee, s['toolKillFee'], Icons.cancel_outlined),
       (ToolKind.dayRate, s['toolRateCheck'], Icons.today_outlined),
+      (ToolKind.dayRate, s['toolLadder'], Icons.stairs_outlined),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(s['homeTools'])),
@@ -45,7 +47,9 @@ class ToolsPage extends StatelessWidget {
               trailing: const Icon(Icons.chevron_right, size: 20),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (_) => CalculatorPage(kind: kind, title: title),
+                  builder: (_) => i == 4
+                      ? const LadderPage()
+                      : CalculatorPage(kind: kind, title: title),
                 ),
               ),
             ),

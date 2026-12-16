@@ -192,6 +192,12 @@ class AppStrings {
     'viewAll': ['View all', 'عرض الكل'],
     'proBadge': ['PRO', 'PRO'],
     'adsOff': ['No ads with Pro', 'بلا إعلانات مع Pro'],
+    'toolLadder': ['Late-payment ladder', 'سلّم التأخير في السداد'],
+    'ladderTitle': ['When the client does not pay', 'حين لا يدفع العميل'],
+    'ladderLead': [
+      'Ten steps from the day you send the invoice to the day you decide, with the exact words for each one.',
+      'عشر خطوات من يوم إرسال الفاتورة إلى يوم القرار، بالكلمات الدقيقة لكل خطوة.'
+    ],
   };
 
   static const List<String> locales = ['en', 'ar'];

@@ -147,3 +147,24 @@ const List<FieldSpec> allFields = [
 
 FieldSpec fieldSpec(String key) =>
     allFields.firstWhere((f) => f.key == key, orElse: () => FieldSpec(key, key, key));
+
+/// One rung of the late-payment ladder: when to act, what to do, what to say.
+class PaymentStep {
+  const PaymentStep(this.id, this.whenEn, this.whenAr, this.titleEn,
+      this.titleAr, this.bodyEn, this.bodyAr, this.wordsEn, this.wordsAr);
+
+  final String id;
+  final String whenEn;
+  final String whenAr;
+  final String titleEn;
+  final String titleAr;
+  final String bodyEn;
+  final String bodyAr;
+  final String wordsEn;
+  final String wordsAr;
+
+  String when(bool isAr) => isAr ? whenAr : whenEn;
+  String title(bool isAr) => isAr ? titleAr : titleEn;
+  String body(bool isAr) => isAr ? bodyAr : bodyEn;
+  String words(bool isAr) => isAr ? wordsAr : wordsEn;
+}
