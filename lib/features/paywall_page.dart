@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' show Package;
 
+import '../content/clauses.dart';
+import '../content/letters.dart';
+import '../content/templates.dart';
+import '../widgets/art.dart';
 import '../core/ads/ad_config.dart';
 import '../core/app_config.dart';
 import '../widgets.dart';
@@ -79,9 +83,9 @@ class _PaywallPageState extends State<PaywallPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final rows = [
-      (Icons.description_outlined, s['homeTemplates'], '11'),
-      (Icons.rule_folder_outlined, s['homeClauses'], '29'),
-      (Icons.mail_outline, s['homeLetters'], '14'),
+      (Icons.description_outlined, s['homeTemplates'], '${templates.length}'),
+      (Icons.rule_folder_outlined, s['homeClauses'], '${clauses.length}'),
+      (Icons.mail_outline, s['homeLetters'], '${letters.length}'),
       (Icons.calculate_outlined, s['homeTools'], '4'),
     ];
     return Scaffold(
@@ -99,6 +103,8 @@ class _PaywallPageState extends State<PaywallPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
         children: [
+          SceneArt(Scene.pro, tint: tintFor('project'), dark: true, height: 150),
+          const SizedBox(height: 16),
           Text(s['paywallTitle'], style: theme.textTheme.displaySmall),
           const SizedBox(height: 10),
           Text(

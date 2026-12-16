@@ -78,8 +78,7 @@ class _ClauseFlowState extends State<ClauseFlow> {
                   _StepPicture(step: step, tint: tint, number: _step + 1),
                   const SizedBox(height: 18),
                   Text(step.title,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                          color: AppConfig.seed, fontWeight: FontWeight.w800)),
+                      style: theme.textTheme.headlineSmall?.copyWith(color: AppConfig.seed)),
                   const SizedBox(height: 10),
                   if (step.body != null && !step.paste)
                     Text(step.body!,

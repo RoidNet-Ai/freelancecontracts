@@ -6,6 +6,9 @@ import 'app_config.dart';
 /// thing to press. A document app should read like a document.
 ThemeData buildTheme(String locale) {
   final isAr = locale == 'ar';
+  // Headings are set in a serif, like a printed contract: Amiri for Arabic,
+  // DM Serif Display for English. Body text stays in Almarai.
+  final display = isAr ? 'Amiri' : 'DMSerif';
   final scheme = ColorScheme.fromSeed(
     seedColor: AppConfig.seed,
     brightness: Brightness.light,
@@ -26,12 +29,14 @@ ThemeData buildTheme(String locale) {
   return base.copyWith(
     textTheme: text.copyWith(
       displaySmall: text.displaySmall?.copyWith(
-        fontWeight: FontWeight.w800,
+        fontFamily: display,
+        fontWeight: isAr ? FontWeight.w700 : FontWeight.w400,
         height: 1.1,
         letterSpacing: isAr ? 0 : -0.5,
       ),
       headlineSmall: text.headlineSmall?.copyWith(
-        fontWeight: FontWeight.w800,
+        fontFamily: display,
+        fontWeight: isAr ? FontWeight.w700 : FontWeight.w400,
         height: 1.2,
       ),
       titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),

@@ -35,6 +35,8 @@ Future<void> _fonts() async {
     ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
     ('Almarai', 'assets/fonts/Almarai-Bold.ttf'),
     ('Almarai', 'assets/fonts/Almarai-ExtraBold.ttf'),
+    ('DMSerif', 'assets/fonts/DMSerifDisplay-Regular.ttf'),
+    ('Amiri', 'assets/fonts/Amiri-Bold.ttf'),
     ('MaterialIcons',
         '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf'),
   ]) {

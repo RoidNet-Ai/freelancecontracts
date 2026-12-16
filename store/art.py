@@ -231,11 +231,19 @@ def _load_counts():
         "checks": ("lib/content/checklists.dart", r"^  ChecklistItem\("),
         "ladder": ("lib/content/ladder.dart", r"^  PaymentStep\("),
     }
+    import glob as _glob
     for key, (path, pattern) in spec.items():
-        full = os.path.join(ROOT, path)
-        if os.path.exists(full):
-            with open(full, encoding="utf-8") as handle:
-                CONTENT_COUNTS[key] = len(_re.findall(pattern, handle.read(), _re.M))
+        # Later batches live beside the first file as <name>_more*.dart.
+        stem = path[: -len(".dart")]
+        files = [os.path.join(ROOT, path)] + sorted(
+            _glob.glob(os.path.join(ROOT, stem + "_more*.dart")))
+        total = 0
+        for full in files:
+            if os.path.exists(full):
+                with open(full, encoding="utf-8") as handle:
+                    total += len(_re.findall(pattern, handle.read(), _re.M))
+        if total:
+            CONTENT_COUNTS[key] = total
 
 
 def fill(text):

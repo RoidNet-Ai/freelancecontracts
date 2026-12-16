@@ -274,7 +274,6 @@ class HeroBanner extends StatelessWidget {
                       title,
                       style: theme.textTheme.headlineSmall?.copyWith(
                         color: fg,
-                        fontWeight: FontWeight.w800,
                         height: 1.15,
                       ),
                     ),
