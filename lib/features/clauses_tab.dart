@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+import 'clause_flow.dart';
 import 'package:flutter/services.dart';
 
 import '../content/clauses.dart';
@@ -100,11 +102,7 @@ class _ClausesTabState extends State<ClausesTab> {
                         locked: locked,
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute(
-                            builder: (_) => ClausePage(
-                              clause: clause,
-                              store: widget.store,
-                              locked: locked,
-                            ),
+                            builder: (_) => ClauseFlow(clause: clause),
                           ),
                         ),
                       );

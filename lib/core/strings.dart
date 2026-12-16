@@ -198,6 +198,11 @@ class AppStrings {
       'Ten steps from the day you send the invoice to the day you decide, with the exact words for each one.',
       'عشر خطوات من يوم إرسال الفاتورة إلى يوم القرار، بالكلمات الدقيقة لكل خطوة.'
     ],
+    'flowMeans': ['What it means', 'ما يعنيه'],
+    'flowWhen': ['When to insist on it', 'متى تصر عليه'],
+    'flowPushback': ['If they push back', 'إن اعترضوا'],
+    'flowWording': ['The wording', 'الصياغة'],
+    'flowStep': ['Step {n} of {total}', 'الخطوة {n} من {total}'],
   };
 
   static const List<String> locales = ['en', 'ar'];
