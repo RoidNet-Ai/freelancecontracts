@@ -14,12 +14,12 @@
       "file": "01-contracts",
       "en": {
         "headline": "Contracts that *hold up*",
-        "subline": "11 contracts, 31 clauses and 16 letters. In English and Arabic.",
+        "subline": "11 contracts, 36 clauses and 16 letters. In English and Arabic.",
         "keyword": "CONTRACTS"
       },
       "ar": {
         "headline": "عقود *تصمد* أمام أي خلاف",
-        "subline": "11 عقداً و31 بنداً و16 رسالة. بالعربية والإنجليزية.",
+        "subline": "11 عقداً و36 بنداً و16 رسالة. بالعربية والإنجليزية.",
         "keyword": "عقود"
       }
     },
@@ -65,12 +65,12 @@
     {
       "file": "05-clauses",
       "en": {
-        "headline": "31 clauses, *explained*",
+        "headline": "36 clauses, *explained*",
         "subline": "What each one does, when to insist on it, and the exact wording.",
         "keyword": "CLAUSES"
       },
       "ar": {
-        "headline": "31 بنداً *مشروحاً*",
+        "headline": "36 بنداً *مشروحاً*",
         "subline": "ماذا يفعل كل بند، ومتى تتمسك به، وصياغته الجاهزة.",
         "keyword": "البنود"
       }
@@ -144,11 +144,11 @@
   "header": {
     "en": {
       "title": "Freelance *Contract Kit*",
-      "subline": "11 contracts, 31 clauses and 14 client letters. English and Arabic."
+      "subline": "11 contracts, 36 clauses and 14 client letters. English and Arabic."
     },
     "ar": {
       "title": "عقود *العمل الحر*",
-      "subline": "11 عقداً و31 بنداً و14 رسالة. بالعربية والإنجليزية."
+      "subline": "11 عقداً و36 بنداً و14 رسالة. بالعربية والإنجليزية."
     }
   },
   "search": {

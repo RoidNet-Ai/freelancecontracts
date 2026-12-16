@@ -532,4 +532,84 @@ const List<Clause> clauses = [
     textAr:
         'تُسدد الفواتير خلال [14/30] يوماً. وتُحمّل المبالغ المتأخرة فائدة بنسبة [1.5]% شهرياً من تاريخ الاستحقاق حتى السداد، ويتحمل العميل التكاليف المعقولة للتحصيل. ويجوز للمتعاقد إيقاف العمل بإشعار مدته [7] أيام ما دامت الفاتورة متأخرة.',
   ),
+  Clause(
+    id: 'c-taxes',
+    groupId: 'payment',
+    titleEn: 'Taxes on the invoice',
+    titleAr: 'الضرائب على الفاتورة',
+    plainEn:
+        'Says whether the fee includes sales tax or VAT, and who pays it if the rate changes.',
+    plainAr:
+        'يوضح هل يشمل الأجر ضريبة المبيعات أو القيمة المضافة، ومن يدفعها إن تغيرت النسبة.',
+    useEn: 'Any contract where the client is in another country or another tax regime.',
+    useAr: 'أي عقد يكون فيه العميل في بلد آخر أو نظام ضريبي آخر.',
+    textEn:
+        'All fees are exclusive of any sales tax, value added tax or similar charge, which the Client pays where applicable. If the applicable rate changes between the date of this agreement and the date of an invoice, the invoice reflects the rate in force at that date.',
+    textAr:
+        'جميع الأتعاب لا تشمل ضريبة المبيعات أو القيمة المضافة أو أي رسم مماثل، ويدفعها العميل حيث تُطبق. وإذا تغيرت النسبة المعمول بها بين تاريخ هذا الاتفاق وتاريخ الفاتورة، تعكس الفاتورة النسبة السارية في ذلك التاريخ.',
+  ),
+  Clause(
+    id: 'c-warranty',
+    groupId: 'ip',
+    titleEn: 'Fixing what is broken',
+    titleAr: 'إصلاح ما يظهر فيه خلل',
+    plainEn:
+        'A short, defined period to fix genuine faults, and nothing beyond it.',
+    plainAr:
+        'مدة قصيرة محددة لإصلاح العيوب الحقيقية، ولا شيء بعدها.',
+    useEn: 'Every project with a deliverable the client will use, such as a site, an app or a document.',
+    useAr: 'كل مشروع بمخرج سيستخدمه العميل، كموقع أو تطبيق أو مستند.',
+    textEn:
+        'For 30 days after delivery the Contractor will correct, at no charge, any defect that makes the deliverable fail to meet the agreed specification. This does not cover new requirements, changes requested by the Client, or faults caused by third-party systems or by modifications the Contractor did not make.',
+    textAr:
+        'لمدة 30 يوماً بعد التسليم يصلح المتعاقد بلا مقابل أي عيب يمنع المخرج من مطابقة المواصفات المتفق عليها. ولا يشمل ذلك متطلبات جديدة أو تغييرات طلبها العميل أو أعطالاً تسبب فيها أنظمة طرف ثالث أو تعديلات لم يقم بها المتعاقد.',
+  ),
+  Clause(
+    id: 'c-subcontract',
+    groupId: 'risk',
+    titleEn: 'Bringing in help',
+    titleAr: 'الاستعانة بمساعدة',
+    plainEn:
+        'Whether you may use another freelancer, and who answers for their work.',
+    plainAr:
+        'هل يجوز لك استخدام مستقل آخر، ومن المسؤول عن عمله.',
+    useEn: 'Any project large enough that you may need another pair of hands.',
+    useAr: 'أي مشروع كبير بما يكفي لاحتياجك إلى يد أخرى.',
+    textEn:
+        'The Contractor may engage subcontractors for part of the work and remains responsible for their work as if it were the Contractor\'s own. The Contractor will ensure that anyone with access to the Client\'s confidential information is bound by equivalent confidentiality obligations.',
+    textAr:
+        'يجوز للمتعاقد الاستعانة بمتعاقدين من الباطن لجزء من العمل، ويبقى مسؤولاً عن عملهم كما لو كان عمله. ويضمن المتعاقد أن كل من يصل إلى معلومات العميل السرية ملتزم بتعهدات سرية مماثلة.',
+  ),
+  Clause(
+    id: 'c-client-data',
+    groupId: 'confidential',
+    titleEn: 'Client data, and giving it back',
+    titleAr: 'بيانات العميل وإعادتها',
+    plainEn:
+        'Covers personal data you handle for the client, and what happens to it at the end.',
+    plainAr:
+        'يغطي البيانات الشخصية التي تعالجها للعميل، وما يحدث لها في النهاية.',
+    useEn: 'Any project with customer lists, logins, or personal data in it.',
+    useAr: 'أي مشروع فيه قوائم عملاء أو بيانات دخول أو بيانات شخصية.',
+    textEn:
+        'The Contractor will use Client data only to perform this agreement, will keep it secure, and will not transfer it to any third party without written permission. On completion or termination the Contractor will return or delete the data within 30 days, except copies required by law or kept in routine backups, which remain subject to this clause.',
+    textAr:
+        'يستخدم المتعاقد بيانات العميل لأداء هذا الاتفاق فقط، ويحفظها بأمان، ولا ينقلها إلى طرف ثالث بلا إذن كتابي. وعند الإنجاز أو الإنهاء يعيد المتعاقد البيانات أو يحذفها خلال 30 يوماً، عدا النسخ التي يفرضها القانون أو الموجودة في نسخ احتياطية دورية، وتبقى خاضعة لهذا البند.',
+  ),
+  Clause(
+    id: 'c-currency',
+    groupId: 'payment',
+    titleEn: 'Currency and exchange',
+    titleAr: 'العملة والصرف',
+    plainEn:
+        'Names the currency, and who carries the difference if the rate moves.',
+    plainAr:
+        'يحدد العملة، ومن يتحمل الفرق إن تحرك سعر الصرف.',
+    useEn: 'Any contract where you invoice a client in another currency.',
+    useAr: 'أي عقد تصدر فيه فاتورة بعملة أخرى.',
+    textEn:
+        'All amounts are stated and payable in [currency]. Bank charges and transfer fees are borne by the Client. Where a payment is made in another currency, the amount received must equal the invoiced amount at the exchange rate on the invoice date.',
+    textAr:
+        'تُحدد جميع المبالغ وتُدفع بـ[العملة]. ويتحمل العميل رسوم البنك والتحويل. وإذا تم الدفع بعملة أخرى، يجب أن يساوي المبلغ المستلم المبلغ المفوتر بسعر الصرف في تاريخ الفاتورة.',
+  ),
 ];

@@ -43,7 +43,7 @@ void main() {
   });
 
   test('clauses are complete and grouped', () {
-    expect(clauses.length, greaterThanOrEqualTo(25));
+    expect(clauses.length, greaterThanOrEqualTo(36));
     final ids = <String>{};
     for (final c in clauses) {
       expect(ids.add(c.id), isTrue, reason: 'duplicate ${c.id}');
