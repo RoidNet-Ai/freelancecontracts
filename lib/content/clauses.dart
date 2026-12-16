@@ -520,7 +520,7 @@ const List<Clause> baseClauses = [
     textEn:
         'Any change to the scope, deliverables or timeline must be agreed in writing before the work is carried out. The Contractor will state the effect of the change on the fee and the delivery date, and no change is binding until the Client confirms it in writing.',
     textAr:
-        'يجب الاتفاق كتابةً على أي تغيير في النطاق أو المُسلَّمات أو الجدول قبل تنفيذ العمل. ويبيّن المتعاقد أثر التغيير على الأجر وتاريخ التسليم، ولا يُلزم أي تغيير إلا بعد تأكيد العميل كتابةً.',
+        'يجب الاتفاق كتابةً على أي تغيير في النطاق أو المُسلَّمات أو الجدول قبل تنفيذ العمل. ويبيّن المستقل أثر التغيير على الأجر وتاريخ التسليم، ولا يُلزم أي تغيير إلا بعد تأكيد العميل كتابةً.',
   ),
   Clause(
     id: 'c-late-payment-interest',
@@ -536,7 +536,7 @@ const List<Clause> baseClauses = [
     textEn:
         'Invoices are payable within [14/30] days. Overdue amounts carry interest at [1.5]% per month from the due date until paid, and the Client covers reasonable costs of recovery. The Contractor may suspend work on [7] days notice while an invoice is overdue.',
     textAr:
-        'تُسدد الفواتير خلال [14/30] يوماً. وتُحمّل المبالغ المتأخرة فائدة بنسبة [1.5] بالمئة شهرياً من تاريخ الاستحقاق حتى السداد، ويتحمل العميل التكاليف المعقولة للتحصيل. ويجوز للمتعاقد إيقاف العمل بإشعار مدته [7] أيام ما دامت الفاتورة متأخرة.',
+        'تُسدد الفواتير خلال [14/30] يوماً. وتُحمّل المبالغ المتأخرة فائدة بنسبة [1.5] بالمئة شهرياً من تاريخ الاستحقاق حتى السداد، ويتحمل العميل التكاليف المعقولة للتحصيل. ويجوز للمستقل إيقاف العمل بإشعار مدته [7] أيام ما دامت الفاتورة متأخرة.',
   ),
   Clause(
     id: 'c-taxes',
@@ -568,7 +568,7 @@ const List<Clause> baseClauses = [
     textEn:
         'For 30 days after delivery the Contractor will correct, at no charge, any defect that makes the deliverable fail to meet the agreed specification. This does not cover new requirements, changes requested by the Client, or faults caused by third-party systems or by modifications the Contractor did not make.',
     textAr:
-        'لمدة 30 يوماً بعد التسليم يصلح المتعاقد بلا مقابل أي عيب يمنع المخرج من مطابقة المواصفات المتفق عليها. ولا يشمل ذلك متطلبات جديدة أو تغييرات طلبها العميل أو أعطالاً تسبب فيها أنظمة طرف ثالث أو تعديلات لم يقم بها المتعاقد.',
+        'لمدة 30 يوماً بعد التسليم يصلح المستقل بلا مقابل أي عيب يمنع المخرج من مطابقة المواصفات المتفق عليها. ولا يشمل ذلك متطلبات جديدة أو تغييرات طلبها العميل أو أعطالاً تسبب فيها أنظمة طرف ثالث أو تعديلات لم يقم بها المستقل.',
   ),
   Clause(
     id: 'c-subcontract',
@@ -584,7 +584,7 @@ const List<Clause> baseClauses = [
     textEn:
         'The Contractor may engage subcontractors for part of the work and remains responsible for their work as if it were the Contractor\'s own. The Contractor will ensure that anyone with access to the Client\'s confidential information is bound by equivalent confidentiality obligations.',
     textAr:
-        'يجوز للمتعاقد الاستعانة بمتعاقدين من الباطن لجزء من العمل، ويبقى مسؤولاً عن عملهم كما لو كان عمله. ويضمن المتعاقد أن كل من يصل إلى معلومات العميل السرية ملتزم بتعهدات سرية مماثلة.',
+        'يجوز للمستقل الاستعانة بمتعاقدين من الباطن لجزء من العمل، ويبقى مسؤولاً عن عملهم كما لو كان عمله. ويضمن المستقل أن كل من يصل إلى معلومات العميل السرية ملتزم بتعهدات سرية مماثلة.',
   ),
   Clause(
     id: 'c-client-data',
@@ -600,7 +600,7 @@ const List<Clause> baseClauses = [
     textEn:
         'The Contractor will use Client data only to perform this agreement, will keep it secure, and will not transfer it to any third party without written permission. On completion or termination the Contractor will return or delete the data within 30 days, except copies required by law or kept in routine backups, which remain subject to this clause.',
     textAr:
-        'يستخدم المتعاقد بيانات العميل لأداء هذا الاتفاق فقط، ويحفظها بأمان، ولا ينقلها إلى طرف ثالث بلا إذن كتابي. وعند الإنجاز أو الإنهاء يعيد المتعاقد البيانات أو يحذفها خلال 30 يوماً، عدا النسخ التي يفرضها القانون أو الموجودة في نسخ احتياطية دورية، وتبقى خاضعة لهذا البند.',
+        'يستخدم المستقل بيانات العميل لأداء هذا الاتفاق فقط، ويحفظها بأمان، ولا ينقلها إلى طرف ثالث بلا إذن كتابي. وعند الإنجاز أو الإنهاء يعيد المستقل البيانات أو يحذفها خلال 30 يوماً، عدا النسخ التي يفرضها القانون أو الموجودة في نسخ احتياطية دورية، وتبقى خاضعة لهذا البند.',
   ),
   Clause(
     id: 'c-currency',

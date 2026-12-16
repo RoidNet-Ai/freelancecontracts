@@ -1,11 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freelancecontracts/content/clauses.dart';
+import 'package:freelancecontracts/content/letter_fill.dart';
 import 'package:freelancecontracts/content/ladder.dart';
 import 'package:freelancecontracts/content/letters.dart';
 import 'package:freelancecontracts/content/templates.dart';
 import 'package:freelancecontracts/models.dart';
 
 void main() {
+  letterBlankTests();
   test('every template is complete in both languages', () {
     expect(templates.length, greaterThanOrEqualTo(24));
     final ids = <String>{};
@@ -115,5 +117,19 @@ void main() {
       check(step.id, step.wordsAr);
     }
     expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
+}
+
+void letterBlankTests() {
+  test('no letter shows a raw placeholder, in either language', () {
+    for (final key in lettersPlaceholders()) {
+      expect(letterBlanks.containsKey(key), isTrue, reason: 'no name for {{$key}}');
+    }
+    for (final l in letters) {
+      for (final isAr in [false, true]) {
+        final shown = letterText(l.body(isAr), isAr) + letterText(l.subject(isAr), isAr);
+        expect(shown.contains('{{'), isFalse, reason: l.id);
+      }
+    }
   });
 }

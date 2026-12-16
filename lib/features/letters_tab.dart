@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../content/groups.dart';
+import '../content/letter_fill.dart';
 import '../content/letters.dart';
 import '../core/app_config.dart';
 import '../core/billing.dart';
@@ -203,7 +204,7 @@ class LetterPage extends StatelessWidget {
                 border: Border.all(color: const Color(0xFFE6DDCE)),
               ),
               child: SelectableText(
-                letter.subject(isAr),
+                letterText(letter.subject(isAr), isAr),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -225,7 +226,7 @@ class LetterPage extends StatelessWidget {
                 border: Border.all(color: const Color(0xFFE6DDCE)),
               ),
               child: SelectableText(
-                letter.body(isAr),
+                letterText(letter.body(isAr), isAr),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   height: 1.7,
                   color: const Color(0xFF23221F),
@@ -240,7 +241,7 @@ class LetterPage extends StatelessWidget {
                     onPressed: () async {
                       await Clipboard.setData(
                         ClipboardData(
-                          text: '${letter.subject(isAr)}\n\n${letter.body(isAr)}',
+                          text: '${letterText(letter.subject(isAr), isAr)}\n\n${letterText(letter.body(isAr), isAr)}',
                         ),
                       );
                       if (!context.mounted) return;
@@ -255,8 +256,8 @@ class LetterPage extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: () => SharePlus.instance.share(
                       ShareParams(
-                        text: '${letter.subject(isAr)}\n\n${letter.body(isAr)}',
-                        subject: letter.subject(isAr),
+                        text: '${letterText(letter.subject(isAr), isAr)}\n\n${letterText(letter.body(isAr), isAr)}',
+                        subject: letterText(letter.subject(isAr), isAr),
                       ),
                     ),
                     icon: const Icon(Icons.ios_share, size: 18),
