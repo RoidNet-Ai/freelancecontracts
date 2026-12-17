@@ -128,16 +128,16 @@
       }
     },
     {
-      "file": "10-pro",
+      "file": "02-flow",
       "en": {
         "headline": "Everything, *unlocked*",
-        "subline": "No ads, the whole library. Lifetime is one payment.",
-        "keyword": "PRO"
+        "subline": "Every contract, clause and letter, and no ads.",
+        "keyword": "FULL LIBRARY"
       },
       "ar": {
         "headline": "كل شيء *مفتوح*",
-        "subline": "بلا إعلانات، والمكتبة كاملة. والشراء الدائم دفعة واحدة.",
-        "keyword": "برو"
+        "subline": "كل عقد وبند ورسالة، وبلا إعلانات.",
+        "keyword": "المكتبة كاملة"
       }
     }
   ],
