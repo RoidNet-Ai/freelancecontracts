@@ -343,4 +343,41 @@ const Map<String, List<String>> clauseExamples = {
     'Without it you can wake up working for someone you never chose.',
     'بدونه قد تستيقظ وأنت تعمل لشخص لم تخترته.',
   ],
+  'c-accessibility-target': [
+    'A charity asks for an accessibility audit. The clause names WCAG 2.2 AA, the twelve templates in scope and the manual checks, so the report has an edge the client agreed to.',
+    'جمعية تطلب تدقيق وصول. يسمي البند معيار WCAG المستوى AA والقوالب الاثني عشر المشمولة والفحوص اليدوية، فيكون للتقرير حدّ وافق عليه العميل.',
+    'Without it "accessible" is redefined at delivery, usually to include every page the client added since.',
+    'بدونه يُعاد تعريف "قابل للوصول" عند التسليم، وغالباً ليشمل كل صفحة أضافها العميل بعد ذلك.',
+  ],
+  'c-account-ownership': [
+    'A designer opens the domain and hosting for a new client because the client had nothing ready. The clause says the client owns them and the designer works as an admin.',
+    'مصمم يفتح النطاق والاستضافة لعميل جديد لأن العميل لم يكن جاهزاً. يقول البند إن العميل يملكهما وإن المصمم يعمل كمدير.',
+    'Without it the account stays in the freelancer\'s name, and a bad ending locks the client out of their own site.',
+    'بدونه يبقى الحساب باسم المستقل، ونهاية سيئة تحجب عن العميل موقعه.',
+  ],
+  'c-credentials': [
+    'A developer is given the client\'s email password by message. The clause replaces that with a password-manager link and a named account.',
+    'مطوّر يتلقى كلمة مرور بريد العميل في رسالة. يستبدل البند ذلك برابط مدير كلمات مرور وحساب مخصص.',
+    'Without it the password sits in a chat archive for years, and any breach on the client side points at you.',
+    'بدونه تبقى كلمة المرور في أرشيف محادثة سنوات، وأي اختراق عند العميل يشير إليك.',
+  ],
+  'c-platform-change': [
+    'A marketplace changes its listing rules and the storefront stops showing prices. The clause makes the repair a quoted piece of work, not a free emergency.',
+    'سوق يغيّر قواعد الإدراج فتتوقف الواجهة عن إظهار الأسعار. يجعل البند الإصلاح عملاً مسعّراً لا طارئاً مجانياً.',
+    'Without it the client expects the fix for free and the deadline is treated as broken.',
+    'بدونه يتوقع العميل الإصلاح مجاناً ويُعدّ الموعد منقوضاً.',
+  ],
+  'c-regulated-claims': [
+    'A clinic asks for a landing page with a treatment claim. The clause keeps the legal sign-off and the substantiation with the clinic, in writing, before publishing.',
+    'عيادة تطلب صفحة بهدف علاجي. يبقي البند الاعتماد القانوني وإثبات الادعاء عند العيادة، كتابةً، قبل النشر.',
+    'Without it the freelancer carries a regulator\'s question about a claim they only typed.',
+    'بدونه يحمل المستقل سؤال الجهة التنظيمية عن ادعاء لم يفعل سوى كتابته.',
+  ],
+  'c-insurance': [
+    'A corporate client sends a supplier form asking for a certificate of insurance. The clause says who carries what, so the answer is a document, not a negotiation.',
+    'عميل مؤسسي يرسل نموذج مورّد يطلب شهادة تأمين. يحدد البند من يحمل ماذا، فيكون الجواب مستنداً لا تفاوضاً.',
+    'Without it the request arrives mid-project and the fee never covered the cover.',
+    'بدونه يصل الطلب في منتصف المشروع ولم يكن الأجر يغطي التغطية.',
+  ],
+
 };

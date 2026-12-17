@@ -416,4 +416,87 @@ Best,
 {{freelancer}}
 ''',
   ),
+  Letter(
+    id: 'l-access-removal',
+    groupId: 'relation2',
+    titleEn: 'Ask for your access to be removed',
+    titleAr: 'اطلب إزالة وصولك',
+    whenEn: 'The day a project ends and you still hold the client\'s logins. It protects both of you, and it takes one message.',
+    whenAr: 'يوم ينتهي مشروع وما زلت تحمل بيانات دخول العميل. يحمي الطرفين، ويكفي فيه سطر واحد.',
+    subjectEn: '{{project}}: closing my access',
+    subjectAr: '{{project}}: إغلاق وصولي',
+    bodyEn: '''
+Hi {{client}},
+
+The project is delivered, so I am closing my side properly.
+
+Access: I have removed myself from [accounts] as of today. If anything still shows my name as an admin, tell me and I will take it out.
+Files: everything is in [link]. I keep a copy until {{date}}, then it is archived.
+Passwords: any password you shared with me should be changed, even though I deleted it. That is good practice, not a comment on anyone.
+Open items: [anything still waiting on you], otherwise nothing.
+
+If you need me again, a new engagement and fresh access is all it takes.
+
+Best,
+{{freelancer}}
+''',
+    bodyAr: '''
+مرحباً {{client}}،
+
+سُلّم المشروع، فأغلق جهتي كما ينبغي.
+
+الوصول: أزلت نفسي من [الحسابات] اليوم. وإن ظهر اسمي مديراً في أي مكان فأبلغني وسأزيله.
+الملفات: كل شيء في [رابط]. أحتفظ بنسخة حتى {{date}} ثم تُؤرشف.
+كلمات المرور: غيّر أي كلمة مرور شاركتها معي، ولو أنني حذفتها. هذا إجراء سليم لا تعليق على أحد.
+البنود المفتوحة: [أي شيء ما زال عندك]، وإلا فلا شيء.
+
+إن احتجتني مجدداً، يكفي تعاقد جديد ووصول جديد.
+
+تحياتي،
+{{freelancer}}
+''',
+  ),
+  Letter(
+    id: 'l-accessibility-scope',
+    groupId: 'scope2',
+    titleEn: 'Put the accessibility target in writing',
+    titleAr: 'ثبّت هدف الوصول كتابةً',
+    whenEn: 'Before an accessibility audit or a build where accessibility is promised. One message now saves the argument about which pages and which standard.',
+    whenAr: 'قبل تدقيق وصول أو بناء يُوعد فيه بالوصول. رسالة واحدة الآن تمنع الجدل حول الصفحات والمعيار.',
+    subjectEn: '{{project}}: the standard, the pages, and how I test',
+    subjectAr: '{{project}}: المعيار والصفحات وطريقة الاختبار',
+    bodyEn: '''
+Hi {{client}},
+
+Before I start, so we are measuring the same thing:
+
+Standard: WCAG 2.2 Level AA. Say now if you need a different one or a certificate, because that changes the work.
+Pages in scope: [list the templates and pages]. Anything added later, third-party embeds and PDFs are outside this round.
+How I test: automated checks on every page, then manual keyboard, focus-order, zoom and screen-reader passes on the templates above. The report says which pages were checked by hand.
+What I do not promise: that the site passes any certification, or that it meets the accessibility law of a particular country. I test against the standard, on the pages agreed.
+Delivery: the report by {{deadline}}, then we agree remediation as separate work.
+
+Reply "agreed" and I will start.
+
+Best,
+{{freelancer}}
+''',
+    bodyAr: '''
+مرحباً {{client}}،
+
+قبل أن أبدأ، حتى نقيس الشيء نفسه:
+
+المعيار: WCAG 2.2 المستوى AA. أخبرني الآن إن كنت تحتاج معياراً آخر أو شهادة، فذلك يغيّر العمل.
+الصفحات المشمولة: [اذكر القوالب والصفحات]. وما يُضاف لاحقاً والمكوّنات المدمجة وملفات PDF خارج هذه الجولة.
+طريقة الاختبار: فحوص آلية لكل صفحة، ثم فحص يدوي بلوحة المفاتيح وترتيب التركيز والتكبير وقارئ الشاشة على القوالب أعلاه. ويوضّح التقرير أي الصفحات فُحصت يدوياً.
+ما لا أضمنه: اجتياز الموقع أي شهادة، أو مطابقته قانون الوصول في بلد بعينه. أختبر وفق المعيار وعلى الصفحات المتفق عليها.
+التسليم: التقرير في {{deadline}}، ثم نتفق على الإصلاح كعمل منفصل.
+
+أجب بـ"موافق" وأبدأ.
+
+تحياتي،
+{{freelancer}}
+''',
+  ),
+
 ];

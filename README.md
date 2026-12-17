@@ -7,15 +7,15 @@ Nothing is published: this repo holds the build, the art and the listing copy.
 
 ## What is in it
 
-- 24 contract templates (fixed fee, hourly, retainer, design, web, software,
+- 27 contract templates (fixed fee, hourly, retainer, design, web, software,
   website care, writing, translation, photo/video, voice-over, social media,
   marketing, virtual assistant, coaching, mutual NDA, subcontractor, licence,
   master services, statement of work, paid trial, quote, termination, change
   order), written out in full in both languages with `{{placeholders}}` the
   builder fills.
-- 57 clauses in 8 groups: what each one means, when to insist on it, and the
+- 63 clauses in 8 groups: what each one means, when to insist on it, and the
   wording to paste.
-- 30 client letters: the first nudge on a late invoice, the final notice, the
+- 32 client letters: the first nudge on a late invoice, the final notice, the
   scope-creep pushback, the rate rise, the kickoff plan, the deadline you have
   to move, the client who went quiet, the licence that no longer fits, and the
   clean handover.

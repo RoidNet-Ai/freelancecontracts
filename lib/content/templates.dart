@@ -2,6 +2,7 @@ import '../models.dart';
 import 'templates_more_a.dart';
 import 'templates_more_b.dart';
 import 'templates_more_c.dart';
+import 'templates_more_d.dart';
 
 /// The contract library. Wording is deliberately plain: a client who can read
 /// it is a client who signs it, and a dispute is easier to settle when both
@@ -12,6 +13,7 @@ const List<ContractTemplate> templates = [
   ...templatesA,
   ...templatesB,
   ...templatesC,
+  ...templatesD,
 ];
 
 const List<ContractTemplate> baseTemplates = [

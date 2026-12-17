@@ -152,4 +152,29 @@ const Map<String, List<String>> basePushbacks = {
     'Client: "We pay in our currency." You: "Fine, with the invoice amount fixed at the rate on the invoice date."',
     'العميل: "ندفع بعملتنا." أنت: "لا مشكلة، مع تثبيت مبلغ الفاتورة بسعر الصرف في تاريخها."',
   ],
+  'c-accessibility-target': [
+    'Client: "Just make the site accessible." You: "Accessible against which standard, on which pages? I test against WCAG 2.2 AA on the pages in the schedule, and the report says what it covered."',
+    'العميل: "اجعل الموقع قابلاً للوصول فقط." أنت: "قابلاً للوصول وفق أي معيار وعلى أي صفحات؟ أختبر وفق معيار WCAG المستوى AA على الصفحات المدرجة، والتقرير يوضح ما غطّاه."',
+  ],
+  'c-account-ownership': [
+    'Client: "You keep the hosting, it is easier." You: "It is easier until we part ways. Open it in your name and I will work as an admin; I will set it up with you."',
+    'العميل: "أبقِ الاستضافة عندك، هذا أسهل." أنت: "أسهل حتى نفترق. افتحها باسمك وسأعمل كمدير، وسأجهزها معك."',
+  ],
+  'c-credentials': [
+    'Client: "I will just send the password on WhatsApp." You: "Please send it through this password-manager link instead, and keep the two-factor code on your own phone."',
+    'العميل: "سأرسل كلمة المرور على واتساب." أنت: "أرسلها عبر رابط مدير كلمات المرور هذا، وأبقِ رمز التحقق على هاتفك."',
+  ],
+  'c-platform-change': [
+    'Client: "You built it, so you fix it when the platform changes." You: "I will fix it, and the clause says that is new work: the platform changed its rules, not the deliverable."',
+    'العميل: "أنت بنيته، فأصلحه حين تتغير المنصة." أنت: "سأصلحه، والبند يقول إن ذلك عمل جديد: المنصة غيّرت قواعدها لا المخرج."',
+  ],
+  'c-regulated-claims': [
+    'Client: "You are the expert, check that the claim is legal." You: "I will flag anything that looks unsupported, and the clause keeps the legal sign-off with you."',
+    'العميل: "أنت الخبير، تحقق من قانونية الادعاء." أنت: "سأنبّه إلى أي عبارة تبدو غير مدعومة، والبند يبقي الاعتماد القانوني عندك."',
+  ],
+  'c-insurance': [
+    'Client: "Our procurement needs you to carry a million in cover." You: "Happy to look at it; that cover is a cost I price into the fee, and I will send the certificate once it is in place."',
+    'العميل: "قسم المشتريات يطلب تغطية بمليون." أنت: "سأدرسها؛ هذه التغطية كلفة أضعها في الأجر، وأرسل الشهادة بعد ترتيبها."',
+  ],
+
 };

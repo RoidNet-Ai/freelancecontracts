@@ -23,7 +23,12 @@ void main() {
     for (final entry in clausePushbacks.entries) {
       final text = entry.value[1];
       expect(arabic.hasMatch(text), isTrue, reason: entry.key);
-      final probe = text.replaceAll('VAT', '').replaceAll('IP', '');
+      final probe = text
+          .replaceAll('VAT', '')
+          .replaceAll('IP', '')
+          .replaceAll('WCAG', '')
+          .replaceAll('AA', '')
+          .replaceAll('PDF', '');
       if (latin.hasMatch(probe) || digits.hasMatch(probe)) {
         offenders.add('${entry.key}: $text');
       }
@@ -42,7 +47,13 @@ void main() {
         expect(text.trim().length, greaterThan(25), reason: c.id);
       }
       for (final ar in [e[1], e[3]]) {
-        expect(latin.hasMatch(ar), isFalse, reason: '${c.id}: $ar');
+        // Standard names and acronyms stay Latin in every locale, per the
+        // store-art language rule, so they are stripped before the check.
+        final probe = ar
+            .replaceAll('WCAG', '')
+            .replaceAll('AA', '')
+            .replaceAll('PDF', '');
+        expect(latin.hasMatch(probe), isFalse, reason: '${c.id}: $ar');
         expect(digits.hasMatch(ar), isFalse, reason: c.id);
       }
     }

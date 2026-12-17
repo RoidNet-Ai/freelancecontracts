@@ -86,7 +86,7 @@ void main() {
   });
 
   test('no Arabic text carries Latin words or Arabic-Indic digits', () {
-    const allowed = ['CSV', 'PDF', 'VAT', 'IP', 'NDA', 'Pro', 'SaaS', 'API'];
+    const allowed = ['CSV', 'PDF', 'VAT', 'IP', 'NDA', 'Pro', 'SaaS', 'API', 'WCAG', 'AA'];
     final latin = RegExp(r'[A-Za-z]{2,}');
     final arabic = RegExp(r'[\u0600-\u06FF]');
     final digits = RegExp(r'[\u0660-\u0669\u06F0-\u06F9]');

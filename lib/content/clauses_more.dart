@@ -381,6 +381,115 @@ const List<Clause> moreClauses = [
     textAr:
         'لا يجوز لأي طرف نقل هذا العقد أو أي حق بموجبه إلى أي شخص آخر دون موافقة كتابية من الطرف الآخر. ولا يتأثر حق المستقل في أجر العمل المنجز.',
   ),
+  Clause(
+    id: 'c-accessibility-target',
+    groupId: 'scope',
+    titleEn: 'Accessibility target and test basis',
+    titleAr: 'هدف الوصول وأساس الاختبار',
+    plainEn:
+        'Names the standard you are testing against, the pages you are testing, and how you test. Without it, "accessible" means whatever the client decides at the end.',
+    plainAr:
+        'يحدد المعيار الذي تختبر وفقه، والصفحات التي تختبرها، وطريقة الاختبار. وبدونه يصبح "قابل للوصول" ما يقرره العميل في النهاية.',
+    useEn:
+        'Any accessibility audit, or any build where accessibility is part of the promise. Name the pages and the standard, and list the exceptions.',
+    useAr:
+        'في أي تدقيق وصول، أو أي بناء يكون الوصول فيه جزءاً من الوعد. سمِّ الصفحات والمعيار، واسرد الاستثناءات.',
+    textEn:
+        'The Work will be tested against WCAG 2.2 Level AA on the pages listed in the schedule, using automated checks on every page and manual keyboard, focus-order and screen-reader passes on the templates named there. Issues found outside those pages, in third-party embeds, or in content added after delivery are outside this target. The report states which pages were tested by hand.',
+    textAr:
+        'يُختبر العمل وفق معيار WCAG 2.2 المستوى AA على الصفحات المذكورة في الجدول، بفحوص آلية لكل صفحة وفحص يدوي بلوحة المفاتيح وترتيب التركيز وقارئ الشاشة على القوالب المحددة فيه. وما يُكتشف خارج تلك الصفحات، أو في مكوّنات مدمجة من الغير، أو في محتوى يُضاف بعد التسليم، خارج هذا الهدف. ويوضّح التقرير أي الصفحات فُحصت يدوياً.',
+  ),
+  Clause(
+    id: 'c-account-ownership',
+    groupId: 'ip',
+    titleEn: 'The client owns the accounts',
+    titleAr: 'العميل يملك الحسابات',
+    plainEn:
+        'Domains, hosting, analytics, ad accounts and social profiles belong to the client, even when you opened them. You get admin access, not the only key.',
+    plainAr:
+        'النطاق والاستضافة والتحليلات وحسابات الإعلان والملفات الاجتماعية ملك للعميل، ولو فتحتها أنت. وتأخذ وصول مدير، لا المفتاح الوحيد.',
+    useEn:
+        'Every project with a domain, a hosting account, an ad account or a client profile. The moment you are the sole owner, leaving becomes a hostage negotiation.',
+    useAr:
+        'في كل مشروع فيه نطاق أو استضافة أو حساب إعلان أو ملف عميل. فبمجرد أن تكون المالك الوحيد يصبح الخروج تفاوضاً على رهينة.',
+    textEn:
+        'All domains, hosting, email, analytics, advertising and social accounts used for the Work are owned by the Client and registered in the Client\'s name. Where an account was opened in the Freelancer\'s name, ownership is transferred to the Client on request. The Freelancer holds delegated administrator access only and removes that access within five working days of the end of the engagement.',
+    textAr:
+        'جميع النطاقات والاستضافة والبريد والتحليلات والإعلانات والحسابات الاجتماعية المستخدمة في العمل مملوكة للعميل ومسجلة باسمه. وإذا فُتح حساب باسم المستقل، تُنقل ملكيته إلى العميل عند الطلب. ولا يحمل المستقل إلا وصول مدير مفوّض، ويزيله خلال خمسة أيام عمل من انتهاء التعاقد.',
+  ),
+  Clause(
+    id: 'c-credentials',
+    groupId: 'confidential',
+    titleEn: 'Passwords, access and second factors',
+    titleAr: 'كلمات المرور والوصول والتحقق الثاني',
+    plainEn:
+        'How logins are shared, and who holds the second factor. It keeps a client password out of a chat thread and out of your phone when the work ends.',
+    plainAr:
+        'كيف تُشارك بيانات الدخول، ومن يحمل التحقق الثاني. يبقي كلمة مرور العميل خارج المحادثات وخارج هاتفك بعد انتهاء العمل.',
+    useEn:
+        'Any access to a client system: hosting, CMS, ad account, email, CRM. Also protects you: a client password in your inbox is a liability you did not ask for.',
+    useAr:
+        'أي وصول إلى نظام العميل: الاستضافة أو نظام المحتوى أو حساب الإعلان أو البريد أو إدارة العملاء. ويحميك أيضاً: كلمة مرور عميل في بريدك مسؤولية لم تطلبها.',
+    textEn:
+        'Credentials are shared through a password manager link or a named user account created for the Freelancer, never by email, chat or a document. Multi-factor authentication remains with the Client\'s own device wherever the platform allows it. The Freelancer will not reuse a Client password anywhere else and will report any suspected compromise within one working day of noticing it.',
+    textAr:
+        'تُشارك بيانات الدخول عبر رابط مدير كلمات مرور أو حساب مستخدم مخصص للمستقل، لا بالبريد ولا بالمحادثة ولا في مستند. وتبقى المصادقة الثنائية على جهاز العميل حيث يسمح النظام. ولا يعيد المستقل استخدام كلمة مرور العميل في أي مكان آخر، ويبلّغ عن أي اشتباه في اختراق خلال يوم عمل من ملاحظته.',
+  ),
+  Clause(
+    id: 'c-platform-change',
+    groupId: 'risk',
+    titleEn: 'When the platform changes underneath you',
+    titleAr: 'حين تتغير المنصة تحت قدميك',
+    plainEn:
+        'A third-party tool can change its rules, its price or its interface and break the work. This says that is not your failure, and that the fix is new work.',
+    plainAr:
+        'قد تغيّر أداة خارجية قواعدها أو سعرها أو واجهتها فتُعطّل العمل. هذا البند يقول إن ذلك ليس إخفاقك، وإن الإصلاح عمل جديد.',
+    useEn:
+        'Any build on someone else\'s platform: an app store, a marketplace, a page builder, an ad network, an API. Say it before the first change, not after.',
+    useAr:
+        'أي بناء على منصة غيرك: متجر تطبيقات أو سوق أو منشئ صفحات أو شبكة إعلان أو واجهة برمجية. قل هذا قبل أول تغيير لا بعده.',
+    textEn:
+        'The Work depends on third-party platforms whose terms, pricing, interfaces and policies the Freelancer does not control. If a platform change, deprecation, suspension or price increase materially affects the Work, the parties will agree a revised scope, fee and delivery date in writing. Such a change is not a breach by either party, and work to adapt the deliverables is quoted as new work.',
+    textAr:
+        'يعتمد العمل على منصات خارجية لا يتحكم المستقل في شروطها وأسعارها وواجهاتها وسياساتها. وإذا أثّر تغيير في منصة أو إيقاف خدمة أو تعليق حساب أو رفع سعر تأثيراً جوهرياً في العمل، يتفق الطرفان كتابةً على نطاق وأجر وتاريخ تسليم معدّلة. ولا يُعدّ ذلك إخلالاً من أي طرف، والعمل على تكييف المخرجات يُسعّر كعمل جديد.',
+  ),
+  Clause(
+    id: 'c-regulated-claims',
+    groupId: 'relation',
+    titleEn: 'Claims, prices and approvals the client owns',
+    titleAr: 'الادعاءات والأسعار والموافقات التي يملكها العميل',
+    plainEn:
+        'You write or design what the client tells you to. Checking that a claim is lawful, a price is current or a regulated statement is approved is the client\'s job.',
+    plainAr:
+        'أنت تكتب أو تصمم ما يطلبه العميل. والتحقق من مشروعية ادعاء أو حداثة سعر أو اعتماد عبارة منظمة مسؤولية العميل.',
+    useEn:
+        'Marketing, health, finance, food, education and anything with a regulator. Ask for the approval in writing before publishing.',
+    useAr:
+        'التسويق والصحة والمال والغذاء والتعليم وكل ما له جهة تنظيم. اطلب الموافقة كتابةً قبل النشر.',
+    textEn:
+        'The Client is responsible for the accuracy and lawfulness of statements, prices, comparisons, testimonials and disclaimers in material it supplies or approves, and for obtaining any approval a regulator or platform requires. The Freelancer will include the wording the Client supplies and will flag anything that looks unsubstantiated, but does not verify legal compliance and is not liable for a claim the Client approved in writing.',
+    textAr:
+        'العميل مسؤول عن دقة وقانونية العبارات والأسعار والمقارنات والشهادات وإخلاءات المسؤولية في المواد التي يقدمها أو يعتمدها، وعن الحصول على أي موافقة تطلبها جهة تنظيم أو منصة. ويُدرج المستقل الصياغة التي يقدمها العميل وينبّه إلى أي عبارة تبدو غير مدعومة، لكنه لا يتحقق من الالتزام القانوني ولا يسأل عن ادعاء اعتمده العميل كتابةً.',
+  ),
+  Clause(
+    id: 'c-insurance',
+    groupId: 'risk',
+    titleEn: 'Insurance each side carries',
+    titleAr: 'التأمين الذي يحمله كل طرف',
+    plainEn:
+        'Says who insures what. It is a short clause that answers the question a serious client asks before signing, and it costs nothing to write.',
+    plainAr:
+        'يحدد من يؤمّن على ماذا. بند قصير يجيب عن سؤال يطرحه العميل الجدي قبل التوقيع، ولا يكلف شيئاً في الصياغة.',
+    useEn:
+        'Larger clients, on-site work, and any project touching money, health or personal data. Ask for their certificate too.',
+    useAr:
+        'العملاء الكبار، والعمل داخل مقر العميل، وأي مشروع يمسّ المال أو الصحة أو البيانات الشخصية. واطلب شهادتهم أيضاً.',
+    textEn:
+        'Each party maintains the insurance it considers appropriate for its own business. Where the Freelancer holds professional indemnity or public liability cover, the Freelancer will provide a certificate on request. The Client\'s insurance covers the Client\'s own premises, staff and business, and neither party is an insurer of the other.',
+    textAr:
+        'يحتفظ كل طرف بالتأمين الذي يراه مناسباً لنشاطه. وإذا كان لدى المستقل تأمين مسؤولية مهنية أو تأمين مسؤولية عامة، يقدّم شهادة عند الطلب. ويغطي تأمين العميل مقره وموظفيه ونشاطه، ولا يكون أي طرف مؤمّناً عن الآخر.',
+  ),
+
 ];
 
 /// What a client says, and the line that holds the clause.
