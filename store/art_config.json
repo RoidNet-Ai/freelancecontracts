@@ -139,19 +139,6 @@
         "subline": "إزالة كل الإعلانات. دفعة واحدة تبقى لك.",
         "keyword": "برو"
       }
-    },
-    {
-      "file": "11-letter",
-      "en": {
-        "headline": "A letter for *every hard moment*",
-        "subline": "A late invoice, extra work, a client gone quiet. Written, polite, ready to send.",
-        "keyword": "LETTERS"
-      },
-      "ar": {
-        "headline": "رسالة *لكل موقف صعب*",
-        "subline": "فاتورة متأخرة، عمل إضافي، عميل صامت. مكتوبة ومهذبة وجاهزة للإرسال.",
-        "keyword": "الرسائل"
-      }
     }
   ],
   "header": {
