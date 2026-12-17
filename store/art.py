@@ -33,6 +33,14 @@ FONT_DIR = os.path.join(ROOT, "assets", "fonts")
 SHOT_DIR = {"en": "en-US", "ar": "ar-SA"}
 PLAY_DIR = {"en": "en-US", "ar": "ar"}
 
+# The four gates and the counts contract come from the shared kit; the
+# composition below stays this app's own, because it is a different template.
+sys.path.insert(0, os.environ.get(
+    "STORE_SHEET_PATH",
+    os.path.join(ROOT, "..", "roidnet-workflows", "store-sheet")))
+from sheet import counts as C  # noqa: E402
+from sheet import gates as G  # noqa: E402
+
 
 # Play takes eight screenshots and Apple ten. The two dropped for Play are
 # the frames whose message another frame already makes; the App Store set
@@ -246,38 +254,20 @@ def phone(base, screen_path, left, top, width, bezel=16, radius=None):
 
 
 # Counts come from the content files, never from typed copy.
-CONTENT_COUNTS = {}
+# Counts come from store/counts.json, which the app's own test writes from the
+# content. This file used to count the content itself, in parallel with the
+# test, which is the weaker contract: two counters drift, and the sheet prints
+# whichever one it happens to read.
+COUNTS = {}
 
 
-def _load_counts():
-    import re as _re
-    spec = {
-        "contracts": ("lib/content/templates.dart", r"^  ContractTemplate\("),
-        "clauses": ("lib/content/clauses.dart", r"^  Clause\("),
-        "letters": ("lib/content/letters.dart", r"^  Letter\("),
-        "checks": ("lib/content/checklists.dart", r"^  ChecklistItem\("),
-        "ladder": ("lib/content/ladder.dart", r"^  PaymentStep\("),
-    }
-    import glob as _glob
-    for key, (path, pattern) in spec.items():
-        # Later batches live beside the first file as <name>_more*.dart.
-        stem = path[: -len(".dart")]
-        files = [os.path.join(ROOT, path)] + sorted(
-            _glob.glob(os.path.join(ROOT, stem + "_more*.dart")))
-        total = 0
-        for full in files:
-            if os.path.exists(full):
-                with open(full, encoding="utf-8") as handle:
-                    total += len(_re.findall(pattern, handle.read(), _re.M))
-        if total:
-            CONTENT_COUNTS[key] = total
+def load_counts():
+    COUNTS.update(C.load(ROOT))
+    return COUNTS
 
 
 def fill(text):
-    out = text
-    for key, value in CONTENT_COUNTS.items():
-        out = out.replace("{" + key + "}", str(value))
-    return out
+    return C.fill(text, COUNTS)
 
 
 def compose(size, cfg, screen_path, lang, headline, subline, title=None,
@@ -374,13 +364,24 @@ def compose_feature(size, cfg, lang, headline, subline):
 
 
 def main():
-    _load_counts()
+    load_counts()
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", default=None, help="en or ar")
     args = parser.parse_args()
 
     with open(os.path.join(ROOT, "store", "art_config.json")) as fh:
         cfg = json.load(fh)
+
+    # The four gates, before a single pixel is drawn.
+    frames = cfg["frames"]
+    G.store_limits(frames)
+    G.captures_are_showable(ROOT, [f"{frame['file']}.png" for frame in frames])
+    for gate_lang in ("en", "ar"):
+        G.prices_are_traceable(ROOT, [
+            {"pill": frame[gate_lang].get("keyword", ""),
+             "sub": frame[gate_lang].get("subline", ""),
+             "lines": [[(frame[gate_lang].get("headline", ""), False)]]}
+            for frame in frames])
 
     langs = [args.only] if args.only else ["en", "ar"]
     for lang in langs:

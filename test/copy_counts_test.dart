@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,22 @@ import 'package:freelancecontracts/core/billing.dart';
 
 /// Every number a person can read has to agree with what the app holds.
 void main() {
+  // The store sheet prints these numbers and refuses to print its own: the
+  // render reads store/counts.json and stops when a placeholder is missing.
+  test('writes store/counts.json for the store sheet', () {
+    final forSheet = <String, String>{
+      'contracts': '${templates.length}',
+      'clauses': '${clauses.length}',
+      'letters': '${letters.length}',
+      'checks': '${checklist.length}',
+      'steps': '${paymentLadder.length}',
+    };
+    File('store/counts.json')
+      ..createSync(recursive: true)
+      ..writeAsStringSync(
+          '${const JsonEncoder.withIndent('  ').convert(forSheet)}\n');
+  });
+
   final counts = <String, int>{
     'contract': templates.length,
     'contracts': templates.length,
