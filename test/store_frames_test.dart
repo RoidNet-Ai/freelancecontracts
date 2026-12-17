@@ -19,6 +19,9 @@ import 'package:freelancecontracts/features/checklist_page.dart';
 import 'package:freelancecontracts/features/clauses_tab.dart';
 import 'package:freelancecontracts/features/contracts_tab.dart';
 import 'package:freelancecontracts/features/letters_tab.dart';
+import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
+import 'package:freelancecontracts/core/billing.dart';
+import 'package:freelancecontracts/core/iap_config.dart';
 import 'package:freelancecontracts/features/paywall_page.dart';
 import 'package:freelancecontracts/features/template_page.dart';
 import 'package:freelancecontracts/features/tools_page.dart';
@@ -70,6 +73,23 @@ Future<void> _write(
     print('wrote store/frames/$lang/$name.png (${bytes.length} bytes)');
   });
 }
+
+/// A package shaped exactly like the one RevenueCat hands the app.
+Package _framePackage(String identifier, String price) => Package.fromJson({
+  'identifier': r'$rc_lifetime',
+  'packageType': 'LIFETIME',
+  'product': {
+    'identifier': identifier,
+    'description': 'Every guide and the log',
+    'title': 'Pro Lifetime',
+    'price': 49.99,
+    'priceString': price,
+    'currencyCode': 'USD',
+    'productCategory': 'NON_SUBSCRIPTION',
+  },
+  'presentedOfferingContext': {'offeringIdentifier': 'default'},
+});
+
 
 void main() {
   testWidgets('store frames', (tester) async {
@@ -148,7 +168,16 @@ void main() {
       '09-calculator',
       const CalculatorPage(kind: ToolKind.lateFee, title: 'Late fee'),
     );
+    // The frame that sells the app must not show the dead-paywall branch: with
+    // no packages the paywall says purchases are unavailable, and a buyer reads
+    // that as an app that cannot take their money. Seed it the way the paywall
+    // render test does, with the identifiers and prices RevenueCat serves.
+    Billing.debugPackages = [
+      _framePackage(IapConfig.yearly, r'$19.99'),
+      _framePackage(IapConfig.lifetime, r'$49.99'),
+    ];
     await shot('10-pro', PaywallPage(store: store));
+    Billing.debugPackages = null;
     await shot(
       '11-letter',
       LetterPage(letter: letters.first, store: store, locked: false),
