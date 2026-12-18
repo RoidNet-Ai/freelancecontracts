@@ -50,16 +50,29 @@
       }
     },
     {
-      "file": "03-flow-wording",
+      "file": "12-preview",
       "en": {
-        "headline": "Paste the *wording*",
-        "subline": "Ready to copy, in both languages, one step at a time.",
-        "keyword": "THE WORDING"
+        "headline": "A PDF you can *sign*",
+        "subline": "Share it or save it: A4, numbered clauses, signature lines.",
+        "keyword": "EXPORT"
       },
       "ar": {
-        "headline": "الصق *الصياغة*",
-        "subline": "جاهزة للنسخ، بالعربية والإنجليزية، خطوة بخطوة.",
-        "keyword": "الصياغة"
+        "headline": "ملف PDF *جاهز للتوقيع*",
+        "subline": "شاركه أو احفظه: A4، بنود مرقمة، وسطور توقيع.",
+        "keyword": "تصدير"
+      }
+    },
+    {
+      "file": "13-clause-picker",
+      "en": {
+        "headline": "Add the clauses *you need*",
+        "subline": "Pick from {clauses}, and they land before the signature lines.",
+        "keyword": "EXTRA CLAUSES"
+      },
+      "ar": {
+        "headline": "أضف البنود *التي تحتاجها*",
+        "subline": "اختر من {clauses} بنداً، وتُضاف قبل سطور التوقيع.",
+        "keyword": "بنود إضافية"
       }
     },
     {
@@ -67,12 +80,12 @@
       "en": {
         "headline": "{clauses} clauses, *explained*",
         "subline": "What each one does, when to insist on it, and the exact wording.",
-        "keyword": "CLAUSES"
+        "keyword": "CLAUSE GUIDE"
       },
       "ar": {
         "headline": "{clauses} بنداً *مشروحاً*",
         "subline": "ماذا يفعل كل بند، ومتى تتمسك به، وصياغته الجاهزة.",
-        "keyword": "البنود"
+        "keyword": "دليل البنود"
       }
     },
     {
@@ -104,40 +117,27 @@
     {
       "file": "08-tools",
       "en": {
-        "headline": "Five tools and *the ladder*",
+        "headline": "Four tools and *the ladder*",
         "subline": "Work out what you are owed without a spreadsheet.",
         "keyword": "CALCULATORS"
       },
       "ar": {
-        "headline": "غرامة التأخير *والتعويض*",
+        "headline": "أربع حاسبات *وسلّم التأخير*",
         "subline": "اعرف مستحقاتك دون جدول بيانات.",
         "keyword": "الحاسبات"
       }
     },
     {
-      "file": "09-calculator",
-      "en": {
-        "headline": "Know the *number*",
-        "subline": "Interest on an overdue invoice, calculated to the day.",
-        "keyword": "THE NUMBER"
-      },
-      "ar": {
-        "headline": "اعرف *الرقم*",
-        "subline": "فائدة الفاتورة المتأخرة محسوبة باليوم.",
-        "keyword": "الرقم"
-      }
-    },
-    {
       "file": "10-pro",
       "en": {
-        "headline": "Everything, *unlocked*",
-        "subline": "Every contract, clause and letter in one place.",
-        "keyword": "FULL LIBRARY"
+        "headline": "The rest of *the library*",
+        "subline": "{procontracts} more contracts, {proclauses} more clauses, {proletters} more letters. No ads.",
+        "keyword": "PRO"
       },
       "ar": {
-        "headline": "كل شيء *مفتوح*",
-        "subline": "كل عقد وبند ورسالة في مكان واحد.",
-        "keyword": "المكتبة كاملة"
+        "headline": "بقية *المكتبة*",
+        "subline": "{procontracts} عقداً و{proclauses} بنداً و{proletters} رسالة إضافية. وبلا إعلانات.",
+        "keyword": "برو"
       }
     }
   ],

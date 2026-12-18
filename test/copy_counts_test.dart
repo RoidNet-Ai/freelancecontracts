@@ -20,6 +20,12 @@ void main() {
       'letters': '${letters.length}',
       'checks': '${checklist.length}',
       'steps': '${paymentLadder.length}',
+      'freecontracts': '${Access.freeTemplateIds.length}',
+      'freeclauses': '${Access.freeClauseIds.length}',
+      'freeletters': '${Access.freeLetterIds.length}',
+      'procontracts': '${templates.length - Access.freeTemplateIds.length}',
+      'proclauses': '${clauses.length - Access.freeClauseIds.length}',
+      'proletters': '${letters.length - Access.freeLetterIds.length}',
     };
     File('store/counts.json')
       ..createSync(recursive: true)
