@@ -685,8 +685,14 @@ def rc():
         if name == "offerings":
             for o in items:
                 pkgs = list_all(f"/projects/{pid}/offerings/{o['id']}/packages")
+                detail = {}
+                for p in pkgs:
+                    attached = list_all(f"/projects/{pid}/packages/{p['id']}/products")
+                    detail[p.get("lookup_key")] = [
+                        a.get("store_identifier") or a.get("product_id") or a.get("id")
+                        for a in attached]
                 log("RC_PACKAGES", offering=o.get("lookup_key"),
-                    packages=[p.get("lookup_key") for p in pkgs])
+                    packages=[p.get("lookup_key") for p in pkgs], products=detail)
     if APPLY:
         rc_apply(call, list_all, pid, apps)
 

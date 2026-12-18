@@ -200,7 +200,7 @@ jobs:
         env:
           ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
         run: |
-          sed -i '' "s|^ADMOB_APP_ID=.*|ADMOB_APP_ID=$ADMOB_APP_ID_IOS|" ios/Flutter/Release.xcconfig
+          if [ -n "$ADMOB_APP_ID_IOS" ]; then sed -i '' "s|^ADMOB_APP_ID=.*|ADMOB_APP_ID=$ADMOB_APP_ID_IOS|" ios/Flutter/Release.xcconfig; fi
           grep -c '^ADMOB_APP_ID=' ios/Flutter/Release.xcconfig
 
       - run: flutter pub get
