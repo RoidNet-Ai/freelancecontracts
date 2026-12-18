@@ -315,6 +315,8 @@ def compose(size, cfg, screen_path, lang, headline, subline, title=None,
 
 
 def compose_wide(size, cfg, screen_path, lang, title, subline, phone_side):
+    title = fill(title)
+    subline = fill(subline)
     is_ar = lang == "ar"
     brand = brand_colours()
     img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")
@@ -323,7 +325,7 @@ def compose_wide(size, cfg, screen_path, lang, title, subline, phone_side):
     img = glow(img, w * 0.12, h * 0.85, w * 0.42, brand["glow"], 40)
     draw = ImageDraw.Draw(img)
 
-    text_cx = w * (0.72 if is_ar else 0.28)
+    text_cx = w * (0.70 if is_ar else 0.30)
     head_font = font("Almarai-ExtraBold.ttf", int(h * 0.155))
     lines = wrap(draw, title, head_font, int(w * 0.46), is_ar)
     total_h = len(lines) * head_font.size * 1.16
@@ -337,8 +339,8 @@ def compose_wide(size, cfg, screen_path, lang, title, subline, phone_side):
     draw_lines(draw, sub_lines, sub_font, text_cx, y, int(sub_font.size * 1.32),
                (255, 255, 255), hex_rgb(brand["accent"]), is_ar)
 
-    phone_w = int(h * 0.86)
-    left = w * (0.06 if is_ar else 0.58) if phone_side == "right" else w * 0.06
+    phone_w = int(min(h * 0.92, w * 0.34))
+    left = int(w * 0.055) if is_ar else int(w * 0.945 - phone_w)
     phone(img, screen_path, left, int(h * 0.10), phone_w)
     return img.convert("RGB")
 
