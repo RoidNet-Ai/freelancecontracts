@@ -33,9 +33,7 @@ def play():
     H = {"Authorization": f"Bearer {tok}"}
     B = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PKG}"
     r = requests.get(B, headers=H, timeout=60)
-    log("PLAY_APP", status=r.status_code, body=r.text[:400])
-    if r.status_code != 200:
-        return
+    log("PLAY_APP_GET", status=r.status_code, body=r.text[:300])
     for name, path in [("subscriptions", "/subscriptions"), ("inappproducts", "/inappproducts"),
                        ("onetimeproducts", "/oneTimeProducts")]:
         r = requests.get(B + path, headers=H, timeout=60)
@@ -196,9 +194,27 @@ def asc():
             for v in r.json().get("data", []):
                 vid = v["id"]
                 for sub in ["appStoreVersionLocalizations", "appStoreReviewDetail", "build"]:
-                    rr = get(f"/v1/appStoreVersions/{vid}/{sub}", limit=20)
+                    rr = get(f"/v1/appStoreVersions/{vid}/{sub}",
+                             **({"limit": 20} if sub.endswith("Localizations") else {}))
                     log("ASC_VERSION_" + sub.upper(), vid=vid, status=rr.status_code,
                         body=rr.text[:2500])
+                    if sub.endswith("Localizations") and rr.status_code == 200:
+                        for loc in rr.json().get("data", []):
+                            a = loc["attributes"]
+                            log("ASC_LOC_SUMMARY", locale=a.get("locale"),
+                                desc_len=len(a.get("description") or ""),
+                                keywords=a.get("keywords"), kw_len=len(a.get("keywords") or ""),
+                                promo=a.get("promotionalText"), whatsNew=a.get("whatsNew"),
+                                supportUrl=a.get("supportUrl"), marketingUrl=a.get("marketingUrl"))
+                            ss = get(f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets", limit=20)
+                            if ss.status_code == 200:
+                                for sset in ss.json().get("data", []):
+                                    shots = get(f"/v1/appScreenshotSets/{sset['id']}/appScreenshots", limit=20)
+                                    log("ASC_SCREENSHOTS", locale=a.get("locale"),
+                                        display=sset["attributes"].get("screenshotDisplayType"),
+                                        count=len(shots.json().get("data", [])) if shots.status_code == 200 else shots.status_code)
+                            else:
+                                log("ASC_SCREENSHOT_SETS", locale=a.get("locale"), status=ss.status_code)
         if name == "appInfos" and r.status_code == 200:
             for info in r.json().get("data", []):
                 rr = get(f"/v1/appInfos/{info['id']}/appInfoLocalizations", limit=20)
@@ -208,8 +224,39 @@ def asc():
                 rr = get(f"/v1/subscriptionGroups/{g['id']}/subscriptions", limit=50)
                 log("ASC_SUBSCRIPTIONS", group=g["id"], status=rr.status_code,
                     body=rr.text[:3000])
+    asc_product_detail(H, B, aid)
     if APPLY:
         asc_apply(H, B, aid)
+
+def asc_product_detail(H, B, aid):
+    r = requests.get(f"{B}/v1/apps/{aid}/inAppPurchasesV2", headers=H, params={"limit": 50}, timeout=60)
+    for x in (r.json().get("data", []) if r.status_code == 200 else []):
+        iid = x["id"]
+        for sub, path in [("locs", f"/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations"),
+                          ("priceSchedule", f"/v2/inAppPurchases/{iid}/iapPriceSchedule")]:
+            rr = requests.get(B + path, headers=H, timeout=60)
+            log("ASC_IAP_" + sub.upper(), pid=x["attributes"]["productId"],
+                status=rr.status_code, body=rr.text[:1200])
+    r = requests.get(f"{B}/v1/apps/{aid}/subscriptionGroups", headers=H, params={"limit": 10}, timeout=60)
+    for g in (r.json().get("data", []) if r.status_code == 200 else []):
+        rr = requests.get(f"{B}/v1/subscriptionGroups/{g['id']}/subscriptions", headers=H, params={"limit": 50}, timeout=60)
+        for x in (rr.json().get("data", []) if rr.status_code == 200 else []):
+            sid = x["id"]
+            for sub, path in [("locs", f"/v1/subscriptions/{sid}/subscriptionLocalizations"),
+                              ("prices", f"/v1/subscriptions/{sid}/prices")]:
+                rrr = requests.get(B + path, headers=H, timeout=60)
+                log("ASC_SUB_" + sub.upper(), pid=x["attributes"]["productId"],
+                    status=rrr.status_code, body=rrr.text[:1200])
+    # category + age rating + territories count
+    r = requests.get(f"{B}/v1/apps/{aid}/appInfos", headers=H, params={"limit": 5}, timeout=60)
+    for info in (r.json().get("data", []) if r.status_code == 200 else []):
+        for rel in ["primaryCategory", "ageRatingDeclaration"]:
+            rr = requests.get(f"{B}/v1/appInfos/{info['id']}/{rel}", headers=H, timeout=60)
+            log("ASC_" + rel.upper(), status=rr.status_code, body=rr.text[:800])
+    r = requests.get(f"{B}/v1/territories", headers=H, params={"limit": 200}, timeout=60)
+    log("ASC_TERRITORIES", status=r.status_code,
+        count=len(r.json().get("data", [])) if r.status_code == 200 else None)
+
 
 def asc_apply(H, B, aid):
     # Review notes on editable version; copyright/URLs on localizations.
@@ -254,6 +301,7 @@ def asc_apply(H, B, aid):
                                    .get("notes") or "")) if rr.status_code == 200 else None)
     # Products: create missing IAPs/subscriptions (no submission).
     asc_products(H, B, aid)
+    asc_finish(H, B, aid)
 
 def asc_products(H, B, aid):
     r = requests.get(f"{B}/v1/apps/{aid}/inAppPurchasesV2", headers=H,
@@ -296,6 +344,162 @@ def asc_products(H, B, aid):
                 "relationships": {"group": {"data": {"type": "subscriptionGroups", "id": gid}}}}}
             rr = requests.post(f"{B}/v1/subscriptions", headers=H, json=body, timeout=60)
             log("ASC_SUB_CREATE", pid=pid, status=rr.status_code, body=rr.text[:600])
+
+USD = {"pro_yearly": "19.99", "pro_yearly_discount": "9.99",
+       "pro_lifetime": "49.99", "pro_lifetime_discount": "29.99"}
+LOCS = {"en-US": ("Pro Yearly", "All contracts, clauses, letters and tools."),
+        "ar-SA": ("برو", "كل العقود والبنود والرسائل والأدوات.")}
+
+def asc_finish(H, B, aid):
+    # Content rights + category + age rating (all NONE: templates, no UGC/web).
+    rr = requests.patch(f"{B}/v1/apps/{aid}", headers=H, json={"data": {
+        "type": "apps", "id": aid,
+        "attributes": {"contentRightsDeclaration": "DOES_NOT_USE_THIRD_PARTY_CONTENT"}}}, timeout=60)
+    log("ASC_CONTENT_RIGHTS_PATCH", status=rr.status_code, body=rr.text[:300])
+    r = requests.get(f"{B}/v1/apps/{aid}/appInfos", headers=H, params={"limit": 5}, timeout=60)
+    for info in (r.json().get("data", []) if r.status_code == 200 else []):
+        iid = info["id"]
+        rr = requests.patch(f"{B}/v1/appInfos/{iid}", headers=H, json={"data": {
+            "type": "appInfos", "id": iid, "relationships": {
+                "primaryCategory": {"data": {"type": "appCategories", "id": "BUSINESS"}}}}}, timeout=60)
+        log("ASC_CATEGORY_PATCH", status=rr.status_code, body=rr.text[:300])
+        rr = requests.get(f"{B}/v1/appInfos/{iid}/ageRatingDeclaration", headers=H, timeout=60)
+        if rr.status_code == 200 and rr.json().get("data"):
+            arid = rr.json()["data"]["id"]
+            attrs = {k: "NONE" for k in [
+                "alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimulated",
+                "horrorOrFearThemes", "matureOrSuggestiveThemes", "medicalOrTreatmentInformation",
+                "profanityOrCrudeHumor", "sexualContentGraphicAndNudity",
+                "sexualContentOrNudity", "violenceCartoonOrFantasy", "violenceRealistic",
+                "violenceRealisticProlongedGraphicOrSadistic", "gunsOrOtherWeapons"]}
+            attrs.update({"gambling": False, "unrestrictedWebAccess": False,
+                          "ageRatingOverride": "NONE", "kidsAgeBand": None,
+                          "advertising": True, "healthOrWellnessTopics": False,
+                          "lootBox": False, "messagingAndChat": False,
+                          "parentalControls": False, "socialMedia": False,
+                          "socialMediaAgeRestricted": False, "userGeneratedContent": False})
+            rr = requests.patch(f"{B}/v1/ageRatingDeclarations/{arid}", headers=H,
+                                json={"data": {"type": "ageRatingDeclarations", "id": arid,
+                                               "attributes": attrs}}, timeout=60)
+            log("ASC_AGE_RATING_PATCH", status=rr.status_code, body=rr.text[:500])
+    # Version localization URLs + terms/privacy footer.
+    r = requests.get(f"{B}/v1/apps/{aid}/appStoreVersions", headers=H, params={"limit": 10}, timeout=60)
+    for v in (r.json().get("data", []) if r.status_code == 200 else []):
+        if v["attributes"].get("appStoreState") not in ("PREPARE_FOR_SUBMISSION", "REJECTED", "DEVELOPER_REJECTED", "METADATA_REJECTED", "INVALID_BINARY"):
+            continue
+        rr = requests.get(f"{B}/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations",
+                          headers=H, params={"limit": 20}, timeout=60)
+        for loc in (rr.json().get("data", []) if rr.status_code == 200 else []):
+            a = loc["attributes"]; desc = a.get("description") or ""
+            if "app-terms.html" not in desc:
+                desc = (desc.rstrip() + "\n\nTerms of Use (EULA): https://roidnet.com/links/app-terms.html"
+                        "\nPrivacy Policy: https://roidnet.com/links/app-privacy.html")
+            patch = {"supportUrl": "https://roidnet.com/",
+                     "marketingUrl": "https://roidnet.com/",
+                     "description": desc[:4000]}
+            rrr = requests.patch(f"{B}/v1/appStoreVersionLocalizations/{loc['id']}", headers=H,
+                                 json={"data": {"type": "appStoreVersionLocalizations",
+                                                "id": loc["id"], "attributes": patch}}, timeout=60)
+            log("ASC_LOC_PATCH", locale=a.get("locale"), status=rrr.status_code, body=rrr.text[:300])
+    # Availability: all territories.
+    rr = requests.get(f"{B}/v2/appAvailabilities/{aid}", headers=H, timeout=60)
+    log("ASC_AVAILABILITY_V2_GET", status=rr.status_code, body=rr.text[:400])
+    if rr.status_code == 404:
+        tr = requests.get(f"{B}/v1/territories", headers=H, params={"limit": 200}, timeout=60)
+        terr = [x["id"] for x in tr.json().get("data", [])] if tr.status_code == 200 else []
+        body = {"data": {"type": "appAvailabilities",
+                         "attributes": {"availableInNewTerritories": True},
+                         "relationships": {
+                             "app": {"data": {"type": "apps", "id": aid}},
+                             "territoryAvailabilities": {"data": [
+                                 {"type": "territoryAvailabilities", "id": "${" + f"t{i}" + "}"}
+                                 for i in range(len(terr))]}}},
+                "included": [{"type": "territoryAvailabilities", "id": "${" + f"t{i}" + "}",
+                              "attributes": {"available": True},
+                              "relationships": {"territory": {"data": {"type": "territories", "id": tid}}}}
+                             for i, tid in enumerate(terr)]}
+        rr = requests.post(f"{B}/v2/appAvailabilities", headers=H, json=body, timeout=120)
+        log("ASC_AVAILABILITY_CREATE", territories=len(terr), status=rr.status_code, body=rr.text[:600])
+    # IAP localizations + prices.
+    r = requests.get(f"{B}/v1/apps/{aid}/inAppPurchasesV2", headers=H, params={"limit": 50}, timeout=60)
+    for x in (r.json().get("data", []) if r.status_code == 200 else []):
+        pid, iid = x["attributes"]["productId"], x["id"]
+        suf = pid.rsplit(".", 1)[-1]
+        rr = requests.get(f"{B}/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations", headers=H, timeout=60)
+        have = {l["attributes"]["locale"] for l in rr.json().get("data", [])} if rr.status_code == 200 else set()
+        for locale, (name, desc) in LOCS.items():
+            if locale in have: continue
+            nm = "Pro Lifetime" if locale == "en-US" else name
+            body = {"data": {"type": "inAppPurchaseLocalizations",
+                             "attributes": {"locale": locale, "name": nm, "description": desc},
+                             "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iid}}}}}
+            rrr = requests.post(f"{B}/v1/inAppPurchaseLocalizations", headers=H, json=body, timeout=60)
+            log("ASC_IAP_LOC_CREATE", pid=pid, locale=locale, status=rrr.status_code, body=rrr.text[:400])
+        rr = requests.get(f"{B}/v2/inAppPurchases/{iid}/iapPriceSchedule", headers=H, timeout=60)
+        if rr.status_code == 404 and suf in USD:
+            pp = requests.get(f"{B}/v2/inAppPurchases/{iid}/pricePoints", headers=H,
+                              params={"filter[territory]": "USA", "limit": 200}, timeout=60)
+            point = next((p["id"] for p in pp.json().get("data", [])
+                          if p["attributes"].get("customerPrice") == USD[suf]), None) if pp.status_code == 200 else None
+            log("ASC_IAP_PRICE_POINT", pid=pid, usd=USD[suf], found=bool(point))
+            if point:
+                body = {"data": {"type": "inAppPurchasePriceSchedules",
+                                 "relationships": {
+                                     "inAppPurchase": {"data": {"type": "inAppPurchases", "id": iid}},
+                                     "baseTerritory": {"data": {"type": "territories", "id": "USA"}},
+                                     "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${p1}"}]}}},
+                        "included": [{"type": "inAppPurchasePrices", "id": "${p1}",
+                                      "attributes": {"startDate": None},
+                                      "relationships": {"inAppPurchasePricePoint": {
+                                          "data": {"type": "inAppPurchasePricePoints", "id": point}}}}]}
+                rrr = requests.post(f"{B}/v1/inAppPurchasePriceSchedules", headers=H, json=body, timeout=60)
+                log("ASC_IAP_PRICE_CREATE", pid=pid, status=rrr.status_code, body=rrr.text[:500])
+    # Subscription localizations + prices + group localization.
+    r = requests.get(f"{B}/v1/apps/{aid}/subscriptionGroups", headers=H, params={"limit": 10}, timeout=60)
+    for g in (r.json().get("data", []) if r.status_code == 200 else []):
+        gid = g["id"]
+        rr = requests.get(f"{B}/v1/subscriptionGroups/{gid}/subscriptionGroupLocalizations", headers=H, timeout=60)
+        have = {l["attributes"]["locale"] for l in rr.json().get("data", [])} if rr.status_code == 200 else set()
+        for locale in LOCS:
+            if locale in have: continue
+            body = {"data": {"type": "subscriptionGroupLocalizations",
+                             "attributes": {"locale": locale, "name": "Pro"},
+                             "relationships": {"subscriptionGroup": {"data": {"type": "subscriptionGroups", "id": gid}}}}}
+            rrr = requests.post(f"{B}/v1/subscriptionGroupLocalizations", headers=H, json=body, timeout=60)
+            log("ASC_SUBGROUP_LOC_CREATE", locale=locale, status=rrr.status_code, body=rrr.text[:400])
+        rr = requests.get(f"{B}/v1/subscriptionGroups/{gid}/subscriptions", headers=H, params={"limit": 50}, timeout=60)
+        for x in (rr.json().get("data", []) if rr.status_code == 200 else []):
+            pid, sid = x["attributes"]["productId"], x["id"]
+            suf = pid.rsplit(".", 1)[-1]
+            rrr = requests.get(f"{B}/v1/subscriptions/{sid}/subscriptionLocalizations", headers=H, timeout=60)
+            have = {l["attributes"]["locale"] for l in rrr.json().get("data", [])} if rrr.status_code == 200 else set()
+            for locale, (name, desc) in LOCS.items():
+                if locale in have: continue
+                body = {"data": {"type": "subscriptionLocalizations",
+                                 "attributes": {"locale": locale, "name": name, "description": desc},
+                                 "relationships": {"subscription": {"data": {"type": "subscriptions", "id": sid}}}}}
+                r4 = requests.post(f"{B}/v1/subscriptionLocalizations", headers=H, json=body, timeout=60)
+                log("ASC_SUB_LOC_CREATE", pid=pid, locale=locale, status=r4.status_code, body=r4.text[:400])
+            rrr = requests.get(f"{B}/v1/subscriptions/{sid}/prices", headers=H, timeout=60)
+            nprices = len(rrr.json().get("data", [])) if rrr.status_code == 200 else -1
+            log("ASC_SUB_PRICES_COUNT", pid=pid, count=nprices)
+            if nprices == 0 and suf in USD:
+                pp = requests.get(f"{B}/v1/subscriptions/{sid}/pricePoints", headers=H,
+                                  params={"filter[territory]": "USA", "limit": 200}, timeout=60)
+                point = next((p["id"] for p in pp.json().get("data", [])
+                              if p["attributes"].get("customerPrice") == USD[suf]), None) if pp.status_code == 200 else None
+                log("ASC_SUB_PRICE_POINT", pid=pid, usd=USD[suf], found=bool(point))
+                if point:
+                    body = {"data": {"type": "subscriptionPrices",
+                                     "attributes": {"preserveCurrentPrice": False},
+                                     "relationships": {
+                                         "subscription": {"data": {"type": "subscriptions", "id": sid}},
+                                         "subscriptionPricePoint": {"data": {"type": "subscriptionPricePoints", "id": point}},
+                                         "territory": {"data": {"type": "territories", "id": "USA"}}}}}
+                    r4 = requests.post(f"{B}/v1/subscriptionPrices", headers=H, json=body, timeout=60)
+                    log("ASC_SUB_PRICE_CREATE", pid=pid, status=r4.status_code, body=r4.text[:500])
+    asc_product_detail(H, B, aid)
+
 
 # ---------------- RevenueCat ----------------
 def rc():
@@ -394,6 +598,13 @@ def rc_apply(call, list_all, pid, apps):
                              "subscription_key_issuer": os.environ.get("ASC_SUBSCRIPTION_ISSUER_ID", ""),
                              "app_store_connect_vendor_number": "91129713"}})
     suffixes = ["pro_yearly", "pro_lifetime", "pro_yearly_discount", "pro_lifetime_discount"]
+    products = list_all(f"/projects/{pid}/products")
+    for p in products:
+        want = "subscription" if p.get("store_identifier", "").endswith("pro_yearly") or "pro_yearly_discount" in p.get("store_identifier", "") else None
+        if want and p.get("type") != want:
+            s, d = call("DELETE", f"/projects/{pid}/products/{p['id']}")
+            log("RC_DELETE_WRONG_TYPE", store_id=p.get("store_identifier"),
+                old_type=p.get("type"), status=s, body=json.dumps(d)[:300])
     products = list_all(f"/projects/{pid}/products")
     by_key = {(p.get("app_id"), p.get("store_identifier")): p for p in products}
     created = {}
