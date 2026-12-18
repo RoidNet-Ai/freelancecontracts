@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [verify, apply]
+        options: [verify, apply, listings]
         default: verify
 permissions:
   contents: read
