@@ -293,9 +293,15 @@ for _try in range(8):
     n = find(nodes, "Fixed-fee project agreement")
     if n and 300 < n["cy"] < 2100:
         tap_xy(screen_w() // 2, n["cy"], 3)
-        nodes = dump()
-        if find(nodes, "Use this template"):
-            opened = True
+        # "Use this template" sits below the clause list on the detail
+        # page; scroll until it is on screen.
+        for _s in range(8):
+            nodes = dump()
+            if find(nodes, "Use this template"):
+                opened = True
+                break
+            swipe_up()
+        if opened:
             break
         back(); time.sleep(1)
     swipe_up()
