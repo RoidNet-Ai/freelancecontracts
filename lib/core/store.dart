@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// One saved contract, exactly as the user built it: the filled text is kept
@@ -45,8 +46,13 @@ class Store {
 
   final SharedPreferences _prefs;
 
-  static Future<Store> open() async =>
-      Store._(await SharedPreferences.getInstance());
+  static Future<Store> open() async {
+    final store = Store._(await SharedPreferences.getInstance());
+    store.rewardedUnlocks.value =
+        (store._prefs.getStringList('rewardedUnlocks') ?? const <String>[])
+            .toSet();
+    return store;
+  }
 
   String get locale => _prefs.getString('locale') ?? 'en';
   Future<void> setLocale(String code) => _prefs.setString('locale', code);
@@ -56,6 +62,20 @@ class Store {
 
   bool get paywallShown => _prefs.getBool('paywall') ?? false;
   Future<void> setPaywallShown() => _prefs.setBool('paywall', true);
+
+  /// Items opened one by one with a rewarded ad. Kept on this device and
+  /// honoured even when billing or ads are unavailable, so a reward the
+  /// user already earned never disappears.
+  final ValueNotifier<Set<String>> rewardedUnlocks =
+      ValueNotifier<Set<String>>(<String>{});
+
+  bool isRewardedUnlocked(String id) => rewardedUnlocks.value.contains(id);
+
+  Future<void> addRewardedUnlock(String id) async {
+    final next = {...rewardedUnlocks.value, id};
+    rewardedUnlocks.value = next;
+    await _prefs.setStringList('rewardedUnlocks', next.toList());
+  }
 
   bool get cachedPro => _prefs.getBool('pro') ?? false;
   Future<void> setCachedPro(bool value) => _prefs.setBool('pro', value);
@@ -94,6 +114,23 @@ class Store {
   Future<void> addContract(SavedContract contract) async {
     final rows = [...(_prefs.getStringList('contracts') ?? const <String>[])];
     rows.add(jsonEncode(contract.toJson()));
+    await _prefs.setStringList('contracts', rows);
+  }
+
+  /// Replaces one saved contract after the user edits it. Only that row
+  /// changes; every other saved contract is untouched.
+  Future<void> updateContract(SavedContract contract) async {
+    final rows = [...(_prefs.getStringList('contracts') ?? const <String>[])];
+    for (var i = 0; i < rows.length; i++) {
+      try {
+        final map = jsonDecode(rows[i]) as Map<String, dynamic>;
+        if (map['id'] == contract.id) {
+          rows[i] = jsonEncode(contract.toJson());
+        }
+      } catch (_) {
+        // Unreadable rows are left alone here; the saved list drops them.
+      }
+    }
     await _prefs.setStringList('contracts', rows);
   }
 

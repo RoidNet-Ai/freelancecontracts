@@ -204,15 +204,15 @@ class AppStrings {
     'settingsOurApps': ['More apps', 'تطبيقات أخرى'],
     'settingsSupport': ['Contact us', 'اتصل بنا'],
     'settingsVersion': ['Version', 'الإصدار'],
-    'settingsWhatsapp': ['WhatsApp channel', 'قناة واتساب'],
+    'settingsWhatsapp': ['WhatsApp', 'واتساب'],
     'paywallTitle': ['Everything unlocked', 'كل شيء مفتوح'],
     'paywallFree': [
-      'Three contracts, six clauses and four letters are free, forever.',
-      'ثلاثة عقود وستة بنود وأربع رسائل مجانية للأبد.',
+      '{contracts} contracts, {clauses} clauses and {letters} letters are free, forever. Tools, the checklist and the late-payment ladder are free too.',
+      '{contracts} عقداً و{clauses} بنداً و{letters} رسالة مجانية للأبد. والأدوات وقائمة الفحص وسلّم التأخير مجانية أيضاً.',
     ],
     'paywallPro': [
-      'Pro opens every contract, the whole clause library, every letter and every tool, and removes all ads.',
-      'يفتح Pro كل العقود ومكتبة البنود كاملة وكل الرسائل وكل الأدوات، ويزيل كل الإعلانات.',
+      'Pro opens every contract, the whole clause library and every letter, and removes all ads.',
+      'يفتح Pro كل العقود ومكتبة البنود كاملة وكل الرسائل، ويزيل كل الإعلانات.',
     ],
     'paywallYearly': ['Yearly', 'سنوي'],
     'paywallLifetime': ['Lifetime', 'مدى الحياة'],
@@ -262,6 +262,50 @@ class AppStrings {
     'flowPushback': ['If they push back', 'إن اعترضوا'],
     'flowWording': ['The wording', 'الصياغة'],
     'flowStep': ['Step {n} of {total}', 'الخطوة {n} من {total}'],
+    'freeCount': [
+      '{free} of {total} free',
+      '{free} من {total} مجاناً',
+    ],
+    'rewardedTitle': [
+      'Watch a short ad, open one more',
+      'شاهد إعلاناً قصيراً وافتح واحداً إضافياً',
+    ],
+    'rewardedBody': [
+      'Pick any locked item, watch one short ad, and that item stays open on this device. No account, no card.',
+      'اختر أي عنصر مقفل، شاهد إعلاناً قصيراً واحداً، ويبقى مفتوحاً على جهازك. بلا حساب وبلا بطاقة.',
+    ],
+    'rewardedButton': ['Watch and open this one', 'شاهد وافتح هذا'],
+    'rewardedUnavailable': [
+      'Ads are not available right now. The free items stay open, and Pro opens everything.',
+      'الإعلانات غير متاحة حالياً. العناصر المجانية تبقى مفتوحة، وPro يفتح كل شيء.',
+    ],
+    'rewardedDone': ['Opened. It stays open on this device.', 'تم الفتح. يبقى مفتوحاً على جهازك.'],
+    'discountTitle': ['Wait: a lower price', 'انتظر: سعر أقل'],
+    'discountBody': [
+      'The same Pro, for less. This price comes from the store, and closing this page takes you home.',
+      'نفس Pro بسعر أقل. هذا السعر من المتجر، وإغلاق هذه الصفحة يعيدك للرئيسية.',
+    ],
+    'discountUnavailable': [
+      'The lower price is not available in the store yet. The normal price is still on the Pro page.',
+      'السعر الأقل غير متاح في المتجر بعد. السعر العادي ما زال في صفحة Pro.',
+    ],
+    'paywallTerms': ['Terms of use', 'شروط الاستخدام'],
+    'paywallPrivacy': ['Privacy policy', 'سياسة الخصوصية'],
+    'savedExplain': [
+      'Contracts you build are saved here. Tap Edit to change the title or the text, or Delete to remove one. Nothing leaves this device.',
+      'العقود التي تنشئها تُحفظ هنا. اضغط تعديل لتغيير العنوان أو النص، أو حذف لإزالة واحد. لا شيء يغادر جهازك.',
+    ],
+    'editSavedTitle': ['Edit saved contract', 'تعديل العقد المحفوظ'],
+    'savedTitleLabel': ['Title', 'العنوان'],
+    'savedBodyLabel': ['Contract text', 'نص العقد'],
+    'deleteSavedBody': [
+      'Delete "{title}"? Only this saved contract is removed.',
+      'حذف "{title}"؟ يُزال هذا العقد المحفوظ فقط.',
+    ],
+    'howItWorks': ['How it works', 'كيف يعمل التطبيق'],
+    'privacyOptions': ['Ad privacy choices', 'خيارات خصوصية الإعلانات'],
+    'openFailed': ['Could not open that link.', 'تعذر فتح الرابط.'],
+    'adLabel': ['Ad', 'إعلان'],
   };
 
   static const List<String> locales = ['en', 'ar'];

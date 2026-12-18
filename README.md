@@ -23,7 +23,10 @@ Nothing is published: this repo holds the build, the art and the listing copy.
 - A 10-step late-payment ladder: what to do on day 3, 14, 21, 45 and 60, with
   the words for each step.
 - A 32-point checklist before signing.
-- Free slice: 3 contracts, 6 clauses, 4 letters. Pro opens the rest and removes ads.
+- Free slice: 35% of every group, rounded up, capped at 100 per group:
+  10 contracts, 27 clauses, 12 letters. Tools, the checklist and the
+  ladder are free for everyone. A rewarded ad opens one more locked item;
+  Pro opens the rest and removes all ads.
 
 ## Structure
 
@@ -49,9 +52,19 @@ Store art is regenerated from the app's own screens:
 
 ## Not wired yet
 
-- AdMob app and units: `lib/core/ads/ad_config.dart` is empty on purpose, so
-  ads stay off until the record exists (no test ids, no silent fallback).
-- RevenueCat: `lib/core/iap_config.dart` has the product ids (`pro.yearly`,
-  `pro.lifetime`) and empty SDK keys, so the gate fails closed.
-- Release signing: the workflow runs analyze and test only; a signed bundle
-  needs his keystore secrets on this repo.
+- AdMob app and units: the built-in ids in `lib/core/ads/ad_config.dart`
+  are empty until the AdMob record exists, so ads stay off (no test ids,
+  no silent fallback). CI injects the real ids from secrets
+  (`ADMOB_APP_ID_ANDROID/IOS`, `ADMOB_BANNER_*`, `ADMOB_INTERSTITIAL_*`,
+  `ADMOB_APPOPEN_*`, `ADMOB_NATIVE_*`, `ADMOB_REWARDED_*`) with no code
+  change. All five formats are wired: banner above the slim bottom bar,
+  interstitial on natural breaks, app-open on return from background,
+  native in lists (MediaView factories), rewarded opens one locked item.
+- RevenueCat: `pro_yearly` + `pro_lifetime` are live in the default
+  offering (read 2026-12-18). The discount products
+  (`pro_yearly_discount`, `pro_lifetime_discount`, offering `discount`)
+  still have to be created in Play, App Store Connect and RevenueCat;
+  until then the discount page says so instead of inventing a price.
+- iOS: manual signing pinned to the existing distribution certificate,
+  `ios-build.yml` builds an .ipa artifact, `ios_publish.yml` uploads to
+  TestFlight only when dispatched by hand. Neither submits for review.

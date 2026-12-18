@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../core/ads/interstitial.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
@@ -33,6 +34,8 @@ class PreviewPage extends StatelessWidget {
     );
     if (!context.mounted) return;
     toast(context, s['saved']);
+    // A saved contract is a natural break; capped inside.
+    Interstitial.maybeShow();
   }
 
   @override

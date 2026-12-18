@@ -2,17 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../content/clause_examples.dart';
 import '../content/clause_extras.dart';
+import '../core/access.dart';
+import '../core/ads/interstitial.dart';
 import '../core/app_config.dart';
+import '../core/billing.dart';
+import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../widgets/art.dart';
+import 'locked_box.dart';
 
 /// A clause in four steps: what it means, when to insist, what they will say,
 /// and the wording to paste. One idea and one picture per screen.
 class ClauseFlow extends StatefulWidget {
-  const ClauseFlow({super.key, required this.clause});
+  const ClauseFlow({super.key, required this.clause, required this.store});
 
   final Clause clause;
+  final Store store;
 
   @override
   State<ClauseFlow> createState() => _ClauseFlowState();
@@ -23,6 +29,18 @@ class _ClauseFlowState extends State<ClauseFlow> {
 
   @override
   Widget build(BuildContext context) {
+    // Rebuild when Pro or a rewarded unlock changes, so opening this
+    // clause takes effect on the page the user is already looking at.
+    return ValueListenableBuilder<bool>(
+      valueListenable: Billing.isPro,
+      builder: (context, _, _) => ValueListenableBuilder<Set<String>>(
+        valueListenable: widget.store.rewardedUnlocks,
+        builder: (context, _, _) => _build(context),
+      ),
+    );
+  }
+
+  Widget _build(BuildContext context) {
     final theme = Theme.of(context);
     final isAr = s.isAr;
     final c = widget.clause;
@@ -49,6 +67,23 @@ class _ClauseFlowState extends State<ClauseFlow> {
     ];
     final step = steps[_step];
     final last = _step == steps.length - 1;
+    // Fail-closed: a locked clause shows the lock, never the wording,
+    // however this page was reached.
+    if (Access.clauseLocked(widget.store, c.id)) {
+      return Scaffold(
+        backgroundColor: Pal.paper,
+        appBar: AppBar(title: Text(c.title(isAr))),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+          children: [
+            Text(c.plain(isAr),
+                style: theme.textTheme.bodyLarge?.copyWith(height: 1.65)),
+            const SizedBox(height: 18),
+            LockedBox(store: widget.store, itemId: c.id),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       backgroundColor: Pal.paper,
       appBar: AppBar(title: Text(c.title(isAr))),
@@ -137,6 +172,7 @@ class _ClauseFlowState extends State<ClauseFlow> {
                         onPressed: () {
                           if (last) {
                             Navigator.of(context).pop();
+                            Interstitial.maybeShow();
                           } else {
                             setState(() => _step++);
                           }
@@ -290,6 +326,18 @@ class _ExtraCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Rebuild when Pro or a rewarded unlock changes, so opening this
+    // clause takes effect on the page the user is already looking at.
+    return ValueListenableBuilder<bool>(
+      valueListenable: Billing.isPro,
+      builder: (context, _, _) => ValueListenableBuilder<Set<String>>(
+        valueListenable: widget.store.rewardedUnlocks,
+        builder: (context, _, _) => _build(context),
+      ),
+    );
+  }
+
+  Widget _build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.all(16),

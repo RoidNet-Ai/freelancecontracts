@@ -5,6 +5,8 @@ import 'package:share_plus/share_plus.dart';
 import '../content/groups.dart';
 import '../content/letter_fill.dart';
 import '../content/letters.dart';
+import '../core/access.dart';
+import '../core/ads/native_ad_tile.dart';
 import '../core/app_config.dart';
 import '../core/billing.dart';
 import '../core/store.dart';
@@ -12,7 +14,7 @@ import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
 import '../widgets/art.dart';
-import 'paywall_page.dart';
+import 'locked_box.dart';
 
 class LettersTab extends StatefulWidget {
   const LettersTab({super.key, required this.store});
@@ -42,6 +44,9 @@ class _LettersTabState extends State<LettersTab> {
         child: ValueListenableBuilder<bool>(
           valueListenable: Billing.isPro,
           builder: (context, pro, _) {
+            return ValueListenableBuilder<Set<String>>(
+              valueListenable: widget.store.rewardedUnlocks,
+              builder: (context, _, _) {
             return CustomScrollView(
               slivers: [
                 SliverToBoxAdapter(
@@ -59,6 +64,13 @@ class _LettersTabState extends State<LettersTab> {
                           ),
                           tint: tintFor('relation2'),
                         ),
+                        if (!pro) ...[
+                          const SizedBox(height: 14),
+                          FreeSliceBar(
+                            free: Access.freeLetterIds.length,
+                            total: letters.length,
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -77,13 +89,13 @@ class _LettersTabState extends State<LettersTab> {
                     separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, i) {
                       final letter = visible[i];
-                      final index = letters.indexOf(letter);
-                      final locked = !pro && index >= Billing.freeLetterCount;
+                      final locked =
+                          Access.letterLocked(widget.store, letter.id);
                       final inGroup = letters
                           .where((x) => x.groupId == letter.groupId)
                           .toList()
                           .indexOf(letter);
-                      return ContentTile(
+                      final tile = ContentTile(
                         cover: DocCover(
                           motif: motifForGroup(letter.groupId, inGroup),
                           groupId: letter.groupId,
@@ -103,10 +115,22 @@ class _LettersTabState extends State<LettersTab> {
                           ),
                         ),
                       );
+                      if (i == 4 && !pro) {
+                        return Column(
+                          children: [
+                            tile,
+                            const SizedBox(height: 10),
+                            const NativeAdTile(),
+                          ],
+                        );
+                      }
+                      return tile;
                     },
                   ),
                 ),
               ],
+            );
+              },
             );
           },
         ),
@@ -129,8 +153,21 @@ class LetterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The lock is recomputed here, never trusted from the list, so a
+    // rewarded unlock or a purchase opens this page in place.
+    return ValueListenableBuilder<bool>(
+      valueListenable: Billing.isPro,
+      builder: (context, _, _) => ValueListenableBuilder<Set<String>>(
+        valueListenable: store.rewardedUnlocks,
+        builder: (context, _, _) => _build(context),
+      ),
+    );
+  }
+
+  Widget _build(BuildContext context) {
     final theme = Theme.of(context);
     final isAr = s.isAr;
+    final lockedNow = Access.letterLocked(store, letter.id);
     return Scaffold(
       appBar: AppBar(
         title: Text(groupName(letterGroups, letter.groupId, isAr)),
@@ -164,28 +201,8 @@ class LetterPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          if (locked)
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: const Color(0xFFE6DDCE)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const ProTag(),
-                  const SizedBox(height: 10),
-                  Text(s['lockedBody'], style: theme.textTheme.bodyMedium),
-                  const SizedBox(height: 14),
-                  FilledButton(
-                    onPressed: () => showPaywall(context, store),
-                    child: Text(s['unlock']),
-                  ),
-                ],
-              ),
-            )
+          if (lockedNow)
+            LockedBox(store: store, itemId: letter.id)
           else ...[
             Text(
               s['subject'],
@@ -259,6 +276,7 @@ class LetterPage extends StatelessWidget {
                         text:
                             '${letterText(letter.subject(isAr), isAr)}\n\n${letterText(letter.body(isAr), isAr)}',
                         subject: letterText(letter.subject(isAr), isAr),
+                        sharePositionOrigin: shareOrigin(context),
                       ),
                     ),
                     icon: const Icon(Icons.ios_share, size: 18),

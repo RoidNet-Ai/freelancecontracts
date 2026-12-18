@@ -7,7 +7,7 @@ import 'package:freelancecontracts/content/clauses.dart';
 import 'package:freelancecontracts/content/ladder.dart';
 import 'package:freelancecontracts/content/letters.dart';
 import 'package:freelancecontracts/content/templates.dart';
-import 'package:freelancecontracts/core/billing.dart';
+import 'package:freelancecontracts/core/access.dart';
 
 /// Every number a person can read has to agree with what the app holds.
 void main() {
@@ -53,7 +53,7 @@ void main() {
         r'(\d+)[\s-]+(point\s+)?(contracts?|clauses?|letters?|checks?|steps?)',
         caseSensitive: false);
     // The free slice is smaller on purpose and is pinned below.
-    const smallerOnPurpose = {'3 contracts', '6 clauses', '4 letters'};
+    const smallerOnPurpose = {'10 contracts', '27 clauses', '12 letters'};
     final wrong = <String>[];
     for (final path in files) {
       final file = File(path);
@@ -73,9 +73,10 @@ void main() {
 
   test('the free slice in the copy matches the paywall', () {
     final readme = File('README.md').readAsStringSync();
-    expect(readme.contains('${Billing.freeTemplateIds.length} contracts'), isTrue);
-    expect(readme.contains('${Billing.freeClauseCount} clauses'), isTrue);
-    expect(readme.contains('${Billing.freeLetterCount} letters'), isTrue);
+    expect(
+        readme.contains('${Access.freeTemplateIds.length} contracts'), isTrue);
+    expect(readme.contains('${Access.freeClauseIds.length} clauses'), isTrue);
+    expect(readme.contains('${Access.freeLetterIds.length} letters'), isTrue);
   });
 
   test('the frame copy carries no typed counts', () {

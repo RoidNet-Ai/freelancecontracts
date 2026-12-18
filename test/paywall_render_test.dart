@@ -34,7 +34,8 @@ Future<Store> _store() async {
   return Store.open();
 }
 
-Future<void> _pump(WidgetTester tester, List<Package> packages) async {
+Future<void> _pump(WidgetTester tester, List<Package> packages,
+    {bool discount = false}) async {
   final store = await _store();
   Billing.debugPackages = packages;
   addTearDown(() => Billing.debugPackages = null);
@@ -43,7 +44,7 @@ Future<void> _pump(WidgetTester tester, List<Package> packages) async {
   tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    MaterialApp(home: PaywallPage(store: store)),
+    MaterialApp(home: PaywallPage(store: store, discount: discount)),
   );
   await tester.pump(const Duration(milliseconds: 300));
 }
@@ -56,7 +57,7 @@ void main() {
       _package(IapConfig.lifetime, r'$49.99'),
     ]);
     expect(find.textContaining('49.99'), findsOneWidget);
-    expect(find.text(s['paywallUnavailable']!), findsNothing);
+    expect(find.text(s['paywallUnavailable']), findsNothing);
   });
 
   testWidgets('the App Store product ids are matched too', (tester) async {
@@ -65,7 +66,7 @@ void main() {
       _package('com.roidnet.freelancecontracts.pro_lifetime', r'$49.99'),
     ]);
     expect(find.textContaining('49.99'), findsOneWidget);
-    expect(find.text(s['paywallUnavailable']!), findsNothing);
+    expect(find.text(s['paywallUnavailable']), findsNothing);
   });
 
   testWidgets('a long price in a wide currency still fits the plan card', (
@@ -73,14 +74,33 @@ void main() {
   ) async {
     await _pump(tester, [_package(IapConfig.lifetime, 'SAR 1,234.00')]);
     expect(find.textContaining('1,234.00'), findsOneWidget);
-    expect(find.text(s['paywallUnavailable']!), findsNothing);
+    expect(find.text(s['paywallUnavailable']), findsNothing);
+  });
+
+  testWidgets('the discount page shows real discount prices', (tester) async {
+    await _pump(
+      tester,
+      [
+        _package(IapConfig.yearlyDiscount, r'$12.99'),
+        _package(IapConfig.lifetimeDiscount, r'$29.99'),
+      ],
+      discount: true,
+    );
+    expect(find.textContaining('29.99'), findsOneWidget);
+    expect(find.text(s['discountUnavailable']), findsNothing);
+  });
+
+  testWidgets('with no discount products the page says so honestly',
+      (tester) async {
+    await _pump(tester, const [], discount: true);
+    expect(find.text(s['discountUnavailable']), findsOneWidget);
   });
 
   testWidgets('with nothing from the store the paywall says so', (
     tester,
   ) async {
     await _pump(tester, const []);
-    expect(find.text(s['paywallUnavailable']!), findsOneWidget);
+    expect(find.text(s['paywallUnavailable']), findsOneWidget);
     expect(find.textContaining('49.99'), findsNothing);
   });
 }

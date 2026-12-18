@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../content/groups.dart';
 import '../content/templates.dart';
 import '../core/app_config.dart';
+import '../core/access.dart';
+import '../core/ads/native_ad_tile.dart';
 import '../core/billing.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
@@ -10,6 +12,7 @@ import '../models.dart';
 import '../widgets.dart';
 import '../widgets/art.dart';
 import 'checklist_page.dart';
+import 'locked_box.dart';
 import 'saved_page.dart';
 import 'template_page.dart';
 import 'tools_page.dart';
@@ -53,6 +56,9 @@ class _ContractsTabState extends State<ContractsTab> {
         child: ValueListenableBuilder<bool>(
           valueListenable: Billing.isPro,
           builder: (context, pro, _) {
+            return ValueListenableBuilder<Set<String>>(
+              valueListenable: widget.store.rewardedUnlocks,
+              builder: (context, _, _) {
             return CustomScrollView(
               slivers: [
                 SliverToBoxAdapter(
@@ -117,6 +123,13 @@ class _ContractsTabState extends State<ContractsTab> {
                             ),
                           ],
                         ),
+                        if (!pro) ...[
+                          const SizedBox(height: 14),
+                          FreeSliceBar(
+                            free: Access.freeTemplateIds.length,
+                            total: templates.length,
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -147,9 +160,9 @@ class _ContractsTabState extends State<ContractsTab> {
                       separatorBuilder: (_, _) => const SizedBox(height: 10),
                       itemBuilder: (context, i) {
                         final template = visible[i];
-                        final locked = !pro &&
-                            !Billing.freeTemplateIds.contains(template.id);
-                        return ContentTile(
+                        final locked =
+                            Access.templateLocked(widget.store, template.id);
+                        final tile = ContentTile(
                           cover: DocCover(
                             motif: motifForTemplate(template.id),
                             groupId: template.groupId,
@@ -167,6 +180,16 @@ class _ContractsTabState extends State<ContractsTab> {
                             ),
                           ),
                         );
+                        if (i == 4 && !pro) {
+                          return Column(
+                            children: [
+                              tile,
+                              const SizedBox(height: 10),
+                              const NativeAdTile(),
+                            ],
+                          );
+                        }
+                        return tile;
                       },
                     ),
                   ),
@@ -177,6 +200,8 @@ class _ContractsTabState extends State<ContractsTab> {
                   ),
                 ),
               ],
+            );
+              },
             );
           },
         ),

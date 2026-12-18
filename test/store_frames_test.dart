@@ -187,7 +187,7 @@ void main() {
       SizedBox(
         width: 440,
         height: 956,
-        child: ClauseFlow(clause: clauses.first),
+        child: ClauseFlow(clause: clauses.first, store: store),
       ),
     );
     await shot(
@@ -195,7 +195,7 @@ void main() {
       SizedBox(
         width: 440,
         height: 956,
-        child: ClauseFlow(clause: clauses.first),
+        child: ClauseFlow(clause: clauses.first, store: store),
       ),
       taps: 3,
     );

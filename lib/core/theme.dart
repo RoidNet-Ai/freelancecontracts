@@ -109,7 +109,7 @@ ThemeData buildTheme(String locale) {
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: Colors.white,
       indicatorColor: const Color(0xFFE9E1D3),
-      height: 68,
+      height: 60,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       labelTextStyle: WidgetStateProperty.all(
         base.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700),

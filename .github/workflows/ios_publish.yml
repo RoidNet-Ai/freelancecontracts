@@ -1,0 +1,44 @@
+name: iOS publish (TestFlight upload only)
+
+# Manual only. Uploads the .ipa from an ios-build run to App Store
+# Connect (TestFlight). It never submits for review and never releases:
+# submission is a decision, not a build step.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'iOS build run id to take the .ipa from'
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publish:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - name: Download the .ipa
+        uses: actions/download-artifact@v4
+        with:
+          name: ipa
+          path: build/ios/ipa
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload to App Store Connect (no review submission)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          test -n "$ASC_KEY_P8" || { echo "::error::ASC_KEY_P8 secret is empty for this repo"; exit 1; }
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          printf '%s' "$ASC_KEY_P8" > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          IPA=$(ls build/ios/ipa/*.ipa | head -1)
+          test -n "$IPA" || { echo "::error::no .ipa in the artifact"; exit 1; }
+          xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
