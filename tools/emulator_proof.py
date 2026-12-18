@@ -96,6 +96,19 @@ def back(wait=2.5):
     adb("shell", "input", "keyevent", "4")
     time.sleep(wait)
 
+def screen_w():
+    _, size = adb("shell", "wm", "size")
+    m = re.search(r"(\d+)x(\d+)", size)
+    return int(m.group(1)) if m else 1080
+
+def back_to_home():
+    for _ in range(4):
+        nodes = dump()
+        if find(nodes, "of 27 free") or find(nodes, "Tab 1 of 4"):
+            return True
+        back()
+    return False
+
 def swipe_up():
     _, size = adb("shell", "wm", "size")
     m = re.search(r"(\d+)x(\d+)", size)
@@ -188,11 +201,12 @@ if not find(nodes, "of 27 free"):
 opened = False
 for _ in range(6):
     nodes = dump()
-    free = [n for n in nodes if n["text"] == "Free"]
+    free = [n for n in nodes if n["text"] == "Free" and 350 < n["cy"] < 1650]
     if free:
-        tap_xy(free[0]["cx"] + 200, free[0]["cy"], 3.5)
-        opened = True
-        break
+        tap_xy(screen_w() // 2, free[0]["cy"], 3.5)
+        opened = not find(dump(), "of 27 free")
+        if opened:
+            break
     swipe_up()
 nodes = dump()
 shot("05_free_contract")
@@ -200,20 +214,20 @@ log("FREE_CONTRACT_LOCKED_BOX", bool(find(nodes, "Part of Pro")))
 log("FREE_CONTRACT_TEXTS", [t for t in texts(nodes) if t][:15])
 if not opened or find(nodes, "Part of Pro"):
     fails.append("free-contract")
-back()
+back_to_home()
 
 # Locked contract: gate + rewarded entry + See Pro -> paywall -> discount -> home.
 locked = False
 for _ in range(10):
     nodes = dump()
-    pro = [n for n in nodes if n["text"] == "Pro" and n["y1"] > 300]
+    pro = [n for n in nodes if n["text"] == "Pro" and 350 < n["cy"] < 1650]
     if pro:
-        tap_xy(pro[0]["cx"] + 200, pro[0]["cy"], 3.5)
+        tap_xy(screen_w() // 2, pro[0]["cy"], 3.5)
         nodes = dump()
         if find(nodes, "Part of Pro"):
             locked = True
             break
-        back()
+        back_to_home()
     swipe_up()
 shot("06_locked_contract")
 log("LOCKED_GATE", locked)
@@ -231,13 +245,18 @@ if find(nodes, "See Pro"):
     n = find(nodes, "Not now", exact=True)
     if n: tap_xy(n["cx"], n["cy"], 3)
 else:
-    back()
+    back_to_home()
 
 # Native ad slot lives after the 5th contract tile; scroll the list.
+nodes = dump()
+tab_nodes = [n for n in nodes if "Contracts" in (n["text"] + n["desc"])]
+if tab_nodes:
+    n = max(tab_nodes, key=lambda x: x["cy"])
+    tap_xy(n["cx"], n["cy"], 3)
 native_seen = False
 for i in range(8):
     nodes = dump()
-    if find(nodes, "Ad", exact=True) or find(nodes, "Advertisement"):
+    if find(nodes, "Ad", exact=True) or find(nodes, "Advertisement") or find(nodes, "Test Ad"):
         native_seen = True
         break
     swipe_up()
@@ -246,16 +265,22 @@ log("NATIVE_VISIBLE", native_seen)
 
 # Clauses + letters: a free item opens in each.
 for tab, name in (("Clauses", "08_clauses"), ("Letters", "09_letters")):
-    tap_text(tab, exact=True)
+    nodes = dump()
+    tab_nodes = [n for n in nodes if tab in (n["text"] + n["desc"])]
+    if tab_nodes:
+        n = max(tab_nodes, key=lambda x: x["cy"])
+        tap_xy(n["cx"], n["cy"], 3)
+    else:
+        fails.append("tab:" + tab)
     time.sleep(2)
     nodes = dump(); shot(name)
     log(name.upper() + "_TEXTS", [t for t in texts(nodes) if t][:20])
     done = False
     for _ in range(6):
         nodes = dump()
-        free = [n for n in nodes if n["text"] == "Free"]
+        free = [n for n in nodes if n["text"] == "Free" and 350 < n["cy"] < 1650]
         if free:
-            tap_xy(free[0]["cx"] + 200, free[0]["cy"], 3.5)
+            tap_xy(screen_w() // 2, free[0]["cy"], 3.5)
             done = True
             break
         swipe_up()
@@ -264,10 +289,14 @@ for tab, name in (("Clauses", "08_clauses"), ("Letters", "09_letters")):
     log(name.upper() + "_FREE_LOCKED_BOX", bool(find(nodes, "Part of Pro")))
     if not done or find(nodes, "Part of Pro"):
         fails.append(name + "-free")
-    back()
+    back_to_home()
 
 # Settings: WhatsApp button, no phone number as text.
-tap_text("Settings", exact=True)
+nodes = dump()
+tab_nodes = [n for n in nodes if "Settings" in (n["text"] + n["desc"])]
+if tab_nodes:
+    n = max(tab_nodes, key=lambda x: x["cy"])
+    tap_xy(n["cx"], n["cy"], 3)
 time.sleep(2)
 for _ in range(3):
     nodes = dump()
