@@ -326,18 +326,6 @@ class _ExtraCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Rebuild when Pro or a rewarded unlock changes, so opening this
-    // clause takes effect on the page the user is already looking at.
-    return ValueListenableBuilder<bool>(
-      valueListenable: Billing.isPro,
-      builder: (context, _, _) => ValueListenableBuilder<Set<String>>(
-        valueListenable: widget.store.rewardedUnlocks,
-        builder: (context, _, _) => _build(context),
-      ),
-    );
-  }
-
-  Widget _build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.all(16),

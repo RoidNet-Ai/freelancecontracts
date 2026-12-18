@@ -96,11 +96,7 @@ class AdsInit {
         }
       }
       await MobileAds.instance.updateRequestConfiguration(
-        RequestConfiguration(
-          tagForChildDirectedTreatment:
-              TagForChildDirectedTreatment.unspecified,
-          maxAdContentRating: MaxAdContentRating.pg,
-        ),
+        RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
       );
       await MobileAds.instance.initialize();
       state = AdsState.ready;
