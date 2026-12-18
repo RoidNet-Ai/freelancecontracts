@@ -47,10 +47,17 @@ class AdConfig {
   static String get iosInterstitialUnitId => _pick(
       const String.fromEnvironment('ADMOB_INTERSTITIAL_IOS'),
       _iosInterstitialBuiltIn);
-  static String get androidAppOpenUnitId => _pick(
+  /// App-open reads the canonical ADMOB_APP_OPEN_* name first and the older
+  /// ADMOB_APPOPEN_* spelling second, so a value under either name is honoured.
+  static String _pickOpen(String now, String legacy, String builtIn) =>
+      now.isNotEmpty ? now : (legacy.isNotEmpty ? legacy : builtIn);
+
+  static String get androidAppOpenUnitId => _pickOpen(
+      const String.fromEnvironment('ADMOB_APP_OPEN_ANDROID'),
       const String.fromEnvironment('ADMOB_APPOPEN_ANDROID'),
       _androidAppOpenBuiltIn);
-  static String get iosAppOpenUnitId => _pick(
+  static String get iosAppOpenUnitId => _pickOpen(
+      const String.fromEnvironment('ADMOB_APP_OPEN_IOS'),
       const String.fromEnvironment('ADMOB_APPOPEN_IOS'),
       _iosAppOpenBuiltIn);
   static String get androidNativeUnitId => _pick(
