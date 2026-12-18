@@ -306,6 +306,56 @@ class AppStrings {
     'privacyOptions': ['Ad privacy choices', 'خيارات خصوصية الإعلانات'],
     'openFailed': ['Could not open that link.', 'تعذر فتح الرابط.'],
     'adLabel': ['Ad', 'إعلان'],
+    'addClauses': ['Add clauses to this contract', 'أضف بنوداً إلى هذا العقد'],
+    'addClausesExplain': [
+      'Pick extra clauses and they are added to your contract before the signature lines. Free clauses are open. Locked clauses stay locked until Pro or a rewarded ad opens them.',
+      'اختر بنوداً إضافية وستُضاف إلى عقدك قبل سطور التوقيع. البنود المجانية مفتوحة، والمقفلة تبقى مقفلة حتى يفتحها Pro أو إعلان مكافأة.',
+    ],
+    'searchClausesHint': ['Search clauses', 'ابحث في البنود'],
+    'searchLettersHint': ['Search letters', 'ابحث في الرسائل'],
+    'selectedClauses': ['Clauses you added', 'البنود التي أضفتها'],
+    'extraClausesHeading': ['Extra clauses', 'بنود إضافية'],
+    'removeClause': ['Remove', 'إزالة'],
+    'sharePdf': ['Share PDF', 'شارك PDF'],
+    'savePdf': ['Save PDF', 'احفظ PDF'],
+    'pdfSaved': ['PDF saved: {name}', 'تم حفظ PDF: {name}'],
+    'pdfFailed': ['Could not make the PDF. Try again.', 'تعذر إنشاء PDF. حاول مرة أخرى.'],
+    'favorites': ['Favorites', 'المفضلة'],
+    'favoritesEmpty': [
+      'Nothing here yet. Tap the bookmark on a contract, clause or letter and it will wait for you here.',
+      'لا شيء هنا بعد. اضغط علامة الحفظ على عقد أو بند أو رسالة وسيبقى هنا بانتظارك.',
+    ],
+    'favoritesExplain': [
+      'Your marked contracts, clauses and letters. Tap one to open it, or tap Remove to take it off this list.',
+      'عقودك وبنودك ورسائلك المعلّمة. اضغط واحداً لفتحه، أو اضغط إزالة لحذفه من هذه القائمة.',
+    ],
+    'removeFavorite': ['Remove from favorites', 'إزالة من المفضلة'],
+    'myProfile': ['My details', 'بياناتي'],
+    'profileExplain': [
+      'Save your name and your usual terms once. They fill the contract form and the letters for you. You can edit or delete them here at any time.',
+      'احفظ اسمك وشروطك المعتادة مرة واحدة، وستُملأ في نموذج العقد والرسائل تلقائياً. يمكنك تعديلها أو حذفها هنا في أي وقت.',
+    ],
+    'profileSaved': ['Your details are saved', 'تم حفظ بياناتك'],
+    'deleteProfile': ['Delete my details', 'حذف بياناتي'],
+    'deleteProfileBody': [
+      'Delete your saved details? Contracts you already saved do not change.',
+      'حذف بياناتك المحفوظة؟ العقود التي حفظتها من قبل لن تتغير.',
+    ],
+    'duplicate': ['Duplicate', 'تكرار'],
+    'copySuffix': [' (copy)', ' (نسخة)'],
+    'duplicated': ['Copied. The new one is in your saved list.', 'تم التكرار. النسخة الجديدة في محفوظاتك.'],
+    'fillLetter': ['Fill in your details', 'املأ بياناتك'],
+    'fillLetterExplain': [
+      'Type your details and the letter fills itself in. Leave a box empty and it stays as a clear bracket to fill later.',
+      'اكتب بياناتك وستُملأ الرسالة تلقائياً. اترك أي خانة فارغة وستبقى قوساً واضحاً تملؤه لاحقاً.',
+    ],
+    'onboardingTitle4': ['Add clauses, send a PDF', 'أضف بنوداً وأرسل PDF'],
+    'onboardingBody4': [
+      'While you build a contract, add any clause from the library before the signature lines. Then share or save a clean PDF. Save your details once in My details and the forms fill themselves.',
+      'أثناء بناء العقد، أضف أي بند من المكتبة قبل سطور التوقيع، ثم شارك أو احفظ PDF نظيفاً. واحفظ بياناتك مرة واحدة في بياناتي وستُملأ النماذج تلقائياً.',
+    ],
+    'settingsSupportEmail': ['Email support', 'الدعم بالبريد'],
+    'aboutDeveloper': ['Made by RoidNet', 'من تطوير RoidNet'],
   };
 
   static const List<String> locales = ['en', 'ar'];

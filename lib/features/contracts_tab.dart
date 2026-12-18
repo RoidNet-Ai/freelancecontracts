@@ -12,6 +12,8 @@ import '../models.dart';
 import '../widgets.dart';
 import '../widgets/art.dart';
 import 'checklist_page.dart';
+import 'favorites_page.dart';
+import 'profile_page.dart';
 import 'locked_box.dart';
 import 'saved_page.dart';
 import 'template_page.dart';
@@ -121,6 +123,39 @@ class _ContractsTabState extends State<ContractsTab> {
                                 ),
                               ),
                             ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _QuickCard(
+                                motif: Motif.bookmark,
+                                label: s['favorites'],
+                                badge: '${widget.store.favorites.length}',
+                                onTap: () => Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        FavoritesPage(store: widget.store),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: _QuickCard(
+                                motif: Motif.people,
+                                label: s['myProfile'],
+                                onTap: () => Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        ProfilePage(store: widget.store),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            const Expanded(child: SizedBox.shrink()),
                           ],
                         ),
                         if (!pro) ...[

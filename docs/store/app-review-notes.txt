@@ -16,19 +16,23 @@ How to access everything (no account): the app has no sign-up, no login and
 no demo account is needed. All content is bundled in the app and works
 offline. Open the app, pick English or Arabic, and browse Contracts, Clauses,
 Letters and Tools from the home screen. To build a contract, open a template,
-fill the short step-by-step form (names, fee, dates), then copy or share the
-finished text. User entries stay on the device only.
+fill the short form (names, fee, dates), optionally add library clauses
+before the signature lines, then copy, share, or share/save a formatted PDF
+of the finished contract. Letters have the same fill-in form. Saved
+contracts and the user's own profile details stay on the device only.
 
-Free vs paid: the free tier includes 3 full contracts, 6 clauses and 4 client
-letters, plus the calculators and checklist, so the app is fully usable
-before paying. Locked items are marked Pro; tapping one opens the paywall.
+Free vs paid: the free tier includes 10 full contracts (of 27), 27 clauses
+(of 63) and 12 client letters (of 32), plus the calculators, checklist and
+late-payment ladder free for everyone, so the app is fully usable before
+paying. PDF export and clause insertion work on every contract the user can
+open: free items produce clean PDFs with no watermark. Locked items are marked Pro; tapping one opens the paywall.
 Purchases are handled by RevenueCat on top of Apple in-app purchase; restore
 is on the paywall and in Settings. If billing is unavailable, free content
 stays open and Pro content stays locked (fail-closed).
 
 What each product unlocks (all unlock the same Pro entitlement: every
 contract, clause and letter, and removal of all ads):
-- com.roidnet.freelancecontracts.pro_yearly — USD 19.99 per year,
+- com.roidnet.freelancecontracts.pro_yearly — USD 19.99 per year (subscription group),
   auto-renewing subscription.
 - com.roidnet.freelancecontracts.pro_lifetime — USD 49.99 one-time
   non-consumable purchase.

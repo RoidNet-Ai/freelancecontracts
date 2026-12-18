@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../contract_engine.dart';
 import '../content/groups.dart';
 import '../content/letter_fill.dart';
 import '../content/letters.dart';
@@ -27,13 +28,19 @@ class LettersTab extends StatefulWidget {
 
 class _LettersTabState extends State<LettersTab> {
   String _group = 'all';
+  String _query = '';
 
   @override
   Widget build(BuildContext context) {
     final isAr = s.isAr;
-    final visible = letters
-        .where((l) => _group == 'all' || l.groupId == _group)
-        .toList();
+    final q = _query.trim().toLowerCase();
+    final visible = letters.where((l) {
+      if (_group != 'all' && l.groupId != _group) return false;
+      if (q.isEmpty) return true;
+      return l.title(isAr).toLowerCase().contains(q) ||
+          l.when(isAr).toLowerCase().contains(q) ||
+          l.body(isAr).toLowerCase().contains(q);
+    }).toList();
     final groups = [
       ('all', s['all']),
       for (final g in letterGroups) (g.id, g.name(isAr)),
@@ -64,6 +71,18 @@ class _LettersTabState extends State<LettersTab> {
                           ),
                           tint: tintFor('relation2'),
                         ),
+                        const SizedBox(height: 14),
+                        TextField(
+                          onChanged: (v) => setState(() => _query = v),
+                          decoration: InputDecoration(
+                            hintText: s['searchLettersHint'],
+                            prefixIcon: const Icon(Icons.search, size: 20),
+                          ),
+                        ),
+                        if (visible.isEmpty) ...[
+                          const SizedBox(height: 14),
+                          Text(s['noResults']),
+                        ],
                         if (!pro) ...[
                           const SizedBox(height: 14),
                           FreeSliceBar(
@@ -139,7 +158,7 @@ class _LettersTabState extends State<LettersTab> {
   }
 }
 
-class LetterPage extends StatelessWidget {
+class LetterPage extends StatefulWidget {
   const LetterPage({
     super.key,
     required this.letter,
@@ -150,6 +169,58 @@ class LetterPage extends StatelessWidget {
   final Letter letter;
   final Store store;
   final bool locked;
+
+  @override
+  State<LetterPage> createState() => _LetterPageState();
+}
+
+class _LetterPageState extends State<LetterPage> {
+  final Map<String, TextEditingController> _controllers = {};
+
+  Letter get letter => widget.letter;
+  Store get store => widget.store;
+
+  List<String> get _keys {
+    final found = <String>[];
+    final pattern = RegExp(r'\{\{(\w+)\}\}');
+    for (final text in [letter.subjectEn, letter.bodyEn]) {
+      for (final m in pattern.allMatches(text)) {
+        final key = m.group(1)!;
+        if (!found.contains(key)) found.add(key);
+      }
+    }
+    return found;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final profile = store.profile;
+    for (final key in _keys) {
+      _controllers[key] = TextEditingController(text: profile[key] ?? '');
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final c in _controllers.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Map<String, String> get _values => {
+        for (final e in _controllers.entries) e.key: e.value.text,
+      };
+
+  String _filled(String text, bool isAr) => fillContract(
+        text,
+        _values,
+        emptyLabels: {
+          for (final key in _keys)
+            key: letterBlanks[key]?[isAr ? 1 : 0] ?? key,
+        },
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -171,6 +242,20 @@ class LetterPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(groupName(letterGroups, letter.groupId, isAr)),
+        actions: [
+          IconButton(
+            tooltip: s['favorites'],
+            onPressed: () async {
+              await store.toggleFavorite(letter.id);
+              if (mounted) setState(() {});
+            },
+            icon: Icon(
+              store.isFavorite(letter.id)
+                  ? Icons.bookmark
+                  : Icons.bookmark_border,
+            ),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
@@ -204,6 +289,27 @@ class LetterPage extends StatelessWidget {
           if (lockedNow)
             LockedBox(store: store, itemId: letter.id)
           else ...[
+            if (_keys.isNotEmpty) ...[
+              Text(
+                s['fillLetter'],
+                style: theme.textTheme.labelLarge
+                    ?.copyWith(color: AppConfig.seed),
+              ),
+              const SizedBox(height: 6),
+              NoteBox(s['fillLetterExplain'], icon: Icons.edit_note_outlined),
+              const SizedBox(height: 12),
+              for (final key in _keys) ...[
+                TextField(
+                  controller: _controllers[key],
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(
+                    labelText: letterBlanks[key]?[isAr ? 1 : 0] ?? key,
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
+              const SizedBox(height: 6),
+            ],
             Text(
               s['subject'],
               style: theme.textTheme.labelLarge?.copyWith(
@@ -220,7 +326,7 @@ class LetterPage extends StatelessWidget {
                 border: Border.all(color: const Color(0xFFE6DDCE)),
               ),
               child: SelectableText(
-                letterText(letter.subject(isAr), isAr),
+                _filled(letter.subject(isAr), isAr),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -242,7 +348,7 @@ class LetterPage extends StatelessWidget {
                 border: Border.all(color: const Color(0xFFE6DDCE)),
               ),
               child: SelectableText(
-                letterText(letter.body(isAr), isAr),
+                _filled(letter.body(isAr), isAr),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   height: 1.7,
                   color: const Color(0xFF23221F),
@@ -258,7 +364,7 @@ class LetterPage extends StatelessWidget {
                       await Clipboard.setData(
                         ClipboardData(
                           text:
-                              '${letterText(letter.subject(isAr), isAr)}\n\n${letterText(letter.body(isAr), isAr)}',
+                              '${_filled(letter.subject(isAr), isAr)}\n\n${_filled(letter.body(isAr), isAr)}',
                         ),
                       );
                       if (!context.mounted) return;
@@ -274,8 +380,8 @@ class LetterPage extends StatelessWidget {
                     onPressed: () => SharePlus.instance.share(
                       ShareParams(
                         text:
-                            '${letterText(letter.subject(isAr), isAr)}\n\n${letterText(letter.body(isAr), isAr)}',
-                        subject: letterText(letter.subject(isAr), isAr),
+                            '${_filled(letter.subject(isAr), isAr)}\n\n${_filled(letter.body(isAr), isAr)}',
+                        subject: _filled(letter.subject(isAr), isAr),
                         sharePositionOrigin: shareOrigin(context),
                       ),
                     ),

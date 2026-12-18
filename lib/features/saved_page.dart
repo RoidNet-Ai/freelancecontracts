@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../content/templates.dart';
+import '../core/pdf_export.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
@@ -106,6 +107,48 @@ class _SavedPageState extends State<SavedPage> {
     }
   }
 
+  Future<void> _duplicate(SavedContract item) async {
+    await widget.store.addContract(
+      SavedContract(
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        templateId: item.templateId,
+        title: '${item.title}${s['copySuffix']}',
+        body: item.body,
+        savedAt: DateTime.now(),
+      ),
+    );
+    if (!mounted) return;
+    setState(() {});
+    toast(context, s['duplicated']);
+  }
+
+  Future<void> _pdf(SavedContract item, {required bool share}) async {
+    try {
+      if (share) {
+        await shareContractPdf(
+          title: item.title,
+          body: item.body,
+          isAr: s.isAr,
+          signFreelancer: s['signFreelancer'],
+          signClient: s['signClient'],
+        );
+      } else {
+        final name = await saveContractPdf(
+          title: item.title,
+          body: item.body,
+          isAr: s.isAr,
+          signFreelancer: s['signFreelancer'],
+          signClient: s['signClient'],
+        );
+        if (!mounted) return;
+        toast(context, s['pdfSaved'].replaceAll('{name}', name));
+      }
+    } catch (_) {
+      if (!mounted) return;
+      toast(context, s['pdfFailed']);
+    }
+  }
+
   void _open(SavedContract item) {
     final template = _template(item.templateId);
     Navigator.of(context).push(
@@ -180,9 +223,21 @@ class _SavedPageState extends State<SavedPage> {
                   ),
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
+                    child: Wrap(
+                      alignment: WrapAlignment.end,
                       children: [
+                        TextButton(
+                          onPressed: () => _pdf(item, share: true),
+                          child: Text(s['sharePdf']),
+                        ),
+                        TextButton(
+                          onPressed: () => _pdf(item, share: false),
+                          child: Text(s['savePdf']),
+                        ),
+                        TextButton(
+                          onPressed: () => _duplicate(item),
+                          child: Text(s['duplicate']),
+                        ),
                         TextButton(
                           onPressed: () => _edit(item),
                           child: Text(s['edit']),

@@ -43,7 +43,7 @@ def dump():
         nodes.append({"text": n.get("text", ""), "desc": n.get("content-desc", ""),
                       "cx": (x1 + x2) // 2, "cy": (y1 + y2) // 2,
                       "x1": x1, "y1": y1, "x2": x2, "y2": y2,
-                      "clickable": n.get("clickable") == "true"})
+                      "clickable": n.get("clickable") == "true", "cls": n.get("class","")})
     return nodes
 
 def texts(nodes):
@@ -147,6 +147,12 @@ if not find(nodes, "Continue"):
     fails.append("onboarding")
 tap_text("Continue", exact=True)
 tap_text("Continue", exact=True)
+tap_text("Continue", exact=True)
+nodes = dump()
+shot("01b_onboarding_pdf")
+log("ONBOARDING_PDF_PAGE", bool(find(nodes, "Add clauses, send a PDF")))
+if not find(nodes, "Add clauses, send a PDF"):
+    fails.append("onboarding-pdf-page")
 tap_text("Start", exact=True)
 
 # Paywall once after onboarding.
@@ -259,6 +265,74 @@ if find(nodes, "See Pro"):
     if n: tap_xy(n["cx"], n["cy"], 3)
 else:
     back_to_home()
+
+# Build a contract with an added clause, then save a real PDF.
+back_to_home()
+nodes = dump()
+log("HOME_FAVORITES_CARD", bool(find(nodes, "Favorites", exact=True)))
+log("HOME_PROFILE_CARD", bool(find(nodes, "My details", exact=True)))
+opened, _, nodes = open_tile(False)
+if opened and find(nodes, "Use this template"):
+    tap_text("Use this template", exact=True)
+    time.sleep(2)
+    nodes = dump(); shot("05b_builder")
+    edits = [n for n in nodes if "EditText" in n.get("cls","")]
+    log("BUILDER_FIELDS", len(edits))
+    # placeholders order: start, freelancer, client, ... fill 2nd and 3rd
+    for idx, value in ((1, "SaraHaddad"), (2, "NorthwindStudio")):
+        nodes = dump()
+        edits = [n for n in nodes if "EditText" in n.get("cls","")]
+        if idx < len(edits):
+            tap_xy(edits[idx]["cx"], edits[idx]["cy"], 1.5)
+            adb("shell", "input", "text", value)
+            time.sleep(1)
+            adb("shell", "input", "keyevent", "111")
+            time.sleep(1)
+    # Add clauses: scroll to the button, pick the first free clause.
+    for _ in range(6):
+        nodes = dump()
+        if find(nodes, "Add clauses to this contract"):
+            break
+        swipe_up()
+    if tap_text("Add clauses to this contract", required=False):
+        time.sleep(2)
+        nodes = dump(); shot("05c_clause_picker")
+        log("CLAUSE_PICKER", bool(find(nodes, "Search clauses")))
+        # tap the first clause row that is not locked (no lock subtitle)
+        picked = False
+        for n in tile_nodes(nodes) + [x for x in nodes if x["clickable"]]:
+            txt = n["text"] or n["desc"]
+            if txt and "Part of Pro" not in txt and 350 < n["cy"] < 2000 and len(txt) > 20:
+                tap_xy(screen_w() // 2, n["cy"], 2)
+                picked = True
+                break
+        log("CLAUSE_PICKED_TAP", picked)
+        tap_text("Done", required=False)
+        time.sleep(2)
+    for _ in range(6):
+        nodes = dump()
+        if find(nodes, "Build contract", exact=True):
+            break
+        swipe_up()
+    if tap_text("Build contract", exact=True, required=False):
+        time.sleep(3)
+        nodes = dump(); shot("05d_preview_pdf")
+        log("PREVIEW_SHARE_PDF", bool(find(nodes, "Share PDF", exact=True)))
+        log("PREVIEW_SAVE_PDF", bool(find(nodes, "Save PDF", exact=True)))
+        if not find(nodes, "Save PDF", exact=True):
+            fails.append("preview-pdf-buttons")
+        if tap_text("Save PDF", exact=True, required=False):
+            time.sleep(4)
+            nodes = dump(); shot("05e_pdf_saved")
+            log("PDF_SAVED_TOAST", [t for t in texts(nodes) if "PDF" in t][:5])
+            if not find(nodes, "PDF saved"):
+                fails.append("pdf-save-toast")
+    else:
+        fails.append("build-contract")
+else:
+    fails.append("builder-open")
+back_to_home()
+
 
 back_to_home()
 # Native ad slot lives after the 5th contract tile; scroll the list.

@@ -14,6 +14,7 @@ import '../core/strings.dart';
 import '../widgets.dart';
 import '../widgets/art.dart';
 import 'onboarding_page.dart';
+import 'profile_page.dart';
 import 'paywall_page.dart';
 
 class SettingsTab extends StatefulWidget {
@@ -94,6 +95,17 @@ class _SettingsTabState extends State<SettingsTab> {
                     ),
                   ),
                   const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.person_outline),
+                    title: Text(s['myProfile']),
+                    trailing: const Icon(Icons.chevron_right, size: 20),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => ProfilePage(store: widget.store),
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1),
                   ValueListenableBuilder<bool>(
                     valueListenable: Billing.isPro,
                     builder: (context, pro, _) => ListTile(
@@ -142,12 +154,38 @@ class _SettingsTabState extends State<SettingsTab> {
                     onTap: () => _open(AppConfig.ourAppsUrl),
                   ),
                   const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.chat_bubble_outline),
-                    title: Text(s['settingsWhatsapp']),
-                    onTap: () =>
-                        _open(AppConfig.getWhatsappUrl(s.locale)),
-                  ),
+                  // Contact follows the UI language: Arabic leads with
+                  // WhatsApp; English leads with support email and keeps
+                  // WhatsApp secondary below it.
+                  if (s.isAr) ...[
+                    ListTile(
+                      leading: const Icon(Icons.chat_bubble_outline),
+                      title: Text(s['settingsWhatsapp']),
+                      onTap: () =>
+                          _open(AppConfig.getWhatsappUrl(s.locale)),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.mail_outline),
+                      title: Text(s['settingsSupportEmail']),
+                      subtitle: Text(AppConfig.supportEmail),
+                      onTap: () => _open('mailto:${AppConfig.supportEmail}'),
+                    ),
+                  ] else ...[
+                    ListTile(
+                      leading: const Icon(Icons.mail_outline),
+                      title: Text(s['settingsSupportEmail']),
+                      subtitle: Text(AppConfig.supportEmail),
+                      onTap: () => _open('mailto:${AppConfig.supportEmail}'),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.chat_bubble_outline),
+                      title: Text(s['settingsWhatsapp']),
+                      onTap: () =>
+                          _open(AppConfig.getWhatsappUrl(s.locale)),
+                    ),
+                  ],
                   const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.help_outline),
@@ -170,9 +208,10 @@ class _SettingsTabState extends State<SettingsTab> {
                   ],
                   const Divider(height: 1),
                   ListTile(
-                    leading: const Icon(Icons.mail_outline),
-                    title: Text(s['settingsSupport']),
-                    onTap: () => _open('mailto:${AppConfig.supportEmail}'),
+                    leading: const Icon(Icons.business_outlined),
+                    title: Text(s['aboutDeveloper']),
+                    subtitle: const Text('roidnet.com'),
+                    onTap: () => _open(AppConfig.roidnetUrl),
                   ),
                 ],
               ),

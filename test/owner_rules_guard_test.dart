@@ -42,12 +42,10 @@ void main() {
       contains('أنا قادم من تطبيق (عقود العمل الحر) وأرغب في الاستفسار '
           'عن خدمات تطوير التطبيقات مخصصة.'),
     );
+    // English/US UI: support message only, never selling development.
     final en = Uri.decodeComponent(AppConfig.getWhatsappUrl('en'));
-    expect(
-      en,
-      contains('I am coming from (Freelance Contract Kit) app and I want '
-          'to inquire about custom app development services.'),
-    );
+    expect(en, contains('I need help with the Freelance Contract Kit app.'));
+    expect(en.contains('development services'), isFalse);
   });
 
   test('native ads render the main asset in a real MediaView', () {

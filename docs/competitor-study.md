@@ -55,11 +55,11 @@ Arabic, offline, no account.
 
 ## Where rivals are genuinely ahead (honest gaps)
 
-- **E-signature and PDF export.** Agreely, Bonsai and the e-sign
-  platforms sign in-app and produce PDFs. This app shares clean text
-  and a signature block; signing happens wherever the user already
-  signs. This is the biggest functional gap and the first candidate
-  if the app grows.
+- **E-signature.** Agreely, Bonsai and the e-sign platforms sign
+  in-app. This app produces a clean formatted PDF with signature lines
+  (added 1.1.0, no watermark, free items included) and library clauses
+  can be inserted into a contract before signing; the signing itself
+  happens wherever the user already signs.
 - **Raw template count.** 50+ (Agreely) and 200+ (general legal)
   against our 27 freelance contracts. We answer with depth per item
   (63 explained clauses, 32 letters, Arabic), not count.
@@ -85,3 +85,19 @@ and RevenueCat matched, including the discount products
 - https://apps.apple.com/in/app/tenancy-nda-sign-contracts/id6755334320?platform=ipad
 - https://goshoal.com/tools/consultants/bonsai
 - https://bindlegal.com/resources/best-software/small-business-clm/
+
+## Value verdict (2026-12-18, before submission)
+
+Real value, approved to ship: 27 full contracts EN+AR, 63 clauses each
+explained in plain language, 32 client letters, free tools/checklist/
+ladder, offline, no account. Free slice is generous and honest
+(10/27 contracts, 27/63 clauses, 12/32 letters). At USD 19.99/year and
+USD 49.99 lifetime it is cheaper than the serious rivals above
+(USD 34.99-79.99/year, weekly traps) while covering the freelance
+paperwork plus the client conversation they ignore. Gaps closed in
+1.1.0 before submission: formatted PDF share/save (Arabic RTL, Latin
+digits, no watermark), inserting picked library clauses into a contract
+before the signature lines (locked clauses stay locked), letter
+fill-in, favorites list, saved profile auto-fill, duplicate saved
+contracts, letters search, Arabic bracket labels for empty fields, and
+contact by market (Arabic WhatsApp, English support email first).

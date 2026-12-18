@@ -17,8 +17,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final _controller = PageController();
   int _page = 0;
 
-  static const _scenes = [Scene.welcome1, Scene.welcome2, Scene.welcome3];
-  static const _tints = ['project', 'scope', 'relation'];
+  static const _scenes = [Scene.welcome1, Scene.welcome2, Scene.welcome3, Scene.contracts];
+  static const _tints = ['project', 'scope', 'relation', 'scope'];
 
   @override
   void dispose() {
@@ -33,6 +33,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       (s['onboardingTitle1'], s['onboardingBody1']),
       (s['onboardingTitle2'], s['onboardingBody2']),
       (s['onboardingTitle3'], s['onboardingBody3']),
+      (s['onboardingTitle4'], s['onboardingBody4']),
     ];
     final isLast = _page == pages.length - 1;
     return Scaffold(

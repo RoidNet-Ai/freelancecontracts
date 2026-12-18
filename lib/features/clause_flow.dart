@@ -86,7 +86,23 @@ class _ClauseFlowState extends State<ClauseFlow> {
     }
     return Scaffold(
       backgroundColor: Pal.paper,
-      appBar: AppBar(title: Text(c.title(isAr))),
+      appBar: AppBar(
+        title: Text(c.title(isAr)),
+        actions: [
+          IconButton(
+            tooltip: s['favorites'],
+            onPressed: () async {
+              await widget.store.toggleFavorite(c.id);
+              if (mounted) setState(() {});
+            },
+            icon: Icon(
+              widget.store.isFavorite(c.id)
+                  ? Icons.bookmark
+                  : Icons.bookmark_border,
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         bottom: false,
         child: Column(

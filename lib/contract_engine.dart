@@ -3,13 +3,51 @@ import 'models.dart';
 /// Replaces every {{placeholder}} in [body] with the value the user typed.
 /// A field left empty becomes a bracketed prompt rather than disappearing, so
 /// a half-filled contract still shows what is missing.
-String fillContract(String body, Map<String, String> values) {
+String fillContract(
+  String body,
+  Map<String, String> values, {
+  Map<String, String> emptyLabels = const {},
+}) {
   return body.replaceAllMapped(RegExp(r'\{\{(\w+)\}\}'), (match) {
     final key = match.group(1)!;
     final value = values[key]?.trim() ?? '';
-    if (value.isEmpty) return '[$key]';
+    if (value.isEmpty) return '[${emptyLabels[key] ?? key}]';
     return value;
   });
+}
+
+/// Adds the picked clauses to a filled contract, before the signature
+/// block when the wording has one, so the signatures cover them too.
+/// [clauses] are (title, wording) pairs already filled and already
+/// checked against the free/Pro gate by the caller.
+String insertClauses(
+  String body,
+  List<({String title, String text})> clauses, {
+  required String heading,
+}) {
+  if (clauses.isEmpty) return body;
+  final section = StringBuffer()
+    ..writeln(heading)
+    ..writeln();
+  for (var i = 0; i < clauses.length; i++) {
+    section
+      ..writeln('${i + 1}. ${clauses[i].title}')
+      ..writeln(clauses[i].text.trim())
+      ..writeln();
+  }
+  final markers = [
+    RegExp(r'^SIGNED\s*$', multiLine: true),
+    RegExp(r'^التوقيعات\s*$', multiLine: true),
+    RegExp(r'^Signed (by|for)\b', multiLine: true),
+    RegExp(r'^التوقيع:', multiLine: true),
+  ];
+  var cut = -1;
+  for (final marker in markers) {
+    final match = marker.firstMatch(body);
+    if (match != null && (cut < 0 || match.start < cut)) cut = match.start;
+  }
+  if (cut < 0) return '${body.trimRight()}\n\n$section';
+  return '${body.substring(0, cut).trimRight()}\n\n$section${body.substring(cut)}';
 }
 
 /// True when every placeholder that the body uses has a value. The builder

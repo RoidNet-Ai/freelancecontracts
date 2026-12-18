@@ -6,9 +6,8 @@ name: iOS build
 #     certificate ZJCMV85R8V (Muhammad, 2026-12-16): never create a
 #     certificate, never revoke one, no automatic/cloud signing.
 #   * AdMob ids are injected from repo secrets when the AdMob record
-#     exists (ADMOB_APP_ID_IOS + ADMOB_*_IOS units). Empty secrets mean
 #     ads stay off in Dart; no test ids are ever substituted.
-#   * Defaults match pubspec (1.0.1+2). This workflow only builds and
+#   * Defaults match pubspec (1.1.0+4). This workflow only builds and
 #     exports an .ipa artifact; it never submits for review.
 
 on:
@@ -17,11 +16,11 @@ on:
       build_name:
         description: 'CFBundleShortVersionString (App Store version)'
         required: false
-        default: '1.0.1'
+        default: '1.1.0'
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false
-        default: '2'
+        default: '4'
 
 permissions:
   contents: read
@@ -196,34 +195,18 @@ jobs:
           </dict></plist>
           PL
 
-      - name: Inject AdMob app id (empty until the record exists)
-        env:
-          ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
-        run: |
-          if [ -n "$ADMOB_APP_ID_IOS" ]; then sed -i '' "s|^ADMOB_APP_ID=.*|ADMOB_APP_ID=$ADMOB_APP_ID_IOS|" ios/Flutter/Release.xcconfig; fi
-          grep -c '^ADMOB_APP_ID=' ios/Flutter/Release.xcconfig
+      - name: Verify pinned AdMob app id
+        run: grep '^ADMOB_APP_ID=ca-app-pub-1953373847953177~3672414322$' ios/Flutter/Release.xcconfig
 
       - run: flutter pub get
 
       - name: Build iOS app (unsigned; Xcode archives and signs next)
         env:
           RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
-          ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
-          ADMOB_BANNER_IOS: ${{ secrets.ADMOB_BANNER_IOS }}
-          ADMOB_INTERSTITIAL_IOS: ${{ secrets.ADMOB_INTERSTITIAL_IOS }}
-          ADMOB_APPOPEN_IOS: ${{ secrets.ADMOB_APPOPEN_IOS }}
-          ADMOB_NATIVE_IOS: ${{ secrets.ADMOB_NATIVE_IOS }}
-          ADMOB_REWARDED_IOS: ${{ secrets.ADMOB_REWARDED_IOS }}
         run: |
           flutter build ios --release --no-codesign \
             --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER" \
-            --dart-define=RC_IOS_KEY="$RC_IOS_KEY" \
-            --dart-define=ADMOB_APP_ID_IOS="$ADMOB_APP_ID_IOS" \
-            --dart-define=ADMOB_BANNER_IOS="$ADMOB_BANNER_IOS" \
-            --dart-define=ADMOB_INTERSTITIAL_IOS="$ADMOB_INTERSTITIAL_IOS" \
-            --dart-define=ADMOB_APPOPEN_IOS="$ADMOB_APPOPEN_IOS" \
-            --dart-define=ADMOB_NATIVE_IOS="$ADMOB_NATIVE_IOS" \
-            --dart-define=ADMOB_REWARDED_IOS="$ADMOB_REWARDED_IOS"
+            --dart-define=RC_IOS_KEY="$RC_IOS_KEY"
           # Pin the exact version strings the archive stamps into
           # Info.plist ($(FLUTTER_BUILD_NAME) / $(FLUTTER_BUILD_NUMBER)).
           sed -i '' "s|^FLUTTER_BUILD_NAME=.*|FLUTTER_BUILD_NAME=$BUILD_NAME|" ios/Flutter/Generated.xcconfig
@@ -232,21 +215,21 @@ jobs:
 
       - name: Archive with pinned manual signing
         run: |
-          xcodebuild \
-            -workspace ios/Runner.xcworkspace \
-            -scheme Runner \
-            -configuration Release \
-            -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+          xcodebuild
+            -workspace ios/Runner.xcworkspace
+            -scheme Runner
+            -configuration Release
+            -sdk iphoneos
+            -destination 'generic/platform=iOS'
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive"
             archive
 
       - name: Export IPA
         run: |
           mkdir -p build/ios/ipa
-          xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
-            -exportPath build/ios/ipa \
+          xcodebuild -exportArchive
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive"
+            -exportPath build/ios/ipa
             -exportOptionsPlist ExportOptions.plist
           ls -la build/ios/ipa
 
@@ -264,7 +247,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "$BUNDLE_ID"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "$BUILD_NAME"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "$BUILD_NUMBER"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")" = "ca-app-pub-1953373847953177~5811001237"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")" = "ca-app-pub-1953373847953177~3672414322"
           codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|Identifier' || true
           COUNT=$(strings "$APP/Frameworks/App.framework/App" | grep -c 'appl_' || true)
           echo "appl_ occurrences in App binary: $COUNT"

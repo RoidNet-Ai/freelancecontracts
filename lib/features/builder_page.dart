@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../content/clauses.dart';
 import '../contract_engine.dart';
+import '../core/access.dart';
 import '../core/app_config.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
 import '../widgets/art.dart';
+import 'clause_picker_page.dart';
 import 'preview_page.dart';
 
 /// The form that turns a template into a contract. Only the fields the chosen
@@ -25,12 +28,16 @@ class BuilderPage extends StatefulWidget {
 class _BuilderPageState extends State<BuilderPage> {
   late final List<String> _keys = widget.template.placeholders;
   final Map<String, TextEditingController> _controllers = {};
+  Set<String> _clauseIds = {};
 
   @override
   void initState() {
     super.initState();
+    // Saved profile details fill the form automatically; the user can
+    // still change every box for this one contract.
+    final profile = widget.store.profile;
     for (final key in _keys) {
-      _controllers[key] = TextEditingController();
+      _controllers[key] = TextEditingController(text: profile[key] ?? '');
     }
   }
 
@@ -51,7 +58,26 @@ class _BuilderPageState extends State<BuilderPage> {
       toast(context, s['emptyContract']);
       return;
     }
-    final filled = fillContract(widget.template.body(s.isAr), _values);
+    final labels = {
+      for (final key in _keys) key: s[fieldSpec(key).labelKey],
+    };
+    var filled = fillContract(
+      widget.template.body(s.isAr),
+      _values,
+      emptyLabels: labels,
+    );
+    // Only clauses the user may open are added (free, rewarded or Pro);
+    // a locked clause picked earlier can never slip in. Fail-closed.
+    final picked = clauses
+        .where((c) =>
+            _clauseIds.contains(c.id) &&
+            !Access.clauseLocked(widget.store, c.id))
+        .map((c) => (
+              title: c.title(s.isAr),
+              text: fillContract(c.text(s.isAr), _values, emptyLabels: labels),
+            ))
+        .toList();
+    filled = insertClauses(filled, picked, heading: s['extraClausesHeading']);
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => PreviewPage(
@@ -109,6 +135,51 @@ class _BuilderPageState extends State<BuilderPage> {
             const SizedBox(height: 14),
           ],
           const SizedBox(height: 4),
+          OutlinedButton.icon(
+            onPressed: () async {
+              final picked = await Navigator.of(context).push<Set<String>>(
+                MaterialPageRoute(
+                  builder: (_) => ClausePickerPage(
+                    store: widget.store,
+                    selected: _clauseIds,
+                  ),
+                ),
+              );
+              if (picked != null && mounted) {
+                setState(() => _clauseIds = picked);
+              }
+            },
+            icon: const Icon(Icons.rule_folder_outlined, size: 20),
+            label: Text(
+              _clauseIds.isEmpty
+                  ? s['addClauses']
+                  : '${s['addClauses']} (${_clauseIds.length})',
+            ),
+          ),
+          if (_clauseIds.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              s['selectedClauses'],
+              style: theme.textTheme.labelLarge
+                  ?.copyWith(color: AppConfig.seed),
+            ),
+            const SizedBox(height: 6),
+            for (final clause
+                in clauses.where((c) => _clauseIds.contains(c.id)))
+              Row(
+                children: [
+                  const Icon(Icons.check_circle_outline, size: 18),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(clause.title(s.isAr))),
+                  TextButton(
+                    onPressed: () =>
+                        setState(() => _clauseIds.remove(clause.id)),
+                    child: Text(s['removeClause']),
+                  ),
+                ],
+              ),
+          ],
+          const SizedBox(height: 14),
           FilledButton.icon(
             onPressed: _build,
             icon: const Icon(Icons.visibility_outlined, size: 20),

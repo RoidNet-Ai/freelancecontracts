@@ -89,6 +89,24 @@ class Store {
 
   bool isFavorite(String id) => favorites.contains(id);
 
+  /// The freelancer's own saved details (name, usual terms), used to
+  /// pre-fill the contract form and letters. On this device only.
+  Map<String, String> get profile {
+    final raw = _prefs.getString('profile');
+    if (raw == null || raw.isEmpty) return const {};
+    try {
+      final map = jsonDecode(raw) as Map<String, dynamic>;
+      return {for (final e in map.entries) e.key: '${e.value}'};
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  Future<void> setProfile(Map<String, String> values) =>
+      _prefs.setString('profile', jsonEncode(values));
+
+  Future<void> clearProfile() => _prefs.remove('profile');
+
   Set<String> get checked => (_prefs.getStringList('checked') ?? const <String>[]).toSet();
   Future<void> toggleChecked(String id) async {
     final set = checked;

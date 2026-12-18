@@ -2,7 +2,7 @@
 
 Content: 27 contract templates, 63 clauses, 32 client letters, 4 calculators,
 10-step late-payment ladder, 32-point checklist, EN+AR, offline, no account.
-Free slice: 3 contracts, 6 clauses, 4 letters. Pro opens everything and
+Free slice: 10 contracts, 27 clauses, 12 letters (35% per section). Tools/checklist/ladder free for everyone. Pro opens everything and
 removes ads. No AI generation, no e-signature, no PDF signing service — so
 pricing must sit clearly below AI/legal-document suites.
 

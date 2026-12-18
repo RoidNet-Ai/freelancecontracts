@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../core/ads/interstitial.dart';
+import '../core/pdf_export.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
@@ -91,6 +92,62 @@ class PreviewPage extends StatelessWidget {
                         height: 1.75,
                         color: const Color(0xFF23221F),
                       ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () async {
+                        try {
+                          await shareContractPdf(
+                            title: template.title(s.isAr),
+                            body: body,
+                            isAr: s.isAr,
+                            signFreelancer: s['signFreelancer'],
+                            signClient: s['signClient'],
+                          );
+                        } catch (_) {
+                          if (!context.mounted) return;
+                          toast(context, s['pdfFailed']);
+                        }
+                      },
+                      icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                      label: Text(s['sharePdf']),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () async {
+                        try {
+                          final name = await saveContractPdf(
+                            title: template.title(s.isAr),
+                            body: body,
+                            isAr: s.isAr,
+                            signFreelancer: s['signFreelancer'],
+                            signClient: s['signClient'],
+                          );
+                          if (!context.mounted) return;
+                          toast(
+                            context,
+                            s['pdfSaved'].replaceAll('{name}', name),
+                          );
+                        } catch (_) {
+                          if (!context.mounted) return;
+                          toast(context, s['pdfFailed']);
+                        }
+                      },
+                      icon: const Icon(Icons.save_alt_outlined, size: 18),
+                      label: Text(s['savePdf']),
                     ),
                   ),
                 ],
