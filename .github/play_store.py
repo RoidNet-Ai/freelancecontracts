@@ -55,7 +55,7 @@ for code in ('en-US', 'ar'):
     r = s.put(f'{B}/edits/{eid}/listings/{code}', json=body)
     print('LOCALE', code, r.status_code, r.text[:400] if not r.ok else 'ACCEPTED')
     ok = ok and r.ok
-    jobs = [('icon', [f'{M}/images/icon.png']),
+    jobs = [] if MODE == 'listings' else [('icon', [f'{M}/images/icon.png']),
             ('featureGraphic', [f'{M}/images/featureGraphic.png']),
             ('phoneScreenshots',
              sorted(glob.glob(f'{M}/images/phoneScreenshots/*.png'))[:8])]
