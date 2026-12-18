@@ -364,8 +364,11 @@ def main():
                 print(' ', pid, 'prices created', ok, '/', len(targets))
         # App Review screenshot (required to leave MISSING_METADATA).
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot")
-        if s >= 300 or not d.get('data'):
-            upload_review_screenshot(sub['id'], pid)
+        # Always replace with the current Pro frame (designed/10).
+        if d.get('data'):
+            sd, _ = call('DELETE', f"/v1/subscriptionAppStoreReviewScreenshots/{d['data']['id']}")
+            print(' ', pid, 'review screenshot delete ->', sd)
+        upload_review_screenshot(sub['id'], pid)
     def ensure_iap(pid, idx):
         if pid not in iaps:
             print(pid, 'still missing, skip'); return
@@ -422,8 +425,10 @@ def main():
             print(' ', pid, 'set availability', len(territories), '->', s)
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/appStoreReviewScreenshot")
         print(' ', pid, 'REVIEWSCREENSHOT', s, (d.get('data') or {}).get('id'))
-        if s >= 300 or not d.get('data'):
-            upload_iap_review_screenshot(iap['id'], pid)
+        if d.get('data'):
+            sd, _ = call('DELETE', f"/v1/inAppPurchaseAppStoreReviewScreenshots/{d['data']['id']}")
+            print(' ', pid, 'iap review screenshot delete ->', sd)
+        upload_iap_review_screenshot(iap['id'], pid)
 
     # Group localizations for all locales (name Pro).
     have_gloc = {l['attributes']['locale'] for l in
