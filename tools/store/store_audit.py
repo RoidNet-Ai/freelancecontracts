@@ -106,9 +106,9 @@ def play_apply(H, B, eid):
             continue
         body = {"packageName": PKG, "productId": pid,
                 "listings": [{"languageCode": "en-US", "title": NAMES[pid][0],
-                              "benefits": [NAMES[pid][1]]},
+                              "benefits": ["All contracts, clauses and letters"]},
                              {"languageCode": "ar", "title": "برو سنوي",
-                              "benefits": ["كل العقود والبنود والرسائل والأدوات لسنة واحدة."]}],
+                              "benefits": ["كل العقود والبنود والرسائل"]}],
                 "basePlans": [{"basePlanId": base, "state": "DRAFT",
                                "autoRenewingBasePlanType": {"billingPeriodDuration": "P1Y"},
                                "regionalConfigs": [{"regionCode": "US",
@@ -451,7 +451,7 @@ def asc_finish(H, B, aid):
                 "profanityOrCrudeHumor", "sexualContentGraphicAndNudity",
                 "sexualContentOrNudity", "violenceCartoonOrFantasy", "violenceRealistic",
                 "violenceRealisticProlongedGraphicOrSadistic", "gunsOrOtherWeapons"]}
-            attrs.update({"ageAssurance": False, "datingAndRelationships": "NONE",
+            attrs.update({"ageAssurance": False, "datingAndRelationships": False,
                           "gambling": False, "unrestrictedWebAccess": False,
                           "ageRatingOverride": "NONE", "kidsAgeBand": None,
                           "advertising": True, "healthOrWellnessTopics": False,
@@ -591,8 +591,13 @@ def asc_finish(H, B, aid):
             if nprices == 0 and suf in USD:
                 pp = requests.get(f"{B}/v1/subscriptions/{sid}/pricePoints", headers=H,
                                   params={"filter[territory]": "USA", "limit": 200}, timeout=60)
-                point = next((p["id"] for p in pp.json().get("data", [])
-                              if p["attributes"].get("customerPrice") == USD[suf]), None) if pp.status_code == 200 else None
+                cands = [p for p in pp.json().get("data", [])
+                         if p["attributes"].get("customerPrice") == USD[suf]] if pp.status_code == 200 else []
+                log("ASC_SUB_PRICE_CANDS", pid=pid,
+                    cands=[c["attributes"] for c in cands][:5])
+                chosen = next((c for c in cands
+                               if c["attributes"].get("planType") in (None, "UPFRONT")), None)
+                point = chosen["id"] if chosen else None
                 log("ASC_SUB_PRICE_POINT", pid=pid, usd=USD[suf], found=bool(point))
                 if point:
                     body = {"data": {"type": "subscriptionPrices",
@@ -738,7 +743,7 @@ def rc_apply(call, list_all, pid, apps):
         ent = write("create entitlement", f"/projects/{pid}/entitlements",
                     {"lookup_key": "pro", "display_name": "Pro"})
     if ent.get("id"):
-        attached = {p["id"] for p in list_all(f"/projects/{pid}/entitlements/{ent['id']}/products")}
+        attached = {(p.get("id") or p.get("product_id")) for p in list_all(f"/projects/{pid}/entitlements/{ent['id']}/products")}
         missing = [v["id"] for v in created.values() if v.get("id") and v["id"] not in attached]
         if missing:
             write("attach entitlement products",
@@ -767,7 +772,7 @@ def rc_apply(call, list_all, pid, apps):
                             {"lookup_key": lookup_key, "display_name": suf})
             if not pkg.get("id"):
                 continue
-            attached = {p["id"] for p in list_all(f"/projects/{pid}/packages/{pkg['id']}/products")}
+            attached = {(p.get("id") or p.get("product_id")) for p in list_all(f"/projects/{pid}/packages/{pkg['id']}/products")}
             want = [created[(a["id"], suf)]["id"] for a in (play, ios)
                     if a.get("id") and created.get((a["id"], suf), {}).get("id")]
             missing = [w for w in want if w not in attached]
