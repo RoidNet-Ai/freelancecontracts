@@ -223,8 +223,8 @@ class _PaywallPageState extends State<PaywallPage> {
             onPressed: _restore,
             child: Text(s['paywallRestore']),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
             children: [
               TextButton(
                 onPressed: () => launchUrl(

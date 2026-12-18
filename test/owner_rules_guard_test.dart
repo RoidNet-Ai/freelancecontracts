@@ -65,7 +65,8 @@ void main() {
   test('slim bottom bar, banner above it, collapsing when unfilled', () {
     final shell = read('lib/features/shell.dart');
     expect(shell, contains('height: 60'));
-    expect(shell.indexOf('BannerAdBar'), lessThan(shell.indexOf('NavigationBar')));
+    expect(shell.indexOf('const BannerAdBar()'),
+        lessThan(shell.indexOf('NavigationBar(')));
     final banner = read('lib/core/ads/banner_ad_bar.dart');
     expect(banner, contains('SizedBox.shrink()'));
   });
