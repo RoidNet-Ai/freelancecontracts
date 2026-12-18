@@ -119,7 +119,9 @@ class _PaywallPageState extends State<PaywallPage> {
       (Icons.description_outlined, s['homeTemplates'], '${templates.length}'),
       (Icons.rule_folder_outlined, s['homeClauses'], '${clauses.length}'),
       (Icons.mail_outline, s['homeLetters'], '${letters.length}'),
-      (Icons.calculate_outlined, s['homeTools'], '4'),
+      // The tools are free for everyone, and the line under this list says so.
+      // A count in the paid column put them inside what Pro sells.
+      (Icons.calculate_outlined, s['homeTools'], s['free']),
     ];
     return Scaffold(
       appBar: AppBar(
