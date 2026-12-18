@@ -136,6 +136,10 @@ def main():
                          {"data": {"type": "builds", "id": best["id"]}})
             print("ATTACH_BUILD", best["id"],
                   best["attributes"].get("version"), st)
+            st, _ = call("PATCH", f"/v1/builds/{best['id']}", {"data": {
+                "type": "builds", "id": best["id"],
+                "attributes": {"usesNonExemptEncryption": False}}})
+            print("BUILD_ENCRYPTION_FALSE", st)
     _, bd = call("GET", f"/v1/appStoreVersions/{ver['id']}/build")
     bdata = bd.get("data") or {}
     battrs = bdata.get("attributes") or {}
