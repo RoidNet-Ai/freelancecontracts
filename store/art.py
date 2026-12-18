@@ -45,7 +45,7 @@ from sheet import gates as G  # noqa: E402
 # Play takes eight screenshots and Apple ten. The two dropped for Play are
 # the frames whose message another frame already makes; the App Store set
 # above is unchanged, so it still carries them.
-PLAY_SKIP = ('03-flow-wording', '09-calculator')
+PLAY_SKIP = ('07-checklist', '08-tools')
 
 
 _BRAND = None

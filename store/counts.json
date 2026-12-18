@@ -3,5 +3,11 @@
   "clauses": "63",
   "letters": "32",
   "checks": "32",
-  "steps": "10"
+  "steps": "10",
+  "freecontracts": "10",
+  "freeclauses": "27",
+  "freeletters": "12",
+  "procontracts": "17",
+  "proclauses": "36",
+  "proletters": "20"
 }

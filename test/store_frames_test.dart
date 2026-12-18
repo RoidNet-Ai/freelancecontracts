@@ -29,6 +29,9 @@ import 'package:freelancecontracts/main.dart';
 import 'package:freelancecontracts/content/clauses.dart';
 import 'package:freelancecontracts/content/letters.dart';
 import 'package:freelancecontracts/features/clause_flow.dart';
+import 'package:freelancecontracts/features/clause_picker_page.dart';
+import 'package:freelancecontracts/features/preview_page.dart';
+import 'package:freelancecontracts/contract_engine.dart';
 
 Future<void> _fonts() async {
   final root = Platform.environment['FLUTTER_ROOT'];
@@ -90,6 +93,40 @@ Package _framePackage(String identifier, String price) => Package.fromJson({
   'presentedOfferingContext': {'offeringIdentifier': 'default'},
 });
 
+
+/// A plausible value for every placeholder the wording uses, in both
+/// languages, so a captured contract reads like one somebody filled in
+/// rather than a form with brackets in it.
+String _sample(String key, String lang) {
+  const en = <String, String>{
+    'client': 'Northwind Studio',
+    'deposit': 'A deposit of 50% is due before work starts.',
+    'fee': '2,400 USD',
+    'freelancer': 'Sara Haddad',
+    'jurisdiction': 'the courts of Dubai, UAE',
+    'notes': 'Either party may end this agreement with 14 days written notice.',
+    'project': 'Brand refresh',
+    'revisions': 'two rounds of revisions',
+    'scope': 'Logo, colour system and a one-page usage guide',
+    'start': '12 January 2027',
+    'terms': 'within 14 days of the invoice date',
+  };
+  const ar = <String, String>{
+    'client': 'استوديو نورث ويند',
+    'deposit': 'دفعة مقدمة 50% قبل بدء العمل.',
+    'fee': '2,400 دولار',
+    'freelancer': 'سارة حداد',
+    'jurisdiction': 'محاكم دبي، الإمارات',
+    'notes': 'يحق لأي طرف إنهاء الاتفاق بإشعار خطي قبل 14 يوماً.',
+    'project': 'تجديد الهوية',
+    'revisions': 'جولتا تعديل',
+    'scope': 'شعار ونظام ألوان ودليل استخدام من صفحة واحدة',
+    'start': '12 يناير 2027',
+    'terms': 'خلال 14 يوماً من تاريخ الفاتورة',
+  };
+  final values = lang == 'ar' ? ar : en;
+  return values[key] ?? (lang == 'ar' ? 'حسب الاتفاق' : 'as agreed');
+}
 
 void main() {
   testWidgets('store frames', (tester) async {
@@ -188,6 +225,26 @@ void main() {
         width: 440,
         height: 956,
         child: ClauseFlow(clause: clauses.first, store: store),
+      ),
+    );
+    // 12 the finished contract, with the PDF export the buyer takes away.
+    final previewValues = <String, String>{
+      for (final key in template.placeholders) key: _sample(key, lang),
+    };
+    await shot(
+      '12-preview',
+      PreviewPage(
+        template: template,
+        body: fillContract(template.body(lang == 'ar'), previewValues),
+        store: store,
+      ),
+    );
+    // 13 adding clauses into the contract being built.
+    await shot(
+      '13-clause-picker',
+      ClausePickerPage(
+        store: store,
+        selected: {clauses[0].id, clauses[2].id, clauses[4].id},
       ),
     );
     await shot(
