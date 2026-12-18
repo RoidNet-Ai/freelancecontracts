@@ -197,17 +197,14 @@ log("REWARDED_ENTRY_HOME", bool(find(nodes, "Watch a short ad")))
 if not find(nodes, "of 27 free"):
     fails.append("home-free-count")
 
-# Free contract opens: tap list tiles (title
-subtitle semantics) until
+# Free contract opens: tap list tiles until
 # one opens without the locked box; locked tiles carry a PRO badge.
 def tile_nodes(nodes):
     out = []
     for n in nodes:
         txt = n["text"] or n["desc"]
-        if "
-" in txt and 350 < n["cy"] < 1600 and "Tab " not in txt \
-                and "free" not in txt.split("
-")[0] and len(txt) > 25:
+        if "\n" in txt and 350 < n["cy"] < 1600 and "Tab " not in txt \
+                and "free" not in txt.split("\n")[0] and len(txt) > 25:
             out.append(n)
     return out
 
