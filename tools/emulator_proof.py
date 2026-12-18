@@ -270,7 +270,16 @@ else:
     back_to_home()
 
 # Build a contract with an added clause, then save a real PDF.
-back_to_home()
+# Relaunch to a known home state (discount/interstitial can leave the
+# stack anywhere); dismiss an app-open ad if it appears.
+adb("shell", "am", "force-stop", PKG)
+time.sleep(2)
+adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+nodes = wait_for("Favorites", 60)
+if not find(nodes, "Favorites"):
+    back()
+    nodes = wait_for("Favorites", 45)
+log("RELAUNCH_HOME", bool(find(nodes, "Favorites")))
 nodes = dump()
 tab_nodes = [n for n in nodes if "Contracts" in (n["text"] + n["desc"])]
 if tab_nodes:
