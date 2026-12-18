@@ -37,7 +37,25 @@ def play():
     for name, path in [("subscriptions", "/subscriptions"), ("inappproducts", "/inappproducts"),
                        ("onetimeproducts", "/oneTimeProducts")]:
         r = requests.get(B + path, headers=H, timeout=60)
-        log("PLAY_" + name.upper(), status=r.status_code, body=r.text[:2500])
+        log("PLAY_" + name.upper(), status=r.status_code, body=r.text[:1200])
+        if r.status_code == 200 and name == "subscriptions":
+            for s in r.json().get("subscriptions", []):
+                for bp in s.get("basePlans", []):
+                    us = next((c for c in bp.get("regionalConfigs", []) if c.get("regionCode") == "US"), {})
+                    log("PLAY_SUB_SUMMARY", pid=s.get("productId"), basePlan=bp.get("basePlanId"),
+                        state=bp.get("state"), us_price=us.get("price"),
+                        regions=len(bp.get("regionalConfigs", [])),
+                        listings=[l.get("languageCode") for l in s.get("listings", [])])
+        if r.status_code == 200 and name == "onetimeproducts":
+            for s in r.json().get("oneTimeProducts", []):
+                for po in s.get("purchaseOptions", []):
+                    us = next((c for c in po.get("regionalPricingAndAvailabilityConfigs", [])
+                               if c.get("regionCode") == "US"), {})
+                    log("PLAY_ONETIME_SUMMARY", pid=s.get("productId"),
+                        option=po.get("purchaseOptionId"), state=po.get("state"),
+                        us_price=us.get("price"), us_avail=us.get("availability"),
+                        regions=len(po.get("regionalPricingAndAvailabilityConfigs", [])),
+                        listings=[l.get("languageCode") for l in s.get("listings", [])])
     r = requests.post(B + "/edits", headers=H, json={}, timeout=60)
     log("PLAY_EDIT_INSERT", status=r.status_code, body=r.text[:300])
     if r.status_code not in (200, 201):
@@ -55,7 +73,7 @@ def play():
                     counts = {}
                     for typ in ["icon", "featureGraphic", "phoneScreenshots",
                                 "sevenInchScreenshots", "tenInchScreenshots"]:
-                        rr = requests.get(f"{B}/edits/{eid}/listings/{lang}/images/{typ}",
+                        rr = requests.get(f"{B}/edits/{eid}/listings/{lang}/{typ}",
                                           headers=H, timeout=60)
                         counts[typ] = (len(rr.json().get("images", []))
                                        if rr.status_code == 200 else f"HTTP{rr.status_code}")
@@ -109,20 +127,34 @@ def play_apply(H, B, eid):
             r = requests.post(f"{B}/subscriptions/{pid}/basePlans/{base}:activate",
                               headers=H, json={}, timeout=60)
             log("PLAY_SUB_ACTIVATE", pid=pid, status=r.status_code, body=r.text[:400])
-    # One-time products (lifetime + discount) via legacy inappproducts.
+    # One-time products (lifetime + discount) via oneTimeProducts API.
     for pid in ["pro_lifetime", "pro_lifetime_discount"]:
-        r = requests.get(f"{B}/inappproducts/{pid}", headers=H, timeout=60)
-        log("PLAY_IAP_GET", pid=pid, status=r.status_code)
+        r = requests.get(f"{B}/oneTimeProducts/{pid}", headers=H, timeout=60)
+        log("PLAY_ONETIME_GET", pid=pid, status=r.status_code)
         if r.status_code == 200:
             continue
-        body = {"packageName": PKG, "sku": pid, "status": "active",
-                "purchaseType": "managedUser",
-                "defaultPrice": {"currency": "USD", "priceMicros": str(PRICES[pid])},
-                "listings": {"en-US": {"title": NAMES[pid][0], "description": NAMES[pid][1]},
-                             "ar": {"title": "برو مدى الحياة",
-                                    "description": "كل العقود والبنود والرسائل والأدوات بدفعة واحدة."}}}
-        r = requests.post(f"{B}/inappproducts", headers=H, json=body, timeout=60)
-        log("PLAY_IAP_CREATE", pid=pid, status=r.status_code, body=r.text[:600])
+        usd = {"currencyCode": "USD", "units": str(PRICES[pid] // 1000000),
+               "nanos": (PRICES[pid] % 1000000) * 1000}
+        body = {"packageName": PKG, "productId": pid,
+                "listings": [{"languageCode": "en-US", "title": NAMES[pid][0],
+                              "description": NAMES[pid][1]},
+                             {"languageCode": "ar", "title": "برو مدى الحياة",
+                              "description": "كل العقود والبنود والرسائل والأدوات بدفعة واحدة."}],
+                "purchaseOptions": [{"purchaseOptionId": "lifetime", "state": "DRAFT",
+                                     "buyOption": {"legacyCompatible": True,
+                                                   "multiQuantityEnabled": False},
+                                     "regionalPricingAndAvailabilityConfigs": [
+                                         {"regionCode": "US", "price": usd,
+                                          "availability": "AVAILABLE"}],
+                                     "otherRegionsConfig": {"usdPrice": usd,
+                                                            "availability": "AVAILABLE"}}]}
+        r = requests.post(f"{B}/oneTimeProducts", params={"productId": pid},
+                          headers=H, json=body, timeout=60)
+        log("PLAY_ONETIME_CREATE", pid=pid, status=r.status_code, body=r.text[:800])
+        if r.status_code in (200, 201):
+            r = requests.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions/lifetime:activate",
+                              headers=H, json={}, timeout=60)
+            log("PLAY_ONETIME_ACTIVATE", pid=pid, status=r.status_code, body=r.text[:500])
     # Listings text from repo fastlane metadata + details contact.
     for lang, folder in [("en-US", "en-US"), ("ar", "ar")]:
         def read(name):
@@ -147,7 +179,7 @@ def play_apply(H, B, eid):
                       headers=H, json={}, timeout=60)
     log("PLAY_EDIT_COMMIT_NOT_SENT", status=r.status_code, body=r.text[:600])
     # Read back products.
-    for path in ["/subscriptions", "/inappproducts"]:
+    for path in ["/subscriptions", "/oneTimeProducts"]:
         r = requests.get(B + path, headers=H, timeout=60)
         log("PLAY_READBACK" + path.upper(), status=r.status_code, body=r.text[:2500])
 
@@ -282,7 +314,24 @@ def asc_apply(H, B, aid):
         if notes:
             rr = requests.get(f"{B}/v1/appStoreVersions/{vid}/appStoreReviewDetail",
                               headers=H, timeout=60)
-            if rr.status_code == 200 and rr.json().get("data"):
+            if rr.status_code == 200 and not rr.json().get("data"):
+                body = {"data": {"type": "appStoreReviewDetails",
+                                 "attributes": {"notes": notes[:4000],
+                                                "contactFirstName": "Muhammad",
+                                                "contactLastName": "RoidNet",
+                                                "contactEmail": "info@roidnet.com",
+                                                "contactPhone": "+905510185488",
+                                                "demoAccountRequired": False},
+                                 "relationships": {"appStoreVersion": {
+                                     "data": {"type": "appStoreVersions", "id": vid}}}}}
+                rr = requests.post(f"{B}/v1/appStoreReviewDetails", headers=H, json=body, timeout=60)
+                log("ASC_REVIEW_DETAIL_CREATE", status=rr.status_code, body=rr.text[:600])
+                rr = requests.get(f"{B}/v1/appStoreVersions/{vid}/appStoreReviewDetail",
+                                  headers=H, timeout=60)
+                log("ASC_REVIEW_NOTES_READBACK", status=rr.status_code,
+                    notes_len=len((rr.json().get("data", {}).get("attributes", {})
+                                   .get("notes") or "")) if rr.status_code == 200 and rr.json().get("data") else None)
+            elif rr.status_code == 200 and rr.json().get("data"):
                 rid = rr.json()["data"]["id"]
                 cur = rr.json()["data"].get("attributes", {})
                 attrs = {k: cur.get(k) for k in
@@ -394,8 +443,11 @@ def asc_finish(H, B, aid):
             if "app-terms.html" not in desc:
                 desc = (desc.rstrip() + "\n\nTerms of Use (EULA): https://roidnet.com/links/app-terms.html"
                         "\nPrivacy Policy: https://roidnet.com/links/app-privacy.html")
+            promo = a.get("promotionalText") or ""
+            promo = promo.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
             patch = {"supportUrl": "https://roidnet.com/",
                      "marketingUrl": "https://roidnet.com/",
+                     "promotionalText": promo[:170] or None,
                      "description": desc[:4000]}
             rrr = requests.patch(f"{B}/v1/appStoreVersionLocalizations/{loc['id']}", headers=H,
                                  json={"data": {"type": "appStoreVersionLocalizations",
@@ -427,6 +479,12 @@ def asc_finish(H, B, aid):
         suf = pid.rsplit(".", 1)[-1]
         rr = requests.get(f"{B}/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations", headers=H, timeout=60)
         have = {l["attributes"]["locale"] for l in rr.json().get("data", [])} if rr.status_code == 200 else set()
+        for l in (rr.json().get("data", []) if rr.status_code == 200 else []):
+            if "question" in (l["attributes"].get("description") or ""):
+                rrr = requests.patch(f"{B}/v1/inAppPurchaseLocalizations/{l['id']}", headers=H,
+                    json={"data": {"type": "inAppPurchaseLocalizations", "id": l["id"],
+                                   "attributes": {"description": LOCS[l["attributes"]["locale"]][1]}}}, timeout=60)
+                log("ASC_IAP_LOC_FIX", status=rrr.status_code)
         for locale, (name, desc) in LOCS.items():
             if locale in have: continue
             nm = "Pro Lifetime" if locale == "en-US" else name
@@ -473,6 +531,12 @@ def asc_finish(H, B, aid):
             suf = pid.rsplit(".", 1)[-1]
             rrr = requests.get(f"{B}/v1/subscriptions/{sid}/subscriptionLocalizations", headers=H, timeout=60)
             have = {l["attributes"]["locale"] for l in rrr.json().get("data", [])} if rrr.status_code == 200 else set()
+            for l in (rrr.json().get("data", []) if rrr.status_code == 200 else []):
+                if "question" in (l["attributes"].get("description") or "") or "ads" in (l["attributes"].get("description") or ""):
+                    r4 = requests.patch(f"{B}/v1/subscriptionLocalizations/{l['id']}", headers=H,
+                        json={"data": {"type": "subscriptionLocalizations", "id": l["id"],
+                                       "attributes": {"description": LOCS[l["attributes"]["locale"]][1]}}}, timeout=60)
+                    log("ASC_SUB_LOC_FIX", pid=pid, status=r4.status_code, body=r4.text[:300])
             for locale, (name, desc) in LOCS.items():
                 if locale in have: continue
                 body = {"data": {"type": "subscriptionLocalizations",
