@@ -18,6 +18,19 @@ class IapConfig {
 
   static const List<String> productIds = [yearly, lifetime];
 
+  /// The downsell shown when the first paywall is closed. These are real
+  /// store products with their own prices, matched in Play, App Store
+  /// Connect and RevenueCat (offering [discountOfferingId]); until they
+  /// exist in the stores the discount page says so instead of inventing
+  /// a price.
+  static const String yearlyDiscount = 'pro_yearly_discount';
+  static const String lifetimeDiscount = 'pro_lifetime_discount';
+  static const String discountOfferingId = 'discount';
+  static const List<String> discountProductIds = [
+    yearlyDiscount,
+    lifetimeDiscount,
+  ];
+
   /// This app's own RevenueCat project (RoidNet, read 2026-12-17). A public
   /// SDK key is made to ship inside the app: it can only read this project's
   /// offerings, never the account. A build needs no extra input, and an empty

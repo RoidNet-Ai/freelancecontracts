@@ -4,6 +4,7 @@ import '../content/templates.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
+import '../widgets.dart';
 import '../widgets/art.dart';
 import 'preview_page.dart';
 
@@ -20,11 +21,73 @@ class _SavedPageState extends State<SavedPage> {
   ContractTemplate _template(String id) =>
       templates.firstWhere((t) => t.id == id, orElse: () => templates.first);
 
+  Future<void> _edit(SavedContract item) async {
+    final titleController = TextEditingController(text: item.title);
+    final bodyController = TextEditingController(text: item.body);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(s['editSavedTitle']),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(s['savedTitleLabel']),
+                const SizedBox(height: 6),
+                TextField(controller: titleController),
+                const SizedBox(height: 14),
+                Text(s['savedBodyLabel']),
+                const SizedBox(height: 6),
+                TextField(
+                  controller: bodyController,
+                  minLines: 6,
+                  maxLines: 14,
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(s['cancel']),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(s['save']),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) {
+      await widget.store.updateContract(
+        SavedContract(
+          id: item.id,
+          templateId: item.templateId,
+          title: titleController.text.trim().isEmpty
+              ? item.title
+              : titleController.text.trim(),
+          body: bodyController.text,
+          savedAt: item.savedAt,
+        ),
+      );
+      if (mounted) setState(() {});
+    }
+    titleController.dispose();
+    bodyController.dispose();
+  }
+
   Future<void> _delete(SavedContract item) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(s['deleteSaved']),
+        content: Text(
+          s['deleteSavedBody'].replaceAll('{title}', item.title),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -87,6 +150,8 @@ class _SavedPageState extends State<SavedPage> {
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 26),
               children: [
                 const SceneArt(Scene.saved, height: 148),
+                const SizedBox(height: 14),
+                NoteBox(s['savedExplain'], icon: Icons.info_outline),
                 const SizedBox(height: 18),
                 for (final item in saved) ...[
                   Card(
@@ -110,11 +175,23 @@ class _SavedPageState extends State<SavedPage> {
                         '${item.savedAt.month.toString().padLeft(2, '0')}-'
                         '${item.savedAt.day.toString().padLeft(2, '0')}',
                       ),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.delete_outline, size: 20),
-                        onPressed: () => _delete(item),
-                      ),
                       onTap: () => _open(item),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        TextButton(
+                          onPressed: () => _edit(item),
+                          child: Text(s['edit']),
+                        ),
+                        TextButton(
+                          onPressed: () => _delete(item),
+                          child: Text(s['delete']),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 10),

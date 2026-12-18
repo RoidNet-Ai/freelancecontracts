@@ -4,12 +4,16 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:flutter/foundation.dart';
+
+import '../core/ads/ads_init.dart';
 import '../core/app_config.dart';
 import '../core/billing.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../widgets.dart';
 import '../widgets/art.dart';
+import 'onboarding_page.dart';
 import 'paywall_page.dart';
 
 class SettingsTab extends StatefulWidget {
@@ -23,10 +27,14 @@ class SettingsTab extends StatefulWidget {
 
 class _SettingsTabState extends State<SettingsTab> {
   String _version = '';
+  bool _privacyOptions = false;
 
   @override
   void initState() {
     super.initState();
+    AdsInit.privacyOptionsRequired().then((required) {
+      if (mounted) setState(() => _privacyOptions = required);
+    });
     PackageInfo.fromPlatform().then((info) {
       if (!mounted) return;
       setState(() => _version = '${info.version} (${info.buildNumber})');
@@ -37,7 +45,7 @@ class _SettingsTabState extends State<SettingsTab> {
     final uri = Uri.parse(url);
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       if (!mounted) return;
-      toast(context, url);
+      toast(context, s['openFailed']);
     }
   }
 
@@ -109,7 +117,8 @@ class _SettingsTabState extends State<SettingsTab> {
                       final review = InAppReview.instance;
                       if (await review.isAvailable()) {
                         await review.requestReview();
-                      } else {
+                      } else if (defaultTargetPlatform !=
+                          TargetPlatform.iOS) {
                         await _open(AppConfig.playStoreUrl);
                       }
                     },
@@ -122,6 +131,7 @@ class _SettingsTabState extends State<SettingsTab> {
                       ShareParams(
                         text:
                             '${s.appName}: ${s.tagline} ${AppConfig.playStoreUrl}',
+                        sharePositionOrigin: shareOrigin(context),
                       ),
                     ),
                   ),
@@ -135,8 +145,29 @@ class _SettingsTabState extends State<SettingsTab> {
                   ListTile(
                     leading: const Icon(Icons.chat_bubble_outline),
                     title: Text(s['settingsWhatsapp']),
-                    onTap: () => _open(AppConfig.whatsappChannelUrl),
+                    onTap: () =>
+                        _open(AppConfig.getWhatsappUrl(s.locale)),
                   ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.help_outline),
+                    title: Text(s['howItWorks']),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => OnboardingPage(
+                          onDone: () => Navigator.of(context).pop(),
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (_privacyOptions) ...[
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.privacy_tip_outlined),
+                      title: Text(s['privacyOptions']),
+                      onTap: AdsInit.showPrivacyOptions,
+                    ),
+                  ],
                   const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.mail_outline),

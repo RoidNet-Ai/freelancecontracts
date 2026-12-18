@@ -51,6 +51,13 @@ jobs:
       # Public RevenueCat SDK keys (repo secrets). Empty means purchases stay off.
       RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
       RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
+      # AdMob ids, injected when the AdMob record exists; empty = ads off.
+      ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
+      ADMOB_BANNER_ANDROID: ${{ secrets.ADMOB_BANNER_ANDROID }}
+      ADMOB_INTERSTITIAL_ANDROID: ${{ secrets.ADMOB_INTERSTITIAL_ANDROID }}
+      ADMOB_APPOPEN_ANDROID: ${{ secrets.ADMOB_APPOPEN_ANDROID }}
+      ADMOB_NATIVE_ANDROID: ${{ secrets.ADMOB_NATIVE_ANDROID }}
+      ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID }}
       APP_NAME: ${{ github.event.repository.name }}
       GRADLE_OPTS: >-
         -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
@@ -124,13 +131,13 @@ jobs:
       # --- Build Bundle (AAB) ---
       - name: Build Release AAB
         if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
-        run: flutter build appbundle --release --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=RC_IOS_KEY="$RC_IOS_KEY"
+        run: flutter build appbundle --release --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=RC_IOS_KEY="$RC_IOS_KEY" --dart-define=ADMOB_APP_ID_ANDROID="$ADMOB_APP_ID_ANDROID" --dart-define=ADMOB_BANNER_ANDROID="$ADMOB_BANNER_ANDROID" --dart-define=ADMOB_INTERSTITIAL_ANDROID="$ADMOB_INTERSTITIAL_ANDROID" --dart-define=ADMOB_APPOPEN_ANDROID="$ADMOB_APPOPEN_ANDROID" --dart-define=ADMOB_NATIVE_ANDROID="$ADMOB_NATIVE_ANDROID" --dart-define=ADMOB_REWARDED_ANDROID="$ADMOB_REWARDED_ANDROID"
 
 
       # --- Build APKs ---
       - name: Build Release APK
         if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
-        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=RC_IOS_KEY="$RC_IOS_KEY"
+        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=RC_IOS_KEY="$RC_IOS_KEY" --dart-define=ADMOB_APP_ID_ANDROID="$ADMOB_APP_ID_ANDROID" --dart-define=ADMOB_BANNER_ANDROID="$ADMOB_BANNER_ANDROID" --dart-define=ADMOB_INTERSTITIAL_ANDROID="$ADMOB_INTERSTITIAL_ANDROID" --dart-define=ADMOB_APPOPEN_ANDROID="$ADMOB_APPOPEN_ANDROID" --dart-define=ADMOB_NATIVE_ANDROID="$ADMOB_NATIVE_ANDROID" --dart-define=ADMOB_REWARDED_ANDROID="$ADMOB_REWARDED_ANDROID"
 
 
       # --- Create GitHub Release ---

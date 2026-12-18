@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 
 import '../content/clauses.dart';
 import '../content/groups.dart';
+import '../core/access.dart';
+import '../core/ads/native_ad_tile.dart';
 import '../core/app_config.dart';
 import '../core/billing.dart';
 import '../core/store.dart';
@@ -13,7 +15,7 @@ import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
 import '../widgets/art.dart';
-import 'paywall_page.dart';
+import 'locked_box.dart';
 
 class ClausesTab extends StatefulWidget {
   const ClausesTab({super.key, required this.store});
@@ -48,6 +50,9 @@ class _ClausesTabState extends State<ClausesTab> {
         child: ValueListenableBuilder<bool>(
           valueListenable: Billing.isPro,
           builder: (context, pro, _) {
+            return ValueListenableBuilder<Set<String>>(
+              valueListenable: widget.store.rewardedUnlocks,
+              builder: (context, _, _) {
             return CustomScrollView(
               slivers: [
                 SliverToBoxAdapter(
@@ -73,6 +78,13 @@ class _ClausesTabState extends State<ClausesTab> {
                             prefixIcon: const Icon(Icons.search, size: 20),
                           ),
                         ),
+                        if (!pro) ...[
+                          const SizedBox(height: 14),
+                          FreeSliceBar(
+                            free: Access.freeClauseIds.length,
+                            total: clauses.length,
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -91,13 +103,13 @@ class _ClausesTabState extends State<ClausesTab> {
                     separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, i) {
                       final clause = visible[i];
-                      final index = clauses.indexOf(clause);
-                      final locked = !pro && index >= Billing.freeClauseCount;
+                      final locked =
+                          Access.clauseLocked(widget.store, clause.id);
                       final inGroup = clauses
                           .where((x) => x.groupId == clause.groupId)
                           .toList()
                           .indexOf(clause);
-                      return ContentTile(
+                      final tile = ContentTile(
                         cover: DocCover(
                           motif: motifForGroup(clause.groupId, inGroup),
                           groupId: clause.groupId,
@@ -109,14 +121,27 @@ class _ClausesTabState extends State<ClausesTab> {
                         locked: locked,
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute(
-                            builder: (_) => ClauseFlow(clause: clause),
+                            builder: (_) => ClauseFlow(
+                                clause: clause, store: widget.store),
                           ),
                         ),
                       );
+                      if (i == 4 && !pro) {
+                        return Column(
+                          children: [
+                            tile,
+                            const SizedBox(height: 10),
+                            const NativeAdTile(),
+                          ],
+                        );
+                      }
+                      return tile;
                     },
                   ),
                 ),
               ],
+            );
+              },
             );
           },
         ),
@@ -150,8 +175,8 @@ class ClausePage extends StatelessWidget {
         children: [
           Text(clause.title(isAr), style: theme.textTheme.displaySmall),
           const SizedBox(height: 18),
-          if (locked)
-            _Locked(store: store)
+          if (Access.clauseLocked(store, clause.id))
+            LockedBox(store: store, itemId: clause.id)
           else ...[
             _Block(
               label: s['whatItMeans'],
@@ -252,34 +277,3 @@ class _Block extends StatelessWidget {
   }
 }
 
-class _Locked extends StatelessWidget {
-  const _Locked({required this.store});
-
-  final Store store;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE6DDCE)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const ProTag(),
-          const SizedBox(height: 10),
-          Text(s['lockedBody'], style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 14),
-          FilledButton(
-            onPressed: () => showPaywall(context, store),
-            child: Text(s['unlock']),
-          ),
-        ],
-      ),
-    );
-  }
-}

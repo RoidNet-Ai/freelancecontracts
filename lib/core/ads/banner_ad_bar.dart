@@ -39,25 +39,35 @@ class _BannerAdBarState extends State<BannerAdBar> {
     if (mounted) setState(() {});
   }
 
-  void _onReady() {
+  Future<void> _onReady() async {
     if (!mounted) return;
     if (!AdsInit.adsReady.value || Billing.isPro.value || _ad != null) return;
+    if (!AdConfig.bannerConfigured) return;
+    final width = MediaQuery.sizeOf(context).width.truncate();
+    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSizeWithOrientation(
+          Orientation.portrait, width) ??
+        AdSize.banner;
+    if (!mounted || _ad != null || Billing.isPro.value) return;
     final ad = BannerAd(
-      size: AdSize.banner,
+      size: size,
       adUnitId: AdConfig.bannerUnitId,
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (_) {
+          debugPrint('Ads: banner loaded');
           if (!mounted) return;
           setState(() => _loaded = true);
         },
         onAdFailedToLoad: (ad, error) {
+          debugPrint('Ads: banner load failed ${error.code}');
           ad.dispose();
           if (!mounted) return;
           setState(() {
             _ad = null;
             _loaded = false;
           });
+          // One quiet retry later; the bar stays collapsed meanwhile.
+          Future<void>.delayed(const Duration(seconds: 30), _onReady);
         },
       ),
     );
@@ -71,13 +81,10 @@ class _BannerAdBarState extends State<BannerAdBar> {
     if (ad == null || !_loaded || Billing.isPro.value) {
       return const SizedBox.shrink();
     }
-    return SafeArea(
-      top: false,
-      child: SizedBox(
-        width: ad.size.width.toDouble(),
-        height: ad.size.height.toDouble(),
-        child: AdWidget(ad: ad),
-      ),
+    return SizedBox(
+      width: ad.size.width.toDouble(),
+      height: ad.size.height.toDouble(),
+      child: AdWidget(ad: ad),
     );
   }
 }

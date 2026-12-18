@@ -295,3 +295,12 @@ class HeroBanner extends StatelessWidget {
     );
   }
 }
+
+
+/// The rectangle a share sheet anchors to. iPad crashes without it, so
+/// every share call in the app passes this.
+Rect shareOrigin(BuildContext context) {
+  final box = context.findRenderObject() as RenderBox?;
+  if (box == null || !box.hasSize) return const Rect.fromLTWH(0, 0, 1, 1);
+  return box.localToGlobal(Offset.zero) & box.size;
+}

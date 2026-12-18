@@ -1,14 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../contract_engine.dart';
+import '../core/access.dart';
 import '../core/app_config.dart';
+import '../core/billing.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
 import '../widgets/art.dart';
 import 'builder_page.dart';
-import 'paywall_page.dart';
+import 'locked_box.dart';
 
 /// Section headings pulled out of the contract body, so the page can say what
 /// the document covers before anyone reads it.
@@ -40,10 +42,23 @@ class TemplatePage extends StatefulWidget {
 class _TemplatePageState extends State<TemplatePage> {
   @override
   Widget build(BuildContext context) {
+    // Recompute the lock here; the value passed from the list can go
+    // stale after a rewarded unlock or a purchase.
+    return ValueListenableBuilder<bool>(
+      valueListenable: Billing.isPro,
+      builder: (context, _, _) => ValueListenableBuilder<Set<String>>(
+        valueListenable: widget.store.rewardedUnlocks,
+        builder: (context, _, _) => _build(context),
+      ),
+    );
+  }
+
+  Widget _build(BuildContext context) {
     final theme = Theme.of(context);
     final isAr = s.isAr;
     final template = widget.template;
     final body = template.body(isAr);
+    final lockedNow = Access.templateLocked(widget.store, template.id);
     final sections = sectionsOf(body);
     return Scaffold(
       appBar: AppBar(
@@ -109,44 +124,8 @@ class _TemplatePageState extends State<TemplatePage> {
             ],
           ),
           const SizedBox(height: 20),
-          if (widget.locked)
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: const Color(0xFFE6DDCE)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const ProTag(),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          s['lockedTitle'],
-                          style: theme.textTheme.titleMedium,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    s['lockedBody'],
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: const Color(0xFF6B6255),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  FilledButton(
-                    onPressed: () => showPaywall(context, widget.store),
-                    child: Text(s['unlock']),
-                  ),
-                ],
-              ),
-            ),
+          if (lockedNow)
+            LockedBox(store: widget.store, itemId: template.id),
           if (sections.isNotEmpty) ...[
             SectionTitle(s['clausesIncluded']),
             for (final section in sections)
@@ -176,7 +155,7 @@ class _TemplatePageState extends State<TemplatePage> {
               ),
           ],
           const SizedBox(height: 18),
-          if (!widget.locked) ...[
+          if (!lockedNow) ...[
             FilledButton.icon(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(

@@ -19,15 +19,8 @@ class Billing {
 
   static bool get gating => !isPro.value;
 
-  /// The free slice: enough to finish one real job, so the app is useful
-  /// before it is paid for. Everything else needs Pro.
-  static const Set<String> freeTemplateIds = {
-    'fixed-fee-project',
-    'nda-mutual',
-    'retainer-monthly',
-  };
-  static const int freeClauseCount = 6;
-  static const int freeLetterCount = 4;
+  // The free slice itself lives in FreeTier (35% per section, cap 100);
+  // this class only answers whether the user is Pro.
 
   static Future<void> start(Store store) async {
     isPro.value = store.cachedPro;
@@ -65,43 +58,84 @@ class Billing {
   @visibleForTesting
   static List<Package>? debugPackages;
 
-  static Future<List<Package>> packages() async {
-    if (debugPackages != null) return debugPackages!;
+  static Future<List<Package>> packages() =>
+      _packagesFor(IapConfig.defaultOfferingId, IapConfig.productIds);
+
+  /// The discount packages for the downsell page. Empty until the
+  /// discount products exist in the stores and RevenueCat.
+  static Future<List<Package>> discountPackages() => _packagesFor(
+      IapConfig.discountOfferingId, IapConfig.discountProductIds);
+
+  static Future<List<Package>> _packagesFor(
+      String offeringId, List<String> productIds) async {
+    if (debugPackages != null) {
+      return [
+        for (final id in productIds)
+          for (final p in debugPackages!)
+            if (_matches(p, id)) p,
+      ];
+    }
     if (!configured) return const [];
     try {
       final offerings = await Purchases.getOfferings();
-      final available = offerings.current?.availablePackages ?? const <Package>[];
-      Package? match(String id) {
-        for (final p in available) {
-          final storeId = p.storeProduct.identifier;
-          if (storeId == id ||
-              storeId.startsWith('$id:') ||
-              storeId.endsWith('.$id')) {
-            return p;
+      // Prefer the named offering, but accept the products wherever
+      // RevenueCat put them so a dashboard tidy-up cannot empty the
+      // paywall.
+      final pools = <List<Package>>[
+        offerings.getOffering(offeringId)?.availablePackages ??
+            const <Package>[],
+        if (offeringId == IapConfig.defaultOfferingId)
+          offerings.current?.availablePackages ?? const <Package>[],
+        for (final offering in offerings.all.values)
+          offering.availablePackages,
+      ];
+      final out = <Package>[];
+      for (final id in productIds) {
+        for (final pool in pools) {
+          Package? hit;
+          for (final p in pool) {
+            if (_matches(p, id)) {
+              hit = p;
+              break;
+            }
+          }
+          if (hit != null) {
+            out.add(hit);
+            break;
           }
         }
-        return null;
       }
-
-      return [
-        for (final id in IapConfig.productIds)
-          if (match(id) != null) match(id)!,
-      ];
+      return out;
     } catch (e) {
       lastError = '$e';
       return const [];
     }
   }
 
-  static Future<bool> purchase(Store store, Package package) async {
-    if (!configured) return false;
+  static bool _matches(Package package, String id) {
+    final storeId = package.storeProduct.identifier;
+    return storeId == id ||
+        storeId.startsWith('$id:') ||
+        storeId.endsWith('.$id');
+  }
+
+  /// Buys [package]. A user who backs out of the store sheet is
+  /// [PurchaseOutcome.cancelled], not an error: the paywall stays quiet
+  /// instead of claiming purchases are unavailable.
+  static Future<PurchaseOutcome> purchase(
+      Store store, Package package) async {
+    if (!configured) return PurchaseOutcome.unavailable;
     try {
       final result = await Purchases.purchase(PurchaseParams.package(package));
       await _apply(store, result.customerInfo);
-      return isPro.value;
+      return isPro.value
+          ? PurchaseOutcome.bought
+          : PurchaseOutcome.unavailable;
     } catch (e) {
       lastError = '$e';
-      return false;
+      final text = '$e'.toLowerCase();
+      if (text.contains('cancel')) return PurchaseOutcome.cancelled;
+      return PurchaseOutcome.unavailable;
     }
   }
 
@@ -117,3 +151,7 @@ class Billing {
     }
   }
 }
+
+
+/// How a purchase attempt ended, in words the paywall can act on.
+enum PurchaseOutcome { bought, cancelled, unavailable }

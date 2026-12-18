@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/ads/ads_init.dart';
+import 'core/ads/app_open_ad.dart';
+import 'core/ads/fullscreen_ads.dart';
 import 'core/ads/interstitial.dart';
+import 'core/ads/rewarded.dart';
 import 'core/app_config.dart';
 import 'core/billing.dart';
 import 'core/store.dart';
@@ -20,6 +23,8 @@ Future<void> main() async {
   // Consent, ads and billing run beside the first frame, never in front of it.
   unawaited(AdsInit.start());
   unawaited(Interstitial.preload());
+  unawaited(AppOpenAds.preload());
+  unawaited(Rewarded.preload());
   unawaited(Billing.start(store));
   runApp(ContractKitApp(store: store, firstRunFlow: true));
 }
@@ -99,6 +104,8 @@ class _EntryState extends State<_Entry> {
 
   @override
   Widget build(BuildContext context) {
+    // No full-screen ad may cover onboarding.
+    FullscreenAds.blocked = _showOnboarding;
     if (_showOnboarding) {
       return OnboardingPage(onDone: _finishOnboarding);
     }
