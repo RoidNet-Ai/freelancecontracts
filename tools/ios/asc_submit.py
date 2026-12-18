@@ -120,6 +120,22 @@ def main():
         blockers.append("releaseType is %s, want MANUAL"
                         % ver["attributes"].get("releaseType"))
 
+    if MODE in ("attach", "submit"):
+        builds = getall("/v1/builds", **{
+            "filter[app]": app, "filter[preReleaseVersion.version]": VERSION,
+            "filter[processingState]": "VALID", "limit": 50,
+            "include": "preReleaseVersion"})
+        for b in builds:
+            print("BUILD_CANDIDATE", b["id"], b["attributes"].get("version"),
+                  b["attributes"].get("processingState"),
+                  b["attributes"].get("uploadedDate"))
+        if builds:
+            best = max(builds, key=lambda b: int(b["attributes"].get("version") or 0))
+            st, _ = call("PATCH",
+                         f"/v1/appStoreVersions/{ver['id']}/relationships/build",
+                         {"data": {"type": "builds", "id": best["id"]}})
+            print("ATTACH_BUILD", best["id"],
+                  best["attributes"].get("version"), st)
     _, bd = call("GET", f"/v1/appStoreVersions/{ver['id']}/build")
     bdata = bd.get("data") or {}
     battrs = bdata.get("attributes") or {}
@@ -206,7 +222,7 @@ def main():
 
     print("BLOCKERS", blockers if blockers else "none")
     if MODE != "submit":
-        print("RESULT inspect done; nothing submitted")
+        print("RESULT", MODE, "done; nothing submitted")
         return 0
     if blockers:
         print("RESULT refused: fix the blockers above, then submit")
