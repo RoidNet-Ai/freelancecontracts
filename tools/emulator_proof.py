@@ -113,8 +113,8 @@ def swipe_up():
     _, size = adb("shell", "wm", "size")
     m = re.search(r"(\d+)x(\d+)", size)
     w, h = (int(m.group(1)), int(m.group(2))) if m else (1080, 1920)
-    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.75)),
-        str(w // 2), str(int(h * 0.35)), "400")
+    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.62)),
+        str(w // 2), str(int(h * 0.28)), "400")
     time.sleep(1.8)
 
 def prices(nodes):
@@ -197,40 +197,56 @@ log("REWARDED_ENTRY_HOME", bool(find(nodes, "Watch a short ad")))
 if not find(nodes, "of 27 free"):
     fails.append("home-free-count")
 
-# Free contract opens (first Free-tagged tile; scroll to it if needed).
-opened = False
-for _ in range(6):
-    nodes = dump()
-    free = [n for n in nodes if n["text"] == "Free" and 350 < n["cy"] < 1650]
-    if free:
-        tap_xy(screen_w() // 2, free[0]["cy"], 3.5)
-        opened = not find(dump(), "of 27 free")
-        if opened:
+# Free contract opens: tap list tiles (title
+subtitle semantics) until
+# one opens without the locked box; locked tiles carry a PRO badge.
+def tile_nodes(nodes):
+    out = []
+    for n in nodes:
+        txt = n["text"] or n["desc"]
+        if "
+" in txt and 350 < n["cy"] < 1600 and "Tab " not in txt \
+                and "free" not in txt.split("
+")[0] and len(txt) > 25:
+            out.append(n)
+    return out
+
+def open_tile(want_locked, tries=14):
+    seen = set()
+    for _ in range(tries):
+        nodes = dump()
+        for n in tile_nodes(nodes):
+            key = (n["text"] or n["desc"])[:60]
+            if key in seen:
+                continue
+            seen.add(key)
+            tap_xy(screen_w() // 2, n["cy"], 3.5)
+            page = dump()
+            locked = bool(find(page, "Part of Pro"))
+            if locked == want_locked and not find(page, "of 27 free"):
+                return True, key, page
+            back_to_home()
             break
-    swipe_up()
-nodes = dump()
+        else:
+            swipe_up()
+            continue
+        swipe_up()
+    return False, "", dump()
+
+opened, free_title, nodes = open_tile(False)
 shot("05_free_contract")
+log("FREE_CONTRACT_TITLE", free_title)
 log("FREE_CONTRACT_LOCKED_BOX", bool(find(nodes, "Part of Pro")))
 log("FREE_CONTRACT_TEXTS", [t for t in texts(nodes) if t][:15])
-if not opened or find(nodes, "Part of Pro"):
+if not opened:
     fails.append("free-contract")
 back_to_home()
 
 # Locked contract: gate + rewarded entry + See Pro -> paywall -> discount -> home.
-locked = False
-for _ in range(10):
-    nodes = dump()
-    pro = [n for n in nodes if n["text"] == "Pro" and 350 < n["cy"] < 1650]
-    if pro:
-        tap_xy(screen_w() // 2, pro[0]["cy"], 3.5)
-        nodes = dump()
-        if find(nodes, "Part of Pro"):
-            locked = True
-            break
-        back_to_home()
-    swipe_up()
+locked, locked_title, nodes = open_tile(True)
 shot("06_locked_contract")
 log("LOCKED_GATE", locked)
+log("LOCKED_TITLE", locked_title)
 log("REWARDED_BUTTON", bool(find(nodes, "Watch and open this one")))
 if not locked:
     fails.append("locked-gate")
@@ -276,13 +292,22 @@ for tab, name in (("Clauses", "08_clauses"), ("Letters", "09_letters")):
     nodes = dump(); shot(name)
     log(name.upper() + "_TEXTS", [t for t in texts(nodes) if t][:20])
     done = False
-    for _ in range(6):
+    seen = set()
+    for _ in range(10):
         nodes = dump()
-        free = [n for n in nodes if n["text"] == "Free" and 350 < n["cy"] < 1650]
-        if free:
-            tap_xy(screen_w() // 2, free[0]["cy"], 3.5)
-            done = True
-            break
+        cand = [n for n in tile_nodes(nodes)
+                if (n["text"] or n["desc"])[:60] not in seen]
+        if cand:
+            n = cand[0]
+            seen.add((n["text"] or n["desc"])[:60])
+            tap_xy(screen_w() // 2, n["cy"], 3.5)
+            page = dump()
+            if not find(page, "Part of Pro"):
+                done = True
+                break
+            back()
+            # back from a clause/letter returns to its tab list
+            time.sleep(1)
         swipe_up()
     nodes = dump()
     shot(name + "_free")
@@ -298,7 +323,7 @@ if tab_nodes:
     n = max(tab_nodes, key=lambda x: x["cy"])
     tap_xy(n["cx"], n["cy"], 3)
 time.sleep(2)
-for _ in range(3):
+for _ in range(8):
     nodes = dump()
     if find(nodes, "WhatsApp", exact=True):
         break
