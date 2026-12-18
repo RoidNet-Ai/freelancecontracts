@@ -1,4 +1,4 @@
-name: Release emulator proof (1.1.0+4)
+name: Release emulator proof (1.1.0+5)
 
 # Builds the signed release APK (fat, all ABIs, built-in AdMob/RC ids,
 # no dart-defines), installs that exact file on an emulator, walks
@@ -63,7 +63,7 @@ jobs:
           "$AAPT" dump xmltree "$APK" AndroidManifest.xml | grep -A1 -i "APPLICATION_ID" || true
           unzip -l "$APK" | grep -iE "ic_launcher|mipmap" | head -20
           "$APKSIGNER" verify --print-certs "$APK" | head -6
-          cp "$APK" freelancecontracts-1.1.0+4.apk
+          cp "$APK" freelancecontracts-1.1.0+5.apk
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -77,15 +77,15 @@ jobs:
           target: google_apis
           profile: Nexus 6
           disable-animations: true
-          script: python3 tools/emulator_proof.py freelancecontracts-1.1.0+4.apk
+          script: python3 tools/emulator_proof.py freelancecontracts-1.1.0+5.apk
       - name: Upload proof + APK
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: freelancecontracts-1.1.0+4-proof
+          name: freelancecontracts-1.1.0+5-proof
           path: |
             proof/
-            freelancecontracts-1.1.0+4.apk
+            freelancecontracts-1.1.0+5.apk
           if-no-files-found: warn
       - name: Send proven APK to Telegram
         if: ${{ success() && inputs.send_telegram }}
@@ -96,4 +96,4 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           pip install --quiet telethon
-          python3 .github/scripts/send_to_telegram.py freelancecontracts-1.1.0+4.apk "🚀 freelancecontracts v1.1.0+4 — لاختبار محمد: 27 عقدًا/63 بندًا/32 رسالة EN+AR، مجاني 10/27/12، إعلانات خمسة، paywall ثم خصم بأسعار حقيقية. أثبت على release emulator قبل الإرسال."
+          python3 .github/scripts/send_to_telegram.py freelancecontracts-1.1.0+5.apk "🚀 freelancecontracts v1.1.0+5 — لاختبار محمد: 27 عقدًا/63 بندًا/32 رسالة EN+AR، مجاني 10/27/12، إعلانات خمسة، paywall ثم خصم بأسعار حقيقية. أثبت على release emulator قبل الإرسال."
