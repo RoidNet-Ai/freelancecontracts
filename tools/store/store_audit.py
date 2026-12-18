@@ -594,13 +594,8 @@ def asc_finish(H, B, aid):
                                  "attributes": {"availableInNewTerritories": True},
                                  "relationships": {
                                      "subscription": {"data": {"type": "subscriptions", "id": sid}},
-                                     "territoryAvailabilities": {"data": [
-                                         {"type": "territoryAvailabilities", "id": "${" + f"t{i}" + "}"}
-                                         for i in range(len(terr))]}}},
-                        "included": [{"type": "territoryAvailabilities", "id": "${" + f"t{i}" + "}",
-                                      "attributes": {"available": True},
-                                      "relationships": {"territory": {"data": {"type": "territories", "id": tid}}}}
-                                     for i, tid in enumerate(terr)]}
+                                     "availableTerritories": {"data": [
+                                         {"type": "territories", "id": tid} for tid in terr]}}}}
                 av = requests.post(f"{B}/v1/subscriptionAvailabilities", headers=H, json=body, timeout=120)
                 log("ASC_SUB_AVAILABILITY_CREATE", pid=pid, territories=len(terr),
                     status=av.status_code, body=av.text[:500])
