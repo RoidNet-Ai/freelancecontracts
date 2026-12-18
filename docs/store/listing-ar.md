@@ -11,7 +11,7 @@
 - الوصف الكامل: fastlane/metadata/android/ar/full_description.txt
 - ملاحظات الإصدار (نمط emoji، أرقام لاتينية): fastlane/metadata/android/ar/changelogs/default.txt
 - النوع: App | الفئة: Business
-- الوسوم (verbatim من القائمة الرسمية): Business, Productivity, Notebook, Personal assistant, Tools, Calculator, Finance
+- الوسوم (verbatim من القائمة الرسمية): Business, Productivity, Notebook, Personal assistant, Tools
 
 ## Apple App Store
 - الاسم (15/30): عقود العمل الحر

@@ -138,7 +138,7 @@ def apply(apps,products,entitlements,offering_packages):
     wanted={}  # (app_id, suffix) -> rc product id
     for suf in SUFFIXES:
         # Play: qualified discount subscription id is too long, plain id used.
-        play_id=(suf if "lifetime" in suf else f"{suf}:{suf[4:]}")
+        play_id=(suf if "lifetime" in suf else "pro_yearly_discount:yearly-discount" if suf=="pro_yearly_discount" else f"{suf}:{suf[4:]}")
         for app,store_id in ((ios,f"{BUNDLE}.{suf}"),(play,play_id)):
             if not app: continue
             existing=by_key.get((app["id"],store_id))

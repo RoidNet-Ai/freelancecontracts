@@ -11,7 +11,7 @@ Support: info@roidnet.com
 - Full description: fastlane/metadata/android/en-US/full_description.txt
 - Release notes (emoji pattern, Latin digits): fastlane/metadata/android/en-US/changelogs/default.txt
 - Type: App | Category: Business
-- Tags (verbatim, official list): Business, Productivity, Notebook, Personal assistant, Tools, Calculator, Finance
+- Tags (verbatim, official list): Business, Productivity, Notebook, Personal assistant, Tools
 
 ## Apple App Store
 - Name (22/30): Freelance Contract Kit

@@ -77,7 +77,7 @@ def nearest_price_point(points, target):
 
 def upload_review_screenshot(sub_id, pid):
     import hashlib
-    path = 'fastlane/screenshots/en-US/designed/10.png'
+    path = 'fastlane/screenshots/en-US/designed/01.png'
     if not os.path.exists(path):
         print(' ', pid, 'review screenshot file missing', path); return
     data = open(path, 'rb').read()
@@ -103,7 +103,7 @@ def upload_review_screenshot(sub_id, pid):
 
 def upload_iap_review_screenshot(iap_id, pid):
     import hashlib
-    path = 'fastlane/screenshots/en-US/designed/10.png'
+    path = 'fastlane/screenshots/en-US/designed/01.png'
     if not os.path.exists(path):
         print(' ', pid, 'iap review screenshot file missing'); return
     data = open(path, 'rb').read()

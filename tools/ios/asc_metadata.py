@@ -143,8 +143,9 @@ def main():
         print('VER_LOC_DESC_TAIL', a.get('locale'), repr((a.get('description') or '')[-260:]))
         if MODE == 'apply' and a.get('locale') in LOCALES:
             loc = a['locale']
-            attrs = {'whatsNew': rd(loc, 'whats_new.txt'),
-                     'description': rd(loc, 'description.txt'),
+            # whatsNew cannot be edited on a first version (ASC 409);
+            # kept in repo fastlane/metadata/ios/*/whats_new.txt.
+            attrs = {'description': rd(loc, 'description.txt'),
                      'keywords': rd(loc, 'keywords.txt'),
                      'promotionalText': rd(loc, 'promotional_text.txt'),
                      'supportUrl': SUPPORT, 'marketingUrl': MARKETING}
