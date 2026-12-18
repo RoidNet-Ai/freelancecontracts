@@ -194,9 +194,12 @@ else:
     back(3)
 
 # Home: free slice + rewarded entry + banner area above bottom bar.
-nodes = wait_for("of 27 free", 45)
+nodes = wait_for("Favorites", 45)
 time.sleep(18)  # give banner/native a chance to fill
 nodes = dump()
+if not find(nodes, "of 27 free"):
+    swipe_up()
+    nodes = dump()
 shot("04_home")
 log("HOME_TEXTS", [t for t in texts(nodes) if t][:30])
 log("REWARDED_ENTRY_HOME", bool(find(nodes, "Watch a short ad")))
@@ -269,9 +272,26 @@ else:
 # Build a contract with an added clause, then save a real PDF.
 back_to_home()
 nodes = dump()
+tab_nodes = [n for n in nodes if "Contracts" in (n["text"] + n["desc"])]
+if tab_nodes:
+    n = max(tab_nodes, key=lambda x: x["cy"])
+    tap_xy(n["cx"], n["cy"], 3)
+# scroll back to the top of the contracts list
+for _ in range(3):
+    _, size = adb("shell", "wm", "size")
+    m = re.search(r"(\d+)x(\d+)", size)
+    w, h = (int(m.group(1)), int(m.group(2))) if m else (1080, 1920)
+    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.30)),
+        str(w // 2), str(int(h * 0.75)), "400")
+    time.sleep(1.2)
+nodes = dump()
 log("HOME_FAVORITES_CARD", bool(find(nodes, "Favorites", exact=True)))
 log("HOME_PROFILE_CARD", bool(find(nodes, "My details", exact=True)))
-opened, _, nodes = open_tile(False)
+opened = False
+if tap_text("Fixed-fee project agreement", required=False):
+    time.sleep(2)
+    nodes = dump()
+    opened = bool(find(nodes, "Use this template"))
 if opened and find(nodes, "Use this template"):
     tap_text("Use this template", exact=True)
     time.sleep(2)
