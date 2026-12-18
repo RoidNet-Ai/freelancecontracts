@@ -585,6 +585,25 @@ def asc_finish(H, B, aid):
                                  "relationships": {"subscription": {"data": {"type": "subscriptions", "id": sid}}}}}
                 r4 = requests.post(f"{B}/v1/subscriptionLocalizations", headers=H, json=body, timeout=60)
                 log("ASC_SUB_LOC_CREATE", pid=pid, locale=locale, status=r4.status_code, body=r4.text[:400])
+            av = requests.get(f"{B}/v1/subscriptions/{sid}/subscriptionAvailability", headers=H, timeout=60)
+            log("ASC_SUB_AVAILABILITY_GET", pid=pid, status=av.status_code, body=av.text[:300])
+            if av.status_code == 404:
+                tr = requests.get(f"{B}/v1/territories", headers=H, params={"limit": 200}, timeout=60)
+                terr = [x["id"] for x in tr.json().get("data", [])] if tr.status_code == 200 else []
+                body = {"data": {"type": "subscriptionAvailabilities",
+                                 "attributes": {"availableInNewTerritories": True},
+                                 "relationships": {
+                                     "subscription": {"data": {"type": "subscriptions", "id": sid}},
+                                     "territoryAvailabilities": {"data": [
+                                         {"type": "territoryAvailabilities", "id": "${" + f"t{i}" + "}"}
+                                         for i in range(len(terr))]}}},
+                        "included": [{"type": "territoryAvailabilities", "id": "${" + f"t{i}" + "}",
+                                      "attributes": {"available": True},
+                                      "relationships": {"territory": {"data": {"type": "territories", "id": tid}}}}
+                                     for i, tid in enumerate(terr)]}
+                av = requests.post(f"{B}/v1/subscriptionAvailabilities", headers=H, json=body, timeout=120)
+                log("ASC_SUB_AVAILABILITY_CREATE", pid=pid, territories=len(terr),
+                    status=av.status_code, body=av.text[:500])
             rrr = requests.get(f"{B}/v1/subscriptions/{sid}/prices", headers=H, timeout=60)
             nprices = len(rrr.json().get("data", [])) if rrr.status_code == 200 else -1
             log("ASC_SUB_PRICES_COUNT", pid=pid, count=nprices)
