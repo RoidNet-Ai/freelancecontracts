@@ -10,3 +10,4 @@
 -dontwarn com.google.android.gms.ads.**
 -dontwarn com.google.ads.**
 -dontwarn com.revenuecat.**
+-dontwarn com.google.android.play.core.**
