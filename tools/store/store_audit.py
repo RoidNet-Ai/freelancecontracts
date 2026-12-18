@@ -120,7 +120,21 @@ def play_apply(H, B, eid):
                                                                    "units": str(PRICES[pid] // 1000000),
                                                                    "nanos": (PRICES[pid] % 1000000) * 1000},
                                                       "newSubscriberAvailability": True}}]}
-        r = requests.post(f"{B}/subscriptions", params={"productId": pid},
+        conv = requests.post(f"{B}/pricing:convertRegionPrices", headers=H,
+                             json={"price": {"currencyCode": "USD",
+                                             "units": str(PRICES[pid] // 1000000),
+                                             "nanos": (PRICES[pid] % 1000000) * 1000}}, timeout=60)
+        if conv.status_code == 200:
+            regional = [{"regionCode": rc, "newSubscriberAvailability": True,
+                         "price": v.get("price", v)} for rc, v in
+                        conv.json().get("convertedRegionPrices", {}).items()]
+            if regional:
+                body["basePlans"][0]["regionalConfigs"] = regional
+            other = conv.json().get("convertedOtherRegionsPrice", {})
+            if other:
+                body["basePlans"][0]["otherRegionsConfig"].update(other)
+        r = requests.post(f"{B}/subscriptions",
+                          params={"productId": pid, "regionsVersion.version": "2026/01"},
                           headers=H, json=body, timeout=60)
         log("PLAY_SUB_CREATE", pid=pid, status=r.status_code, body=r.text[:600])
         if r.status_code in (200, 201):
@@ -140,20 +154,36 @@ def play_apply(H, B, eid):
                               "description": NAMES[pid][1]},
                              {"languageCode": "ar", "title": "برو مدى الحياة",
                               "description": "كل العقود والبنود والرسائل والأدوات بدفعة واحدة."}],
-                "purchaseOptions": [{"purchaseOptionId": "lifetime", "state": "DRAFT",
+                "purchaseOptions": [{"purchaseOptionId": "buy",
                                      "buyOption": {"legacyCompatible": True,
                                                    "multiQuantityEnabled": False},
                                      "regionalPricingAndAvailabilityConfigs": [
                                          {"regionCode": "US", "price": usd,
                                           "availability": "AVAILABLE"}],
-                                     "otherRegionsConfig": {"usdPrice": usd,
-                                                            "availability": "AVAILABLE"}}]}
-        r = requests.post(f"{B}/oneTimeProducts", params={"productId": pid},
-                          headers=H, json=body, timeout=60)
+                                     "newRegionsConfig": {"usdPrice": usd,
+                                                          "eurPrice": {"currencyCode": "EUR", "units": "27", "nanos": 990000000},
+                                                          "availability": "AVAILABLE"}}]}
+        conv = requests.post(f"{B}/pricing:convertRegionPrices", headers=H,
+                             json={"price": usd}, timeout=60)
+        if conv.status_code == 200:
+            regional = [{"regionCode": rc, "availability": "AVAILABLE",
+                         "price": v.get("price", v)} for rc, v in
+                        conv.json().get("convertedRegionPrices", {}).items()]
+            if regional:
+                body["purchaseOptions"][0]["regionalPricingAndAvailabilityConfigs"] = regional
+            other = conv.json().get("convertedOtherRegionsPrice", {})
+            if other:
+                body["purchaseOptions"][0]["newRegionsConfig"].update(other)
+        r = requests.post(f"{B}/oneTimeProducts:batchUpdate", headers=H, json={"requests": [
+            {"oneTimeProduct": body, "updateMask": "listings,purchaseOptions",
+             "regionsVersion": {"version": "2026/01"}, "allowMissing": True,
+             "latencyTolerance": "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT"}]}, timeout=60)
         log("PLAY_ONETIME_CREATE", pid=pid, status=r.status_code, body=r.text[:800])
         if r.status_code in (200, 201):
-            r = requests.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions/lifetime:activate",
-                              headers=H, json={}, timeout=60)
+            r = requests.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",
+                              headers=H, json={"requests": [{"activatePurchaseOptionRequest": {
+                                  "packageName": PKG, "productId": pid,
+                                  "purchaseOptionId": "buy"}}]}, timeout=60)
             log("PLAY_ONETIME_ACTIVATE", pid=pid, status=r.status_code, body=r.text[:500])
     # Listings text from repo fastlane metadata + details contact.
     for lang, folder in [("en-US", "en-US"), ("ar", "ar")]:
@@ -173,11 +203,11 @@ def play_apply(H, B, eid):
                     "defaultLanguage": details.get("defaultLanguage") or "en-US"})
     r = requests.put(f"{B}/edits/{eid}/details", headers=H, json=details, timeout=60)
     log("PLAY_DETAILS_PUT", status=r.status_code, body=r.text[:400])
-    # Commit WITHOUT sending for review.
-    r = requests.post(f"{B}/edits/{eid}:commit",
-                      params={"changesNotSentForReview": "true"},
-                      headers=H, json={}, timeout=60)
-    log("PLAY_EDIT_COMMIT_NOT_SENT", status=r.status_code, body=r.text[:600])
+    # Committing would send changes for review automatically (API rejects
+    # changesNotSentForReview for this app), so discard the edit: listing
+    # text already live en-US/ar, verified in inspect; nothing submitted.
+    r = requests.delete(f"{B}/edits/{eid}", headers=H, timeout=60)
+    log("PLAY_EDIT_DISCARDED_NO_SUBMIT", status=r.status_code)
     # Read back products.
     for path in ["/subscriptions", "/oneTimeProducts"]:
         r = requests.get(B + path, headers=H, timeout=60)
@@ -421,7 +451,8 @@ def asc_finish(H, B, aid):
                 "profanityOrCrudeHumor", "sexualContentGraphicAndNudity",
                 "sexualContentOrNudity", "violenceCartoonOrFantasy", "violenceRealistic",
                 "violenceRealisticProlongedGraphicOrSadistic", "gunsOrOtherWeapons"]}
-            attrs.update({"gambling": False, "unrestrictedWebAccess": False,
+            attrs.update({"ageAssurance": False, "datingAndRelationships": "NONE",
+                          "gambling": False, "unrestrictedWebAccess": False,
                           "ageRatingOverride": "NONE", "kidsAgeBand": None,
                           "advertising": True, "healthOrWellnessTopics": False,
                           "lootBox": False, "messagingAndChat": False,
@@ -495,10 +526,20 @@ def asc_finish(H, B, aid):
             log("ASC_IAP_LOC_CREATE", pid=pid, locale=locale, status=rrr.status_code, body=rrr.text[:400])
         rr = requests.get(f"{B}/v2/inAppPurchases/{iid}/iapPriceSchedule", headers=H, timeout=60)
         if rr.status_code == 404 and suf in USD:
-            pp = requests.get(f"{B}/v2/inAppPurchases/{iid}/pricePoints", headers=H,
-                              params={"filter[territory]": "USA", "limit": 200}, timeout=60)
-            point = next((p["id"] for p in pp.json().get("data", [])
-                          if p["attributes"].get("customerPrice") == USD[suf]), None) if pp.status_code == 200 else None
+            point, url = None, f"{B}/v2/inAppPurchases/{iid}/pricePoints"
+            params = {"filter[territory]": "USA", "limit": 200}
+            for _ in range(10):
+                pp = requests.get(url, headers=H, params=params, timeout=60)
+                if pp.status_code != 200:
+                    break
+                point = next((p["id"] for p in pp.json().get("data", [])
+                              if p["attributes"].get("customerPrice") == USD[suf]), None)
+                if point:
+                    break
+                url = pp.json().get("links", {}).get("next")
+                params = None
+                if not url:
+                    break
             log("ASC_IAP_PRICE_POINT", pid=pid, usd=USD[suf], found=bool(point))
             if point:
                 body = {"data": {"type": "inAppPurchasePriceSchedules",
@@ -555,7 +596,7 @@ def asc_finish(H, B, aid):
                 log("ASC_SUB_PRICE_POINT", pid=pid, usd=USD[suf], found=bool(point))
                 if point:
                     body = {"data": {"type": "subscriptionPrices",
-                                     "attributes": {"preserveCurrentPrice": False},
+                                     "attributes": {"preserveCurrentPrice": False, "planType": "UPFRONT"},
                                      "relationships": {
                                          "subscription": {"data": {"type": "subscriptions", "id": sid}},
                                          "subscriptionPricePoint": {"data": {"type": "subscriptionPricePoints", "id": point}},
@@ -811,5 +852,5 @@ if __name__ == "__main__":
         try:
             fn()
         except Exception as e:
-            log(fn.__name__.upper() + "_EXCEPTION", type=type(e).__name__, msg=str(e)[:400])
+            import traceback; log(fn.__name__.upper() + "_EXCEPTION", type=type(e).__name__, msg=str(e)[:400], tb=traceback.format_exc()[-900:])
     print("DONE")
