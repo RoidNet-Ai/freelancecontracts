@@ -288,10 +288,17 @@ nodes = dump()
 log("HOME_FAVORITES_CARD", bool(find(nodes, "Favorites", exact=True)))
 log("HOME_PROFILE_CARD", bool(find(nodes, "My details", exact=True)))
 opened = False
-if tap_text("Fixed-fee project agreement", required=False):
-    time.sleep(2)
+for _try in range(8):
     nodes = dump()
-    opened = bool(find(nodes, "Use this template"))
+    n = find(nodes, "Fixed-fee project agreement")
+    if n and 300 < n["cy"] < 2100:
+        tap_xy(screen_w() // 2, n["cy"], 3)
+        nodes = dump()
+        if find(nodes, "Use this template"):
+            opened = True
+            break
+        back(); time.sleep(1)
+    swipe_up()
 if opened and find(nodes, "Use this template"):
     tap_text("Use this template", exact=True)
     time.sleep(2)
