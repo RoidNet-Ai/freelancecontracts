@@ -364,8 +364,8 @@ if opened and find(nodes, "Use this template"):
         if not find(nodes, "Save PDF", exact=True):
             fails.append("preview-pdf-buttons")
         if tap_text("Save PDF", exact=True, required=False):
-            time.sleep(4)
-            nodes = dump(); shot("05e_pdf_saved")
+            nodes = wait_for("PDF saved", 20)
+            shot("05e_pdf_saved")
             log("PDF_SAVED_TOAST", [t for t in texts(nodes) if "PDF" in t][:5])
             if not find(nodes, "PDF saved"):
                 fails.append("pdf-save-toast")
