@@ -294,12 +294,15 @@ def main():
         if s < 300 and d.get('data'):
             av = getall(f"/v1/subscriptionAvailabilities/{d['data']['id']}/availableTerritories")
             if len(av) < len(territories):
-                s2, _ = call('PATCH', f"/v1/subscriptionAvailabilities/{d['data']['id']}", {'data': {
-                    'type': 'subscriptionAvailabilities', 'id': d['data']['id'],
+                # UPDATE is forbidden on subscriptionAvailabilities;
+                # CREATE replaces the availability resource.
+                s2, _ = call('POST', '/v1/subscriptionAvailabilities', {'data': {
+                    'type': 'subscriptionAvailabilities',
                     'attributes': {'availableInNewTerritories': True},
-                    'relationships': {'availableTerritories':
-                        {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
-                print(' ', pid, 'patch availability', len(av), '->', len(territories), s2)
+                    'relationships': {
+                        'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
+                        'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
+                print(' ', pid, 'recreate availability', len(av), '->', len(territories), s2)
         if s >= 300 or not d.get('data'):
             s, d = call('POST', '/v1/subscriptionAvailabilities', {'data': {
                 'type': 'subscriptionAvailabilities',
