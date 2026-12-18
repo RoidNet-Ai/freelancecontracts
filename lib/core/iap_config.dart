@@ -25,7 +25,7 @@ class IapConfig {
   /// a price.
   static const String yearlyDiscount = 'pro_yearly_discount';
   static const String lifetimeDiscount = 'pro_lifetime_discount';
-  static const String discountOfferingId = 'discount';
+  static const String discountOfferingId = 'welcome';
   static const List<String> discountProductIds = [
     yearlyDiscount,
     lifetimeDiscount,

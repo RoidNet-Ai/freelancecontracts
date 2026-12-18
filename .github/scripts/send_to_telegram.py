@@ -99,7 +99,7 @@ async def send_to_telegram(
                 progress_last["p"] = bucket
                 print(f"   ⬆️  {pct}% ({sent // (1024 * 1024)} / {total // (1024 * 1024)} MB)")
 
-        await client.send_file(
+        msg = await client.send_file(
             entity=target,
             file=file_path,
             caption=caption[:1024],  # Telegram caption limit
@@ -108,6 +108,7 @@ async def send_to_telegram(
             force_document=True,
         )
         print("✅ Sent to Telegram!")
+        print(f"TELEGRAM_MESSAGE_ID {msg.id}")
         return 0
     except Exception as e:  # noqa: BLE001
         print(f"❌ Telegram send failed: {e}")

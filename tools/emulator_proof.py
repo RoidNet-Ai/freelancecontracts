@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Release-emulator proof for freelancecontracts (CI only).
+
+Drives the exact release APK through onboarding, paywall, discount,
+free/locked content, clauses, letters and settings with uiautomator
+dumps + screenshots. Prices and ad fill are recorded as PROOF_* lines
+(they depend on Play/AdMob serving a sideloaded build); navigation,
+free content, the locked gate and no-crash are hard assertions.
+"""
+import os, re, subprocess, sys, time
+import xml.etree.ElementTree as ET
+
+PKG = "com.roidnet.freelancecontracts"
+APK = sys.argv[1]
+OUT = "proof"
+os.makedirs(OUT, exist_ok=True)
+fails = []
+
+def sh(*args, timeout=120):
+    r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+def adb(*args, timeout=120):
+    return sh("adb", *args, timeout=timeout)
+
+def log(k, v):
+    print(f"PROOF_{k} {v}", flush=True)
+
+def dump():
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    _, out = adb("exec-out", "cat", "/sdcard/ui.xml")
+    nodes = []
+    try:
+        root = ET.fromstring(out[out.index("<?xml"):])
+    except Exception:
+        return nodes
+    for n in root.iter("node"):
+        b = n.get("bounds", "")
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", b)
+        if not m:
+            continue
+        x1, y1, x2, y2 = map(int, m.groups())
+        nodes.append({"text": n.get("text", ""), "desc": n.get("content-desc", ""),
+                      "cx": (x1 + x2) // 2, "cy": (y1 + y2) // 2,
+                      "x1": x1, "y1": y1, "x2": x2, "y2": y2,
+                      "clickable": n.get("clickable") == "true"})
+    return nodes
+
+def texts(nodes):
+    return [n["text"] or n["desc"] for n in nodes if n["text"] or n["desc"]]
+
+def shot(name):
+    adb("shell", "screencap", "-p", f"/sdcard/{name}.png")
+    adb("pull", f"/sdcard/{name}.png", f"{OUT}/{name}.png")
+    log("SHOT", name)
+
+def tap_xy(x, y, wait=2.5):
+    adb("shell", "input", "tap", str(x), str(y))
+    time.sleep(wait)
+
+def find(nodes, needle, exact=False):
+    for n in nodes:
+        for v in (n["text"], n["desc"]):
+            if v and ((v == needle) if exact else (needle.lower() in v.lower())):
+                return n
+    return None
+
+def wait_for(needle, timeout=45, exact=False):
+    end = time.time() + timeout
+    nodes = []
+    while time.time() < end:
+        nodes = dump()
+        # UMP consent, if it ever shows on the runner's region.
+        c = find(nodes, "Consent", exact=True) or find(nodes, "I consent")
+        if c and find(nodes, "Do not consent"):
+            log("UMP", "consent form shown, tapping Consent")
+            tap_xy(c["cx"], c["cy"], 3)
+            continue
+        if find(nodes, needle, exact):
+            return nodes
+        time.sleep(2)
+    return nodes
+
+def tap_text(needle, timeout=30, exact=False, required=True):
+    nodes = wait_for(needle, timeout, exact)
+    n = find(nodes, needle, exact)
+    if not n:
+        log("TAP_MISS", needle)
+        if required:
+            fails.append(f"tap:{needle}")
+        return False
+    tap_xy(n["cx"], n["cy"])
+    return True
+
+def back(wait=2.5):
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(wait)
+
+def swipe_up():
+    _, size = adb("shell", "wm", "size")
+    m = re.search(r"(\d+)x(\d+)", size)
+    w, h = (int(m.group(1)), int(m.group(2))) if m else (1080, 1920)
+    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.75)),
+        str(w // 2), str(int(h * 0.35)), "400")
+    time.sleep(1.8)
+
+def prices(nodes):
+    return sorted({t for t in texts(nodes)
+                   if re.search(r"[$€£]\s?\d|\d+[.,]\d{2}\s?(USD|EUR|TRY|TL)", t)})
+
+# --- clean install of the exact release APK ---
+adb("uninstall", PKG)
+rc, out = adb("install", APK, timeout=300)
+log("INSTALL", f"rc={rc} {out.strip()[-120:]}")
+if rc != 0:
+    fails.append("install")
+_, out = adb("shell", "dumpsys", "package", PKG)
+for key in ("versionName", "versionCode"):
+    m = re.search(rf"{key}=(\S+)", out)
+    log(key.upper(), m.group(1) if m else "missing")
+adb("shell", "logcat", "-c")
+
+# Launcher icon (drawer), then launch.
+adb("shell", "input", "keyevent", "3"); time.sleep(2)
+swipe_up(); time.sleep(2)
+shot("00_launcher")
+adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+time.sleep(6)
+
+nodes = wait_for("Never work without a contract", 60)
+shot("01_onboarding")
+log("ONBOARDING", bool(find(nodes, "Never work without a contract")))
+if not find(nodes, "Continue"):
+    fails.append("onboarding")
+tap_text("Continue", exact=True)
+tap_text("Continue", exact=True)
+tap_text("Start", exact=True)
+
+# Paywall once after onboarding.
+nodes = wait_for("Everything unlocked", 60)
+end = time.time() + 75
+while time.time() < end and not prices(nodes):
+    if find(nodes, "not available") or find(nodes, "unavailable"):
+        break
+    time.sleep(3); nodes = dump()
+shot("02_paywall")
+log("PAYWALL_PRICES", prices(nodes))
+log("PAYWALL_TEXTS", [t for t in texts(nodes) if t][:25])
+if not find(nodes, "Everything unlocked"):
+    fails.append("paywall")
+
+# Close -> discount page.
+n = find(nodes, "Not now", exact=True)
+if n:
+    tap_xy(n["cx"], n["cy"], 3)
+else:
+    _, size = adb("shell", "wm", "size")
+    w = int(re.search(r"(\d+)x", size).group(1))
+    tap_xy(w - 70, 150, 3)
+nodes = wait_for("Wait: a lower price", 45)
+end = time.time() + 75
+while time.time() < end and not prices(nodes):
+    if find(nodes, "not available") or find(nodes, "unavailable"):
+        break
+    time.sleep(3); nodes = dump()
+shot("03_discount")
+log("DISCOUNT_PRICES", prices(nodes))
+log("DISCOUNT_TEXTS", [t for t in texts(nodes) if t][:25])
+if not find(nodes, "Wait: a lower price"):
+    fails.append("discount")
+n = find(nodes, "Not now", exact=True)
+if n:
+    tap_xy(n["cx"], n["cy"], 3)
+else:
+    back(3)
+
+# Home: free slice + rewarded entry + banner area above bottom bar.
+nodes = wait_for("of 27 free", 45)
+time.sleep(18)  # give banner/native a chance to fill
+nodes = dump()
+shot("04_home")
+log("HOME_TEXTS", [t for t in texts(nodes) if t][:30])
+log("REWARDED_ENTRY_HOME", bool(find(nodes, "Watch a short ad")))
+if not find(nodes, "of 27 free"):
+    fails.append("home-free-count")
+
+# Free contract opens (first Free-tagged tile; scroll to it if needed).
+opened = False
+for _ in range(6):
+    nodes = dump()
+    free = [n for n in nodes if n["text"] == "Free"]
+    if free:
+        tap_xy(free[0]["cx"] + 200, free[0]["cy"], 3.5)
+        opened = True
+        break
+    swipe_up()
+nodes = dump()
+shot("05_free_contract")
+log("FREE_CONTRACT_LOCKED_BOX", bool(find(nodes, "Part of Pro")))
+log("FREE_CONTRACT_TEXTS", [t for t in texts(nodes) if t][:15])
+if not opened or find(nodes, "Part of Pro"):
+    fails.append("free-contract")
+back()
+
+# Locked contract: gate + rewarded entry + See Pro -> paywall -> discount -> home.
+locked = False
+for _ in range(10):
+    nodes = dump()
+    pro = [n for n in nodes if n["text"] == "Pro" and n["y1"] > 300]
+    if pro:
+        tap_xy(pro[0]["cx"] + 200, pro[0]["cy"], 3.5)
+        nodes = dump()
+        if find(nodes, "Part of Pro"):
+            locked = True
+            break
+        back()
+    swipe_up()
+shot("06_locked_contract")
+log("LOCKED_GATE", locked)
+log("REWARDED_BUTTON", bool(find(nodes, "Watch and open this one")))
+if not locked:
+    fails.append("locked-gate")
+if find(nodes, "See Pro"):
+    tap_text("See Pro", exact=True)
+    nodes = wait_for("Everything unlocked", 45)
+    log("LOCKED_TO_PAYWALL", bool(find(nodes, "Everything unlocked")))
+    n = find(nodes, "Not now", exact=True)
+    if n: tap_xy(n["cx"], n["cy"], 3)
+    nodes = wait_for("Wait: a lower price", 45)
+    log("LOCKED_TO_DISCOUNT", bool(find(nodes, "Wait: a lower price")))
+    n = find(nodes, "Not now", exact=True)
+    if n: tap_xy(n["cx"], n["cy"], 3)
+else:
+    back()
+
+# Native ad slot lives after the 5th contract tile; scroll the list.
+native_seen = False
+for i in range(8):
+    nodes = dump()
+    if find(nodes, "Ad", exact=True) or find(nodes, "Advertisement"):
+        native_seen = True
+        break
+    swipe_up()
+shot("07_native_scroll")
+log("NATIVE_VISIBLE", native_seen)
+
+# Clauses + letters: a free item opens in each.
+for tab, name in (("Clauses", "08_clauses"), ("Letters", "09_letters")):
+    tap_text(tab, exact=True)
+    time.sleep(2)
+    nodes = dump(); shot(name)
+    log(name.upper() + "_TEXTS", [t for t in texts(nodes) if t][:20])
+    done = False
+    for _ in range(6):
+        nodes = dump()
+        free = [n for n in nodes if n["text"] == "Free"]
+        if free:
+            tap_xy(free[0]["cx"] + 200, free[0]["cy"], 3.5)
+            done = True
+            break
+        swipe_up()
+    nodes = dump()
+    shot(name + "_free")
+    log(name.upper() + "_FREE_LOCKED_BOX", bool(find(nodes, "Part of Pro")))
+    if not done or find(nodes, "Part of Pro"):
+        fails.append(name + "-free")
+    back()
+
+# Settings: WhatsApp button, no phone number as text.
+tap_text("Settings", exact=True)
+time.sleep(2)
+for _ in range(3):
+    nodes = dump()
+    if find(nodes, "WhatsApp", exact=True):
+        break
+    swipe_up()
+nodes = dump()
+shot("10_settings")
+all_text = " | ".join(texts(nodes))
+log("SETTINGS_WHATSAPP", bool(find(nodes, "WhatsApp", exact=True)))
+log("SETTINGS_PHONE_TEXT", bool(re.search(r"\+\d{9,}", all_text)))
+log("SETTINGS_TEXTS", [t for t in texts(nodes) if t][:25])
+if not find(nodes, "WhatsApp", exact=True):
+    fails.append("settings-whatsapp")
+if re.search(r"\+\d{9,}", all_text):
+    fails.append("settings-phone-visible")
+
+# App-open: background then foreground.
+adb("shell", "input", "keyevent", "3"); time.sleep(4)
+adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+time.sleep(8)
+shot("11_appopen_return")
+_, pid = adb("shell", "pidof", PKG)
+log("PID", pid.strip())
+if not pid.strip():
+    fails.append("process-dead")
+
+_, logcat = adb("shell", "logcat", "-d", timeout=120)
+open(f"{OUT}/logcat.txt", "w").write(logcat)
+for pat in ("AdsInit:", "Ads: banner", "Ads: native", "Ads: interstitial",
+            "Ads: app-open", "Ads: rewarded", "Billing:", "FATAL EXCEPTION"):
+    hits = [l.strip()[-220:] for l in logcat.splitlines() if pat in l]
+    log("LOGCAT_" + pat.replace(" ", "_").replace(":", ""), hits[-4:])
+if "FATAL EXCEPTION" in logcat:
+    fails.append("fatal")
+
+log("FAILS", fails)
+print("PROOF_RESULT", "PASS" if not fails else "FAIL " + ",".join(fails))
+sys.exit(1 if fails else 0)

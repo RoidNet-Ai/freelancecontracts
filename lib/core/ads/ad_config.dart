@@ -2,9 +2,10 @@ import 'package:flutter/foundation.dart';
 
 /// The AdMob identifiers this app is wired to.
 ///
-/// The built-in values stay empty until the AdMob record for this app
-/// exists; CI can inject the real ids with --dart-define (see the
-/// workflows) so no code change is needed when they are created. An id
+/// Built-in values are this app's real AdMob ids (read live from the
+/// AdMob API 2026-12-18; public identifiers, not secrets), so every
+/// build carries them with no CI input. CI may still override with
+/// --dart-define (see the workflows). An id
 /// that is missing, malformed or Google's test publisher turns that
 /// format off rather than shipping a build that looks wired and earns
 /// nothing. Each format is judged on its own: one missing unit never
@@ -14,18 +15,18 @@ class AdConfig {
 
   static const String testPublisher = 'ca-app-pub-3940256099942544';
 
-  static const String _androidAppIdBuiltIn = '';
-  static const String _iosAppIdBuiltIn = '';
-  static const String _androidBannerBuiltIn = '';
-  static const String _iosBannerBuiltIn = '';
-  static const String _androidInterstitialBuiltIn = '';
-  static const String _iosInterstitialBuiltIn = '';
-  static const String _androidAppOpenBuiltIn = '';
-  static const String _iosAppOpenBuiltIn = '';
-  static const String _androidNativeBuiltIn = '';
-  static const String _iosNativeBuiltIn = '';
-  static const String _androidRewardedBuiltIn = '';
-  static const String _iosRewardedBuiltIn = '';
+  static const String _androidAppIdBuiltIn = 'ca-app-pub-1953373847953177~1178112922';
+  static const String _iosAppIdBuiltIn = 'ca-app-pub-1953373847953177~3672414322';
+  static const String _androidBannerBuiltIn = 'ca-app-pub-1953373847953177/7611659339';
+  static const String _iosBannerBuiltIn = 'ca-app-pub-1953373847953177/7116835311';
+  static const String _androidInterstitialBuiltIn = 'ca-app-pub-1953373847953177/7381714140';
+  static const String _iosInterstitialBuiltIn = 'ca-app-pub-1953373847953177/1265742830';
+  static const String _androidAppOpenBuiltIn = 'ca-app-pub-1953373847953177/3891906173';
+  static const String _iosAppOpenBuiltIn = 'ca-app-pub-1953373847953177/7448007802';
+  static const String _androidNativeBuiltIn = 'ca-app-pub-1953373847953177/6518069518';
+  static const String _iosNativeBuiltIn = 'ca-app-pub-1953373847953177/3899790822';
+  static const String _androidRewardedBuiltIn = 'ca-app-pub-1953373847953177/6047296227';
+  static const String _iosRewardedBuiltIn = 'ca-app-pub-1953373847953177/7168806202';
 
   static String _pick(String define, String builtIn) =>
       define.isEmpty ? builtIn : define;

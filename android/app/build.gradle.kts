@@ -26,7 +26,8 @@ android {
         // AdMob app id from the build environment; empty until the AdMob
         // record exists, in which case ads stay off in Dart as well.
         manifestPlaceholders["admobAppId"] =
-            System.getenv("ADMOB_APP_ID_ANDROID") ?: "" 
+            System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotBlank() }
+                ?: "ca-app-pub-1953373847953177~1178112922" 
         applicationId = "com.roidnet.freelancecontracts"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
