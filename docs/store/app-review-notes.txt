@@ -1,0 +1,62 @@
+Freelance Contract Kit — App Review Notes
+
+Purpose: a bilingual (English/Arabic) reference and builder for freelance
+paperwork. It contains 27 contract templates written out in full, a library
+of 63 clauses explained in plain language (what each clause means, when to
+insist on it, and the wording to use), 32 ready client letters (late invoice
+reminders, scope-creep pushback, rate rise, handover and more), 4 calculators
+(late fee, deposit split, cancellation payout, day rate), a 10-step
+late-payment ladder, and a 32-point checklist to use before signing.
+
+Target audience: freelancers, independent contractors and small studios who
+need clear contract wording in English or Arabic without hiring a lawyer for
+every small job.
+
+How to access everything (no account): the app has no sign-up, no login and
+no demo account is needed. All content is bundled in the app and works
+offline. Open the app, pick English or Arabic, and browse Contracts, Clauses,
+Letters and Tools from the home screen. To build a contract, open a template,
+fill the short step-by-step form (names, fee, dates), then copy or share the
+finished text. User entries stay on the device only.
+
+Free vs paid: the free tier includes 3 full contracts, 6 clauses and 4 client
+letters, plus the calculators and checklist, so the app is fully usable
+before paying. Locked items are marked Pro; tapping one opens the paywall.
+Purchases are handled by RevenueCat on top of Apple in-app purchase; restore
+is on the paywall and in Settings. If billing is unavailable, free content
+stays open and Pro content stays locked (fail-closed).
+
+What each product unlocks (all unlock the same Pro entitlement: every
+contract, clause and letter, and removal of all ads):
+- com.roidnet.freelancecontracts.pro_yearly — USD 19.99 per year,
+  auto-renewing subscription.
+- com.roidnet.freelancecontracts.pro_lifetime — USD 49.99 one-time
+  non-consumable purchase.
+- com.roidnet.freelancecontracts.pro_yearly_discount — USD 9.99 per year,
+  auto-renewing subscription shown as a limited offer after the first
+  paywall is closed.
+- com.roidnet.freelancecontracts.pro_lifetime_discount — USD 29.99 one-time
+  non-consumable purchase shown in the same limited offer.
+Prices above are the US storefront prices; other regions use Apple's
+standard conversion. There is no weekly plan and no free trial.
+
+External services: RevenueCat (purchase validation/entitlement), Google
+AdMob (ads in the free tier only; removed for Pro), and the system share
+sheet / WhatsApp deep link for the optional support contact button. There is
+no backend server, no analytics account, no AI service, and no user data
+leaves the device except what the user chooses to share themselves.
+
+Regional differences: none. The same content, features and products are
+available in every region; the interface and all content are available in
+both English and Arabic everywhere. Currency prices follow the local App
+Store price tier.
+
+Regulated material: this app provides general contract templates and plain
+language explanations for information only. It is not a law firm, does not
+provide legal advice, and says so in the app. Templates are original text
+written for this app; no third-party or protected material is reproduced, and
+the app is not affiliated with any law firm, court or government body.
+
+Support: info@roidnet.com. Privacy policy:
+https://roidnet.com/links/app-privacy.html Terms of use (EULA):
+https://roidnet.com/links/app-terms.html
