@@ -192,7 +192,7 @@ def main():
             print(" IAPVERSION", iv["id"], iv["attributes"].get("state"),
                   iv["attributes"].get("version"))
             if iv["attributes"].get("state") in (
-                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION"):
+                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW"):
                 items.append(("inAppPurchaseVersion",
                               "inAppPurchaseVersions", iv["id"], pid))
     for g in getall(f"/v1/apps/{app}/subscriptionGroups", limit=50):
@@ -201,7 +201,7 @@ def main():
             print("GROUPVERSION", gv["id"], gv["attributes"].get("state"),
                   gv["attributes"].get("version"))
             if gv["attributes"].get("state") in (
-                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION"):
+                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW"):
                 items.append(("subscriptionGroupVersion",
                               "subscriptionGroupVersions", gv["id"], "group"))
         for sub in getall(f"/v1/subscriptionGroups/{g['id']}/subscriptions",
@@ -214,7 +214,7 @@ def main():
                       sv["attributes"].get("state"),
                       sv["attributes"].get("version"))
                 if sv["attributes"].get("state") in (
-                        "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION"):
+                        "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW"):
                     items.append(("subscriptionVersion",
                                   "subscriptionVersions", sv["id"], pid))
     print("ITEMS", [(i[0], i[3]) for i in items])
