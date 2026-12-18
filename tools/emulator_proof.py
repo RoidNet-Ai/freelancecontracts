@@ -260,6 +260,7 @@ if find(nodes, "See Pro"):
 else:
     back_to_home()
 
+back_to_home()
 # Native ad slot lives after the 5th contract tile; scroll the list.
 nodes = dump()
 tab_nodes = [n for n in nodes if "Contracts" in (n["text"] + n["desc"])]
@@ -278,6 +279,7 @@ log("NATIVE_VISIBLE", native_seen)
 
 # Clauses + letters: a free item opens in each.
 for tab, name in (("Clauses", "08_clauses"), ("Letters", "09_letters")):
+    back_to_home()
     nodes = dump()
     tab_nodes = [n for n in nodes if tab in (n["text"] + n["desc"])]
     if tab_nodes:
