@@ -1,4 +1,3 @@
-import AppTrackingTransparency
 import Flutter
 import GoogleMobileAds
 import UIKit
@@ -21,25 +20,6 @@ import google_mobile_ads
       engineBridge.pluginRegistry,
       factoryId: "listTile",
       nativeAdFactory: AppDelegate.nativeAdFactory)
-    // ATT prompt, requested from Dart after UMP consent and before the
-    // ads SDK starts. The answer never blocks the app.
-    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "RoidNetATT") {
-      let channel = FlutterMethodChannel(
-        name: "roidnet/att", binaryMessenger: registrar.messenger())
-      channel.setMethodCallHandler { call, result in
-        if call.method == "requestTracking" {
-          if #available(iOS 14, *) {
-            ATTrackingManager.requestTrackingAuthorization { status in
-              DispatchQueue.main.async { result(String(describing: status)) }
-            }
-          } else {
-            result("unavailable")
-          }
-        } else {
-          result(FlutterMethodNotImplemented)
-        }
-      }
-    }
   }
 }
 
