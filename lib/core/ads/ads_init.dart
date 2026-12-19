@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_config.dart';
@@ -83,18 +82,8 @@ class AdsInit {
         debugPrint(logLine);
         return state;
       }
-      // iOS: ask for tracking permission after consent, before the ads
-      // SDK starts, so the first ad request already knows the answer.
-      // Declining still allows ads; they are simply less personal.
-      if (AdConfig.isIos) {
-        try {
-          await Future<void>.delayed(const Duration(milliseconds: 1200));
-          await const MethodChannel('roidnet/att')
-              .invokeMethod<String>('requestTracking');
-        } catch (e) {
-          debugPrint('$logTag: ATT request failed $e');
-        }
-      }
+      // iOS: non-personalised ads only. No tracking permission is
+      // requested and no advertising identifier is used.
       await MobileAds.instance.updateRequestConfiguration(
         RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
       );

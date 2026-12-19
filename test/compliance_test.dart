@@ -18,7 +18,9 @@ void main() {
         final t = f.readAsStringSync();
         if (t.contains('requestTrackingAuthorization') ||
             t.contains('AppTrackingTransparency') ||
-            t.contains('app_tracking_transparency')) {
+            t.contains('app_tracking_transparency') ||
+            t.contains('roidnet/att') ||
+            t.contains('requestTracking')) {
           offenders.add('${f.path}: App Tracking Transparency');
         }
         for (final m in RegExp(r'AdRequest\(([^()]*)\)').allMatches(t)) {
@@ -38,6 +40,19 @@ void main() {
         }
         if (t.contains('ADMOB_PROOF') && !t.contains('!kReleaseMode')) {
           offenders.add('${f.path}: ADMOB_PROOF without a release guard');
+        }
+      }
+    }
+
+    final iosRunner = Directory('ios/Runner');
+    if (iosRunner.existsSync()) {
+      for (final f in iosRunner.listSync(recursive: true).whereType<File>()) {
+        if (!f.path.endsWith('.swift')) continue;
+        final t = f.readAsStringSync();
+        if (t.contains('AppTrackingTransparency') ||
+            t.contains('requestTrackingAuthorization') ||
+            t.contains('roidnet/att')) {
+          offenders.add('${f.path}: App Tracking Transparency');
         }
       }
     }
