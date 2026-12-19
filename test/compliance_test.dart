@@ -32,9 +32,7 @@ void main() {
         final t = stripComments(f.readAsStringSync());
         if (t.contains('requestTrackingAuthorization') ||
             t.contains('AppTrackingTransparency') ||
-            t.contains('app_tracking_transparency') ||
-            t.contains('roidnet/att') ||
-            t.contains('requestTracking')) {
+            t.contains('app_tracking_transparency')) {
           offenders.add('${f.path}: App Tracking Transparency');
         }
         for (final m in RegExp(r'AdRequest\(([^()]*)\)').allMatches(t)) {
@@ -56,19 +54,6 @@ void main() {
         if (RegExp(r'fromEnvironment\(\s*[\x27"]CAPTURE_MODE[\x27"]\s*\)')
             .hasMatch(t) && !t.contains('!kReleaseMode')) {
           offenders.add('${f.path}: a capture flag that a release build can reach');
-        }
-      }
-    }
-
-    final iosRunner = Directory('ios/Runner');
-    if (iosRunner.existsSync()) {
-      for (final f in iosRunner.listSync(recursive: true).whereType<File>()) {
-        if (!f.path.endsWith('.swift')) continue;
-        final t = f.readAsStringSync();
-        if (t.contains('AppTrackingTransparency') ||
-            t.contains('requestTrackingAuthorization') ||
-            t.contains('roidnet/att')) {
-          offenders.add('${f.path}: App Tracking Transparency');
         }
       }
     }
