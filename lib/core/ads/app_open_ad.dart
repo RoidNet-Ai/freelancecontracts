@@ -30,7 +30,7 @@ class AppOpenAds {
     try {
       await AppOpenAd.load(
         adUnitId: AdConfig.appOpenUnitId,
-        request: const AdRequest(),
+        request: const AdRequest(nonPersonalizedAds: true),
         adLoadCallback: AppOpenAdLoadCallback(
           onAdLoaded: (ad) {
             _ad = ad;

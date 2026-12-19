@@ -32,7 +32,7 @@ class Rewarded {
     try {
       await RewardedAd.load(
         adUnitId: AdConfig.rewardedUnitId,
-        request: const AdRequest(),
+        request: const AdRequest(nonPersonalizedAds: true),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (ad) {
             _ad = ad;

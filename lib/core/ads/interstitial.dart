@@ -31,7 +31,7 @@ class Interstitial {
     try {
       await InterstitialAd.load(
         adUnitId: AdConfig.interstitialUnitId,
-        request: const AdRequest(),
+        request: const AdRequest(nonPersonalizedAds: true),
         adLoadCallback: InterstitialAdLoadCallback(
           onAdLoaded: (ad) {
             _ad = ad;
