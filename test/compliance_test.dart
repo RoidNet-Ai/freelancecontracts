@@ -92,16 +92,33 @@ void main() {
       }
     }
 
-    final plist = File('ios/Runner/Info.plist');
-    if (plist.existsSync() && plist.readAsStringSync().contains('NSUserTrackingUsageDescription')) {
-      offenders.add('ios/Runner/Info.plist: NSUserTrackingUsageDescription');
+    // The tracking usage key must not return in Info.plist or in any
+    // localized InfoPlist.strings (a localized copy alone blocks the
+    // App Privacy publish, sleepresetcoach 2026-12-20).
+    final iosDir = Directory('ios');
+    if (iosDir.existsSync()) {
+      for (final f in iosDir.listSync(recursive: true).whereType<File>()) {
+        final name = f.path.split('/').last;
+        if (name != 'Info.plist' && name != 'InfoPlist.strings') continue;
+        if (f.readAsStringSync().contains('NSUserTrackingUsageDescription')) {
+          offenders.add('${f.path}: NSUserTrackingUsageDescription');
+        }
+      }
     }
 
     final manifest = File('ios/Runner/PrivacyInfo.xcprivacy');
     if (manifest.existsSync()) {
       final m = manifest.readAsStringSync();
-      if (RegExp(r'<key>NSPrivacyTracking</key>\s*<true\s*/>').hasMatch(m)) {
-        offenders.add('PrivacyInfo.xcprivacy: NSPrivacyTracking true');
+      if (!RegExp(r'<key>NSPrivacyTracking</key>\s*<false\s*/>').hasMatch(m)) {
+        offenders.add('PrivacyInfo.xcprivacy: NSPrivacyTracking is not false');
+      }
+      final collected = RegExp(r'<key>NSPrivacyCollectedDataType</key>').allMatches(m).length;
+      if (collected != 9) {
+        offenders.add('PrivacyInfo.xcprivacy: $collected collected types, want 9');
+      }
+      if (RegExp(r'<key>NSPrivacyCollectedDataType(Linked|Tracking)</key>\s*<true\s*/>')
+          .hasMatch(m)) {
+        offenders.add('PrivacyInfo.xcprivacy: a type is Linked or Tracking');
       }
       if (m.contains('NSPrivacyAccessedAPICategoryFileTimestamp')) {
         offenders.add('PrivacyInfo.xcprivacy: FileTimestamp declared, no app reads timestamps');
