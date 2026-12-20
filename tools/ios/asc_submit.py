@@ -300,14 +300,20 @@ def main():
         if rid in existing:
             print("ADD ITEM (already)", rel, label)
             continue
-        st, _ = call("POST", "/v1/reviewSubmissionItems", {"data": {
+        st, resp = call("POST", "/v1/reviewSubmissionItems", {"data": {
             "type": "reviewSubmissionItems",
             "relationships": {
                 "reviewSubmission": {"data": {"type": "reviewSubmissions",
                                               "id": rs_id}},
                 rel: {"data": {"type": typ, "id": rid}}}}})
-        print("ADD ITEM", rel, label, st)
-        failed += 1 if st >= 300 else 0
+        # The items list endpoint does not return relationship ids, so an
+        # item added by an earlier (blocked) attempt shows up here as a
+        # 409 "already added" -- that means it IS in the submission.
+        already = st == 409 and any(
+            "already added" in (e.get("title") or "")
+            for e in (resp.get("errors") or []))
+        print("ADD ITEM", rel, label, st, "(already)" if already else "")
+        failed += 1 if st >= 300 and not already else 0
     if failed:
         print("RESULT item adds failed; not submitting a partial set")
         return 1
