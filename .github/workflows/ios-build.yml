@@ -7,7 +7,7 @@ name: iOS build
 #     certificate, never revoke one, no automatic/cloud signing.
 #   * AdMob ids are injected from repo secrets when the AdMob record
 #     ads stay off in Dart; no test ids are ever substituted.
-#   * Defaults match pubspec (1.1.0+6). This workflow only builds and
+#   * Defaults match pubspec (1.1.0+7). This workflow only builds and
 #     exports an .ipa artifact; it never submits for review.
 
 on:
@@ -20,7 +20,7 @@ on:
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false
-        default: '6'
+        default: '7'
 
 permissions:
   contents: read
@@ -254,6 +254,26 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "$BUILD_NUMBER"
           test "$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")" = "ca-app-pub-1953373847953177~3672414322"
           codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|Identifier' || true
+          # No-tracking proof (Muhammad, 2026-12-19): build 6 predated the
+          # NSUserTrackingUsageDescription removal and Apple flagged the
+          # binary as tracking. Fail the build if the key returns anywhere
+          # in the .app, or PrivacyInfo declares tracking / not 9 types.
+          python3 - "$APP" <<'PYEOF'
+          import plistlib, sys, pathlib
+          app = pathlib.Path(sys.argv[1])
+          info = plistlib.loads((app / "Info.plist").read_bytes())
+          assert "NSUserTrackingUsageDescription" not in info, "tracking key in IPA Info.plist"
+          for strings in app.rglob("InfoPlist.strings"):
+              assert b"NSUserTrackingUsageDescription" not in strings.read_bytes(), f"tracking key in {strings}"
+          manifest = plistlib.loads((app / "PrivacyInfo.xcprivacy").read_bytes())
+          assert manifest.get("NSPrivacyTracking") is False, manifest.get("NSPrivacyTracking")
+          types = manifest.get("NSPrivacyCollectedDataTypes", [])
+          assert len(types) == 9, f"PrivacyInfo collected types={len(types)}, want 9"
+          for entry in types:
+              assert entry.get("NSPrivacyCollectedDataTypeLinked") is False, entry
+              assert entry.get("NSPrivacyCollectedDataTypeTracking") is False, entry
+          print("IPA_NO_TRACKING_PROOF ok: no NSUserTrackingUsageDescription, NSPrivacyTracking=false, 9 types Not Linked / Tracking No")
+          PYEOF
           COUNT=$(strings "$APP/Frameworks/App.framework/App" | grep -c 'appl_' || true)
           echo "appl_ occurrences in App binary: $COUNT"
           test "$COUNT" -ge 1 || { echo "::error::RevenueCat iOS key not in binary"; exit 1; }
