@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ASC metadata inspect/apply/verify for Freelance Contract Kit. Never submits.
-apply: copyright, MANUAL release, categories, age rating, appInfoLocalizations
+apply: copyright, automatic release after approval, categories, age rating, appInfoLocalizations
 (name/subtitle/privacy), versionLocalizations (description/keywords/promo/
 support/marketing/whatsNew). Source of truth: fastlane/metadata/ios/<locale>/. whatsNew is not editable
 on a first version (ASC 409 STATE_ERROR), so it is kept in repo only.

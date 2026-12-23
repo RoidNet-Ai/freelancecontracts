@@ -116,8 +116,8 @@ def main():
     if not ver:
         print("BLOCKER version", VERSION, "not found")
         return 1
-    if ver["attributes"].get("releaseType") != "MANUAL":
-        blockers.append("releaseType is %s, want MANUAL"
+    if ver["attributes"].get("releaseType") != "AFTER_APPROVAL":
+        blockers.append("releaseType is %s, want AFTER_APPROVAL"
                         % ver["attributes"].get("releaseType"))
 
     if MODE in ("attach", "submit"):
@@ -235,7 +235,7 @@ def main():
     st, _ = call("PATCH", f"/v1/appStoreVersions/{ver['id']}", {"data": {
         "type": "appStoreVersions", "id": ver["id"],
         "attributes": {"releaseType": "AFTER_APPROVAL"}}})
-    print("RELEASE_TYPE MANUAL", st)
+    print("RELEASE_TYPE AFTER_APPROVAL", st)
     st, _ = call("PATCH", f"/v1/apps/{app}", {"data": {
         "type": "apps", "id": app,
         "attributes": {"contentRightsDeclaration":

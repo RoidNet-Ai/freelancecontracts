@@ -338,7 +338,7 @@ def asc_apply(H, B, aid):
             continue
         patch = {"data": {"type": "appStoreVersions", "id": vid,
                           "attributes": {"copyright": "2026 RoidNet",
-                                         "releaseType": "MANUAL"}}}
+                                         "releaseType": "AFTER_APPROVAL"}}}
         rr = requests.patch(f"{B}/v1/appStoreVersions/{vid}", headers=H, json=patch, timeout=60)
         log("ASC_VERSION_PATCH", status=rr.status_code, body=rr.text[:400])
         if notes:
